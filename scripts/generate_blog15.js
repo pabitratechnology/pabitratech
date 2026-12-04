@@ -115,7 +115,7 @@ function render(post, idx) {
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-9">
-                        <div class="lp-card pt-card glass-gradient-border mb-5">
+                        <div class="pt-card glass-gradient-border p-4 mb-5">
                             <h2 class="h4 mb-3"><i class="fas fa-bolt text-info me-2" aria-hidden="true"></i>Key Takeaways</h2>
                             <ul class="mb-0 ps-3">
                                 ${post.takeaways.map(t => `<li class="mb-2">${esc(t)}</li>`).join('\n                                ')}
@@ -127,7 +127,7 @@ function render(post, idx) {
                             <p class="mb-0" style="line-height:1.8;">${esc(body)}</p>
                         </article>`).join('\n\n                        ')}
 
-                        <div class="lp-card pt-card glass-gradient-border p-4 mb-4">
+                        <div class="pt-card glass-gradient-border p-4 mb-4">
                             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                                 <div>
                                     <h3 class="h5 mb-1">Need Help Implementing This?</h3>
