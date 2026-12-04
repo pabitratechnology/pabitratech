@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <!-- === ADVANCED SEO METADATA === -->
     <title>Our Work & Case Studies Portfolio | Pabitra Technology</title>
     <meta name="description" content="Browse our portfolio of custom software, high-converting websites, mobile apps, and successful 360° digital marketing campaigns delivered globally and in Odisha.">
     <meta name="keywords" content="Pabitra Technology portfolio, web development projects, client case studies, custom software portfolio, digital marketing success stories">
-    <link rel="canonical" href="https://pabitratechnology.com/portfolio/">
+    <link rel="canonical" href="https://pabitratechnology.com/portfolio.html">
 <!-- === ADVANCED SEO METADATA === -->
     
     
@@ -27,11 +31,6 @@
     
     
 <!-- === ADVANCED SEO METADATA === -->
-    
-    
-    
-    
-<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- === SEO: Title & Description for Portfolio Page === -->
     
@@ -41,20 +40,35 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Reusable components CSS -->
-    <link rel="stylesheet" href="/CSS/components.css">
+
 
     <!-- Custom CSS (Single file for all pages) -->
     <link rel="stylesheet" href="/CSS/portfolio.css">
 
     <!-- Favicon -->
     <link rel="icon" href="/images/pabitra1.webp" type="image/png">
-    </head>
+
+    <style id="pt-critical-css">/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;overflow-x:clip;}
+body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;line-height:1.7;}
+@media(max-width:991.98px){body{padding-top:72px;}}</style>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/CSS/core.min.css">
+</head>
 <body>
 
 <!-- START_HEADER_COMPONENT -->
@@ -67,6 +81,26 @@
      - Fully mobile responsive
      ============================================================ -->
 
+<!-- ====== PHASE 1: TOP SCROLL PROGRESS & BRANDED PRELOADER ====== -->
+<div id="pt-top-progress" aria-hidden="true"><div id="pt-top-progress-bar"></div></div>
+<div id="pt-preloader" role="status" aria-label="Loading Pabitra Technology">
+    <div class="pt-preloader-ring"></div>
+    <span class="pt-preloader-label">Pabitra Technology</span>
+</div>
+<script>
+    (function () {
+        try {
+            if (localStorage.getItem('pt_theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            if (sessionStorage.getItem('pt_visited') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var p = document.getElementById('pt-preloader');
+                if (p) p.style.display = 'none';
+            }
+        } catch (e) {}
+    })();
+</script>
+
 <!-- ====== FREE WEBSITE AUDIT MODAL ====== -->
 <div class="audit-modal-overlay" id="auditModalOverlay">
     <div class="audit-modal-box">
@@ -78,7 +112,7 @@
             <h4>Free Website Audit Report</h4>
             <p>Get a comprehensive SEO &amp; performance audit — 100% Free, delivered in 24 hours.</p>
         </div>
-        <form class="audit-form" id="auditForm" action="https://formspree.io/f/mzdwnvwp" method="POST">
+        <form class="audit-form" id="auditForm" action="/api/send-mail" method="POST">
             <input type="hidden" name="subject" value="New Free Website Audit Request - Pabitra Technology">
             <input type="hidden" name="from_name" value="Pabitra Audit Portal">
             <div class="audit-form-group">
@@ -120,9 +154,9 @@
 
                 <!-- LEFT: Contact details -->
                 <div class="top-bar-left d-flex align-items-center gap-3">
-                    <a href="tel:+916370584682" class="tbl-item dynamic-phone-link">
+                    <a href="tel:+918926256472" class="tbl-item dynamic-phone-link">
                         <i class="fas fa-phone-alt"></i>
-                        <span class="dynamic-phone-text">+91 6370584682</span>
+                        <span class="dynamic-phone-text">+91 8926256472</span>
                     </a>
                     <span class="tbl-sep d-none d-md-inline">|</span>
                     <a href="mailto:infopabitratechnology@gmail.com" class="tbl-item d-none d-md-flex">
@@ -146,7 +180,7 @@
                         <a href="https://www.instagram.com/pabitratechnology/" class="tb-social instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.linkedin.com/company/pabitra-technology/" class="tb-social linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         <a href="https://x.com/PabitraTech2025" class="tb-social twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/916370584682" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/918926256472" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
 
                     <span class="tbl-sep d-none d-sm-inline">|</span>
@@ -159,7 +193,7 @@
                             <i class="fas fa-chevron-down caret ms-1"></i>
                         </button>
                         <div class="country-dropdown" id="countryDropdown">
-                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                             <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                             <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                             <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -195,10 +229,16 @@
         <div class="container-xl">
 
             <!-- Brand Logo -->
-            <a  class="navbar-brand brand-logo" href="/" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology" class="logo-img" width="237" height="97" loading="eager"></a>
+            <a class="navbar-brand brand-logo" href="/" aria-label="Pabitra Technology — Home">
+                <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" class="logo-img logo-dark" width="217" height="74" loading="eager">
+                <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology" class="logo-img logo-light" width="217" height="74" loading="eager">
+            </a>
 
-            <!-- Mobile: Audit + Hamburger -->
+            <!-- Mobile: Theme Toggle + Audit + Hamburger -->
             <div class="d-flex d-xl-none align-items-center gap-2 ms-auto">
+                <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
                 <button class="tb-audit-btn mobile-audit" id="openAuditModalMobile" type="button" aria-label="Request Free Website Audit">
                     <i class="fas fa-chart-bar"></i>
                 </button>
@@ -292,6 +332,7 @@
                                             <li><a href="/services/graphics-uiux/" class="mega-link"><i class="fas fa-paint-brush"></i><span><strong>UI/UX &amp; Graphic Design</strong><small>Stunning interfaces</small></span></a></li>
                                             <li><a href="/services/api-cms/" class="mega-link"><i class="fas fa-plug"></i><span><strong>API &amp; CMS Integration</strong><small>Connect your systems</small></span></a></li>
                                             <li><a href="/services/custom-software/" class="mega-link"><i class="fas fa-cogs"></i><span><strong>Custom Software Dev</strong><small>Tailored business tools</small></span></a></li>
+                                            <li><a href="/services/crm/" class="mega-link"><i class="fas fa-hotel"></i><span><strong>Travel, Hotel &amp; Custom CRM</strong><small>Flagship agency &amp; B2B CRM</small></span></a></li>
                                             <li><a href="/services/pwa/" class="mega-link"><i class="fas fa-window-restore"></i><span><strong>PWA Development</strong><small>App-like web experience</small></span></a></li>
                                             <li><a href="/services/saas/" class="mega-link"><i class="fas fa-cube"></i><span><strong>SaaS Development</strong><small>Scalable cloud products</small></span></a></li>
                                         </ul>
@@ -338,7 +379,63 @@
                                         </a>
                                     </div>
 
+                                    <!-- Regional & National Practice Hubs -->
+                                    <div class="col-12 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 small">
+                                            <span class="text-info fw-bold me-1">Regional Hubs:</span>
+                                            <a href="/software-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Software Bhubaneswar</a> ·
+                                            <a href="/software-company-odisha/" class="text-light text-decoration-none opacity-75">Software Odisha</a> ·
+                                            <a href="/software-company-india/" class="text-light text-decoration-none opacity-75">Software India</a> ·
+                                            <a href="/it-company-odisha/" class="text-light text-decoration-none opacity-75">IT Company Odisha</a> ·
+                                            <a href="/it-support-bhubaneswar/" class="text-light text-decoration-none opacity-75">Tech Support Bhubaneswar</a> ·
+                                            <a href="/web-development-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Web Dev Bhubaneswar</a> ·
+                                            <a href="/web-development-company-india/" class="text-light text-decoration-none opacity-75">Web Dev India</a> ·
+                                            <a href="/digital-marketing-agency-bhubaneswar/" class="text-light text-decoration-none opacity-75">Marketing Bhubaneswar</a> ·
+                                            <a href="/digital-marketing-agency-odisha/" class="text-light text-decoration-none opacity-75">Marketing Odisha</a> ·
+                                            <a href="/digital-marketing-agency-india/" class="text-light text-decoration-none opacity-75">Marketing India</a>
+                                        </div>
+                                    </div>
+
                                 </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Products & CRM Dropdown -->
+                    <li class="nav-item dropdown simple-dropdown" id="productsDropdown">
+                        <a class="nav-link-custom" href="/services/crm/" id="productsBtn">
+                            Products &amp; CRM <i class="fas fa-chevron-down chevron-icon ms-1"></i>
+                        </a>
+                        <div class="simple-menu wide-menu">
+                            <div class="simple-menu-grid">
+                                <a href="/services/crm/" class="simple-item">
+                                    <i class="fas fa-hotel"></i>
+                                    <span><strong>Travel &amp; Hotel CRM</strong><small>Itineraries, rooms &amp; fleet</small></span>
+                                </a>
+                                <a href="/services/crm/#custom-crm" class="simple-item">
+                                    <i class="fas fa-users-cog"></i>
+                                    <span><strong>Custom CRM Systems</strong><small>Real estate, education &amp; B2B</small></span>
+                                </a>
+                                <a href="/services/saas/" class="simple-item">
+                                    <i class="fas fa-cube"></i>
+                                    <span><strong>SaaS Platforms</strong><small>Multi-tenant cloud apps</small></span>
+                                </a>
+                                <a href="/services/ecommerce/" class="simple-item">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span><strong>E-Commerce Engine</strong><small>UPI, GST &amp; order tracking</small></span>
+                                </a>
+                                <a href="https://job4odisha.com/" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span><strong>Job4Odisha Portal</strong><small>Web + Android collaboration</small></span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.job4odisha.app" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fab fa-google-play"></i>
+                                    <span><strong>Job4Odisha Android App</strong><small>Live on Google Play</small></span>
+                                </a>
+                            </div>
+                            <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between gap-2 px-2">
+                                <span class="small text-muted-light">Need a custom CRM or workflow?</span>
+                                <a href="/services/crm/" class="btn btn-cta-accent btn-sm py-1 px-2">Explore CRM</a>
                             </div>
                         </div>
                     </li>
@@ -453,7 +550,7 @@
                                 <i class="fas fa-chevron-down caret ms-auto"></i>
                             </button>
                             <div class="mobile-country-dropdown" id="mobileCountryDropdown">
-                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                                 <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                                 <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                                 <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -468,16 +565,20 @@
 
                     <div class="navbar-cta-buttons d-flex align-items-center gap-2">
                         <!-- Desktop Dynamic Call Button -->
-                        <a href="tel:+916370584682" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call us">
+                        <a href="tel:+918926256472" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call +91 8926256472">
                             <i class="fas fa-phone-alt"></i>
                         </a>
 
                         <!-- Mobile Dynamic Call Button (Full width, visible on mobile) -->
-                        <a href="tel:+916370584682" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
+                        <a href="tel:+918926256472" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
                             <i class="fas fa-phone-alt me-2"></i>
                             <span>Call Us: </span>
-                            <span class="dynamic-phone-text ms-1">+91 6370584682</span>
+                            <span class="dynamic-phone-text ms-1">+91 8926256472</span>
                         </a>
+
+                        <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                        </button>
 
                         <button type="button" class="btn-get-quote" id="navAuditBtn" aria-label="Request Free Website Audit">
                             <i class="fas fa-search-plus me-1"></i>Free Audit
@@ -512,7 +613,7 @@ Portfolio Hero Start
             </ol>
         </nav>
 <h1 class="display-4 fw-bold mb-3 animate__animated animate__fadeInDown">Our Premium Digital Portfolio</h1>
-        <p class="lead mb-0 mx-auto animate__animated animate__fadeInUp animate__delay-05s" style="max-width: 750px;">
+        <p class="lead mb-0 mx-auto animate__animated animate__fadeInUp " style="max-width: 750px;">
             Explore our curated showcase of successful real-world website launches, scaling digital marketing optimization campaigns, and enterprise architectures crafted for brands globally and locally in Odisha.
         </p>
     </div>
@@ -564,12 +665,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://odishatourtravels.com" target="_blank" class="portfolio-link" aria-label="View Project: Odisha Tour & Travels">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/web.webp" class="portfolio-item-img img-fluid" alt="Odisha Tour & Travels" width="1200" height="1200" loading="lazy">
+                                <img src="/images/web.webp" class="portfolio-item-img img-fluid" alt="Odisha Tour & Travels" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / Travel</span>
-                                <h5 class="fw-bold mb-2">Odisha Tour &amp; Travels</h5>
+                                <h3 class="h5 fw-bold mb-2">Odisha Tour &amp; Travels</h3>
                                 <p class="small mb-0">Premium responsive travel portal and custom booking gateway in Odisha. Outfitted with high-speed query matching and regional payment pathways.</p>
                             </div>
                         </a>
@@ -581,12 +682,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://www.theroyaljourney.in/" target="_blank" class="portfolio-link" aria-label="View Project: The Royal Journey">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/seo.webp" class="portfolio-item-img img-fluid" alt="The Royal Journey" width="1920" height="1920" loading="lazy">
+                                <img src="/images/seo.webp" class="portfolio-item-img img-fluid" alt="The Royal Journey" width="1920" height="1920" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-danger-soft text-danger mb-2 small text-uppercase" style="background-color: rgba(220, 53, 69, 0.1); color: #dc3545; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Digital Marketing / SEO</span>
-                                <h5 class="fw-bold mb-2">The Royal Journey</h5>
+                                <h3 class="h5 fw-bold mb-2">The Royal Journey</h3>
                                 <p class="small mb-0">Engineered complete keyword search matrices, semantic JSON-LD travel markup, and high-ROI local Google Ads lead generation campaigns.</p>
                             </div>
                         </a>
@@ -598,12 +699,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://kalashri.co.in/" target="_blank" class="portfolio-link" aria-label="View Project: Kalashri">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/artist.webp" class="portfolio-item-img img-fluid" alt="Kalashri" width="1200" height="1200" loading="lazy">
+                                <img src="/images/artist.webp" class="portfolio-item-img img-fluid" alt="Kalashri" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-warning-soft text-warning mb-2 small text-uppercase" style="background-color: rgba(255, 193, 7, 0.1); color: #ffc107; padding: 4px 10px; border-radius: 4px; font-weight: 600;">E-Commerce / Craft</span>
-                                <h5 class="fw-bold mb-2">Kalashri E-Marketplace</h5>
+                                <h3 class="h5 fw-bold mb-2">Kalashri E-Marketplace</h3>
                                 <p class="small mb-0">Elite digital storefront showcasing authentic handicrafts. Powered by live purchase notifications and localized customer reward systems.</p>
                             </div>
                         </a>
@@ -615,12 +716,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://vipgemsmart.com/" target="_blank" class="portfolio-link" aria-label="View Project: VIP Gem Smart">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/e-com.webp" class="portfolio-item-img img-fluid" alt="VIP Gem Smart" width="1200" height="1200" loading="lazy">
+                                <img src="/images/e-com.webp" class="portfolio-item-img img-fluid" alt="VIP Gem Smart" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-info-soft text-info mb-2 small text-uppercase" style="background-color: rgba(23, 162, 184, 0.1); color: #17a2b8; padding: 4px 10px; border-radius: 4px; font-weight: 600;">E-Commerce / Gems</span>
-                                <h5 class="fw-bold mb-2">VIP Gem Smart</h5>
+                                <h3 class="h5 fw-bold mb-2">VIP Gem Smart</h3>
                                 <p class="small mb-0">High-fidelity gemstone gallery and discovery storefront. Integrated with advanced multi-tier sorting queries and swift secure billing checkouts.</p>
                             </div>
                         </a>
@@ -632,12 +733,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://kbsvmeducation.in/" target="_blank" class="portfolio-link" aria-label="View Project: KBSVM Education">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/learn.webp" class="portfolio-item-img img-fluid" alt="KBSVM Education" width="1200" height="1200" loading="lazy">
+                                <img src="/images/learn.webp" class="portfolio-item-img img-fluid" alt="KBSVM Education" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-purple-soft text-purple mb-2 small text-uppercase" style="background-color: rgba(111, 66, 193, 0.1); color: #6f42c1; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / EdTech</span>
-                                <h5 class="fw-bold mb-2">KBSVM Education</h5>
+                                <h3 class="h5 fw-bold mb-2">KBSVM Education</h3>
                                 <p class="small mb-0">Robust educational portal for student registrations, digital report cards issuance, and scalable academic database synchronization.</p>
                             </div>
                         </a>
@@ -649,12 +750,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="https://pabitrafixer.online/" target="_blank" class="portfolio-link" aria-label="View Project: Pabitra Fixer">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/app.webp" class="portfolio-item-img img-fluid" alt="Pabitra Fixer" width="1200" height="1200" loading="lazy">
+                                <img src="/images/app.webp" class="portfolio-item-img img-fluid" alt="Pabitra Fixer" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-external-link-alt fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-teal-soft text-teal mb-2 small text-uppercase" style="background-color: rgba(32, 201, 151, 0.1); color: #20c997; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Utility / Tools</span>
-                                <h5 class="fw-bold mb-2">Pabitra Fixer Suite</h5>
+                                <h3 class="h5 fw-bold mb-2">Pabitra Fixer Suite</h3>
                                 <p class="small mb-0">Highly-scalable browser-local WebAssembly engine built to compile, split, compress, and edit PDF documents and high-res image files completely server-less.</p>
                             </div>
                         </a>
@@ -666,12 +767,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Smart City Traffic Management System">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/trafic.webp" class="portfolio-item-img img-fluid" alt="Smart City Traffic Management Web Portal" width="1200" height="1200" loading="lazy">
+                                <img src="/images/trafic.webp" class="portfolio-item-img img-fluid" alt="Smart City Traffic Management Web Portal" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / Custom Software</span>
-                                <h5 class="fw-bold mb-2 text-white">Smart City Traffic Management Portal</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Smart City Traffic Management Portal</h3>
                                 <p class="small mb-0">Developed a real-time web portal for municipal authorities to monitor and manage urban traffic flow using interactive spatial maps.</p>
                             </div>
                         </a>
@@ -683,12 +784,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Odisha Artisan Collective Marketplace">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/artist.webp" class="portfolio-item-img img-fluid" alt="Odisha Artisan Collective Marketplace" width="1200" height="1200" loading="lazy">
+                                <img src="/images/artist.webp" class="portfolio-item-img img-fluid" alt="Odisha Artisan Collective Marketplace" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">E-Commerce / Web Dev</span>
-                                <h5 class="fw-bold mb-2 text-white">Odisha Artisan Collective</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Odisha Artisan Collective</h3>
                                 <p class="small mb-0">Created an e-commerce platform dedicated to local Odisha artisans, promoting traditional handicrafts with smooth digital payment checkout setups.</p>
                             </div>
                         </a>
@@ -700,12 +801,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Holistic Wellness Tracker App">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/welness.webp" class="portfolio-item-img img-fluid" alt="Holistic Wellness Tracker App" width="1200" height="1200" loading="lazy">
+                                <img src="/images/welness.webp" class="portfolio-item-img img-fluid" alt="Holistic Wellness Tracker App" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Mobile App Development</span>
-                                <h5 class="fw-bold mb-2 text-white">Holistic Wellness Tracker</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Holistic Wellness Tracker</h3>
                                 <p class="small mb-0">Designed a premium mobile wellness tracking system that tracks parameters with highly intuitive visual telemetry and analytics charts.</p>
                             </div>
                         </a>
@@ -717,12 +818,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Bhubaneswar Eatery Launch Campaign">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/sppon.webp" class="portfolio-item-img img-fluid" alt="Bhubaneswar Eatery Launch Campaign" width="1200" height="1200" loading="lazy">
+                                <img src="/images/sppon.webp" class="portfolio-item-img img-fluid" alt="Bhubaneswar Eatery Launch Campaign" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Digital Marketing / Ads</span>
-                                <h5 class="fw-bold mb-2 text-white">Eatery Launch Strategy</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Eatery Launch Strategy</h3>
                                 <p class="small mb-0">Spearheaded full-funnel digital awareness strategy, locally tailored influencer integrations, and SEO for a top casual dining brand.</p>
                             </div>
                         </a>
@@ -734,12 +835,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Tailored CRM for Logistics Firm">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/hr.webp" class="portfolio-item-img img-fluid" alt="Tailored CRM for Logistics Firm" width="1200" height="1200" loading="lazy">
+                                <img src="/images/hr.webp" class="portfolio-item-img img-fluid" alt="Tailored CRM for Logistics Firm" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Custom Software / CRM</span>
-                                <h5 class="fw-bold mb-2 text-white">Logistics Systems CRM</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Logistics Systems CRM</h3>
                                 <p class="small mb-0">Integrated visual mapping workflows, cargo registries schedules, and robust CRM portal interface for dynamic supply chains coordination.</p>
                             </div>
                         </a>
@@ -751,12 +852,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Interactive E-Learning Hub for K-12">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/learn.webp" class="portfolio-item-img img-fluid" alt="Interactive E-Learning Hub for K-12" width="1200" height="1200" loading="lazy">
+                                <img src="/images/learn.webp" class="portfolio-item-img img-fluid" alt="Interactive E-Learning Hub for K-12" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / EdTech</span>
-                                <h5 class="fw-bold mb-2 text-white">Interactive K-12 Learning Hub</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Interactive K-12 Learning Hub</h3>
                                 <p class="small mb-0">Engineered microservices-backed virtual courses repository supporting secure student payments checkout, live tutorials streaming, and MCQs scoring.</p>
                             </div>
                         </a>
@@ -768,12 +869,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Secure Patient Portal for Healthcare Provider">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/health.webp" class="portfolio-item-img img-fluid" alt="Secure Patient Portal for Healthcare Provider" width="1200" height="1200" loading="lazy">
+                                <img src="/images/health.webp" class="portfolio-item-img img-fluid" alt="Secure Patient Portal for Healthcare Provider" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / App Dev / MedTech</span>
-                                <h5 class="fw-bold mb-2 text-white">Secure Healthcare Portal</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">Secure Healthcare Portal</h3>
                                 <p class="small mb-0">Constructed a medical interface with end-to-end encrypted databases mapping prescriptions, appointments grids, and online healthcare charts.</p>
                             </div>
                         </a>
@@ -785,12 +886,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: Industrial Supplier B2B Website & SEO">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/b2b.webp" class="portfolio-item-img img-fluid" alt="Industrial Supplier B2B Website & SEO" width="1200" height="1200" loading="lazy">
+                                <img src="/images/b2b.webp" class="portfolio-item-img img-fluid" alt="Industrial Supplier B2B Website & SEO" width="1200" height="1200" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Web Dev / B2B Marketing</span>
-                                <h5 class="fw-bold mb-2 text-white">B2B Industrial Portal &amp; SEO</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">B2B Industrial Portal &amp; SEO</h3>
                                 <p class="small mb-0">Crafted an extensive product display catalog paired with complete search engine optimization campaigns, boosting global distributor query conversions.</p>
                             </div>
                         </a>
@@ -802,12 +903,12 @@ Portfolio Hero End
                     <div class="portfolio-item-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
                         <a href="/portfolio/" class="portfolio-link" aria-label="View Project: AI-Driven Customer Support Chatbot">
                             <div class="portfolio-img-wrapper">
-                                <img src="/images/chatbot.webp" class="portfolio-item-img img-fluid" alt="AI-Driven Customer Support Chatbot" width="1024" height="1024" loading="lazy">
+                                <img src="/images/chatbot.webp" class="portfolio-item-img img-fluid" alt="AI-Driven Customer Support Chatbot" width="1024" height="1024" loading="lazy" decoding="async">
                                 <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
                             </div>
                             <div class="p-3 p-md-4">
                                 <span class="badge bg-success-soft text-success mb-2 small text-uppercase" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 10px; border-radius: 4px; font-weight: 600;">Custom Software / AI</span>
-                                <h5 class="fw-bold mb-2 text-white">AI Support Chatbot Agent</h5>
+                                <h3 class="h5 fw-bold mb-2 text-white">AI Support Chatbot Agent</h3>
                                 <p class="small mb-0">Programmed neural language models to resolve customer inquiries, dispatching dynamic reservation links and resolving requests completely autonomously.</p>
                             </div>
                         </a>
@@ -823,7 +924,7 @@ Portfolio Hero End
         <div class="container">
             <div class="row align-items-center g-4">
                 <div class="col-lg-6 order-lg-2" data-aos="fade-left">
-                    <img src="/images/port.webp" class="img-fluid rounded-3 shadow-lg" alt="Our Impact Illustration" style="border: 1px solid rgba(255,255,255,0.06);" width="1200" height="1200" loading="lazy">
+                    <img src="/images/port.webp" class="img-fluid rounded-3 shadow-lg" alt="Our Impact Illustration" style="border: 1px solid rgba(255,255,255,0.06);" width="1200" height="1200" loading="lazy" decoding="async">
                 </div>
                 <div class="col-lg-6 order-lg-1" data-aos="fade-right">
                     <span class="badge bg-success-soft text-success mb-2" style="background-color: rgba(0, 196, 255, 0.1); color: #00C4FF; padding: 4px 10px; border-radius: 4px;">Results That Matter</span>
@@ -859,7 +960,7 @@ Portfolio Hero End
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
                     <div class="tech-category card h-100 shadow-sm border-0 p-4 text-center">
                         <div class="icon-wrapper mb-3 text-primary"><i class="fas fa-desktop fa-3x"></i></div>
-                        <h5 class="fw-bold mb-2">Frontend Development</h5>
+                        <h3 class="h5 fw-bold mb-2">Frontend Development</h3>
                         <p class="small text-muted" style="color: #8fa0b5 !important;">Crafting engaging and responsive user interfaces with modern frameworks.</p>
                         <ul class="list-unstyled small tech-list mt-3 d-flex flex-wrap justify-content-center gap-2" style="list-style: none; padding: 0;">
                             <li class="tech-tag" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 4px; color: #8fa0b5;">ReactJS</li>
@@ -873,7 +974,7 @@ Portfolio Hero End
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="tech-category card h-100 shadow-sm border-0 p-4 text-center">
                         <div class="icon-wrapper mb-3 text-success"><i class="fas fa-server fa-3x"></i></div>
-                        <h5 class="fw-bold mb-2">Backend &amp; APIs</h5>
+                        <h3 class="h5 fw-bold mb-2">Backend &amp; APIs</h3>
                         <p class="small text-muted" style="color: #8fa0b5 !important;">Building secure, scalable, and high-performance server-side applications.</p>
                         <ul class="list-unstyled small tech-list mt-3 d-flex flex-wrap justify-content-center gap-2" style="list-style: none; padding: 0;">
                             <li class="tech-tag" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 4px; color: #8fa0b5;">Node.js</li>
@@ -887,7 +988,7 @@ Portfolio Hero End
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="tech-category card h-100 shadow-sm border-0 p-4 text-center">
                         <div class="icon-wrapper mb-3 text-info"><i class="fas fa-cloud fa-3x"></i></div>
-                        <h5 class="fw-bold mb-2">Cloud &amp; DevOps</h5>
+                        <h3 class="h5 fw-bold mb-2">Cloud &amp; DevOps</h3>
                         <p class="small text-muted" style="color: #8fa0b5 !important;">Ensuring scalable, secure, and efficient deployment and infrastructure management.</p>
                         <ul class="list-unstyled small tech-list mt-3 d-flex flex-wrap justify-content-center gap-2" style="list-style: none; padding: 0;">
                             <li class="tech-tag" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 4px; color: #8fa0b5;">AWS Cloud</li>
@@ -919,7 +1020,7 @@ Portfolio Hero End
                         <div class="author-info mt-3 d-flex align-items-center gap-3">
                             <div class="author-img d-flex align-items-center justify-content-center bg-light" style="width: 45px; height: 45px; border-radius: 50%;"><i class="fas fa-user text-muted"></i></div>
                             <div>
-                                <h6 class="author-name text-white mb-0" style="font-size: 0.92rem; font-weight: 700;">Pradeep Sahu</h6>
+                                <h3 class="h6 author-name text-white mb-0" style="font-size: 0.92rem; font-weight: 700;">Pradeep Sahu</h3>
                                 <small class="author-role text-muted" style="color: #00C4FF !important;">Founder, Odisha Tour &amp; Travels</small>
                             </div>
                         </div>
@@ -935,7 +1036,7 @@ Portfolio Hero End
                         <div class="author-info mt-3 d-flex align-items-center gap-3">
                             <div class="author-img d-flex align-items-center justify-content-center bg-light" style="width: 45px; height: 45px; border-radius: 50%;"><i class="fas fa-user text-muted"></i></div>
                             <div>
-                                <h6 class="author-name text-white mb-0" style="font-size: 0.92rem; font-weight: 700;">Alok Mohapatra</h6>
+                                <h3 class="h6 author-name text-white mb-0" style="font-size: 0.92rem; font-weight: 700;">Alok Mohapatra</h3>
                                 <small class="author-role text-muted" style="color: #00C4FF !important;">E-Commerce Mgr, VIP Gem Smart</small>
                             </div>
                         </div>
@@ -953,7 +1054,55 @@ Portfolio Hero End
                 Bring us your vision and we will convert it into a production-grade, highly converting digital interface.
             </p>
             <a href="/contact/" class="btn btn-info btn-lg me-md-2 shadow mb-2 mb-md-0 px-4 py-3 fw-bold text-dark" style="background-color: #00C4FF; border-color: #00C4FF; font-weight: 700;">Get Your Consultation <i class="fas fa-comments ms-2"></i></a>
-            <a href="tel:+916370584682" class="btn btn-outline-light btn-lg px-4 py-3">Talk to Our Advisor <i class="fas fa-phone ms-2"></i></a>
+            <a href="tel:+918926256472" class="btn btn-outline-light btn-lg px-4 py-3">Talk to Our Advisor <i class="fas fa-phone ms-2"></i></a>
+        </div>
+    </section>
+    <section class="py-5 border-top border-secondary border-opacity-25" style="background: #061020;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary-soft mb-2" style="border: 1px solid rgba(0, 196, 255, 0.3); color: #00C4FF;">Live Client &amp; Collaboration Portfolio</span>
+                <h2 class="h3 fw-bold text-light">Flagship Collaborations, Travel CRM &amp; Live Websites</h2>
+                <p class="text-muted-light small">Explore live web platforms, Android apps, and digital marketing engagements delivered by Pabitra Technology.</p>
+            </div>
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="glass-card glass-gradient-border rounded-4 p-4 h-100">
+                        <h3 class="h5 fw-bold text-light mb-2">Job4Odisha (Collaboration — Web &amp; Android App)</h3>
+                        <p class="text-muted-light small mb-3">Regional job portal and Android app connecting employers and candidates across Odisha.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://job4odisha.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-info btn-sm">Visit Website</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.job4odisha.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline-warning btn-sm">Google Play App</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card glass-gradient-border rounded-4 p-4 h-100">
+                        <h3 class="h5 fw-bold text-light mb-2">Pabitra Travel Agency, Hotel &amp; Custom CRM</h3>
+                        <p class="text-muted-light small mb-3">Our dedicated CRM for travel agencies and hotels plus custom CRM development for all business verticals.</p>
+                        <a href="/services/crm/" class="btn btn-cta-accent btn-sm">Explore CRM Services</a>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-4 p-4">
+                <h3 class="h6 fw-bold text-light mb-3 text-center">Live Client Websites Built &amp; Marketed</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="https://www.theroyaljourney.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">The Royal Journey</a>
+                    <a href="https://www.odishaholidayplanners.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Odisha Holiday Planners</a>
+                    <a href="https://www.omegaone.co.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">OmegaOne</a>
+                    <a href="https://www.odishatourtravels.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Odisha Tour Travels</a>
+                    <a href="https://odishacars.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Odisha Cars</a>
+                    <a href="https://kbsvmeducation.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">KBSVM Education</a>
+                    <a href="https://urbaniatempotravels.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Urbania Tempo Travels</a>
+                    <a href="https://shibanitourtravels.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Shibani Tour Travels</a>
+                    <a href="https://www.ourdreamtrip.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Our Dream Trip</a>
+                    <a href="https://www.odishacabs.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Odisha Cabs</a>
+                    <a href="https://www.mkpoultry.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">MK Poultry</a>
+                    <a href="https://bhubaneswarcab.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Bhubaneswar Cab</a>
+                    <a href="https://pabitrafixer.online/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Pabitra Fixer</a>
+                    <a href="https://growbetpartners.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Growbet Partners</a>
+                    <a href="https://coolnutindia.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill">Coolnut India</a>
+                </div>
+            </div>
         </div>
     </section>
 </main>
@@ -978,14 +1127,16 @@ Portfolio Hero End
                     <p class="newsletter-sub">Get weekly insights, tips & news delivered to your inbox.</p>
                 </div>
                 <div class="col-lg-7">
-                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <form class="newsletter-form" id="newsletterForm" action="/api/send-mail" method="POST" novalidate>
                         <div class="newsletter-input-wrap">
-                            <input type="email" class="newsletter-input" placeholder="Enter your email address..." aria-label="Email Address" required>
+                            <input type="email" name="email" class="newsletter-input"
+                                placeholder="Enter your email address..." aria-label="Email Address" required>
                             <button type="submit" class="newsletter-btn">
                                 Subscribe <i class="fas fa-arrow-right ms-2"></i>
                             </button>
                         </div>
-                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.</p>
+                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.
+                        </p>
                     </form>
                 </div>
             </div>
@@ -999,9 +1150,15 @@ Portfolio Hero End
 
                 <!-- Col 1: About & Logo -->
                 <div class="col-lg-4 col-md-6">
-                    <a  href="/" class="footer-logo-wrap" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology White Logo" class="footer-logo-img" width="237" height="97" loading="eager"></a>
+                    <a href="/" class="footer-logo-wrap" aria-label="Pabitra Technology — Home">
+                        <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-dark" width="217" height="74" loading="eager" decoding="async">
+                        <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-light" width="217" height="74" loading="eager" decoding="async">
+                    </a>
                     <p class="footer-about-text">
-                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing, web &amp; app development, and tech solutions that drive real business growth.
+                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing,
+                        web &amp; app development, and tech solutions that drive real business growth.
                     </p>
 
                     <!-- Trust Badges -->
@@ -1022,22 +1179,28 @@ Portfolio Hero End
 
                     <!-- Social Icons -->
                     <div class="footer-socials mt-4">
-                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook" target="_blank" aria-label="Facebook" title="Facebook">
+                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook"
+                            target="_blank" aria-label="Facebook" title="Facebook">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram" target="_blank" aria-label="Instagram" title="Instagram">
+                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram"
+                            target="_blank" aria-label="Instagram" title="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/company/pabitra-technology/" class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+                        <a href="https://www.linkedin.com/company/pabitra-technology/"
+                            class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank" aria-label="Twitter/X" title="Twitter">
+                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank"
+                            aria-label="Twitter/X" title="Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://wa.me/916370584682" class="footer-social-icon whatsapp" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+                        <a href="https://wa.me/918926256472" class="footer-social-icon whatsapp" target="_blank"
+                            aria-label="WhatsApp" title="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube" target="_blank" aria-label="YouTube" title="YouTube">
+                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube"
+                            target="_blank" aria-label="YouTube" title="YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -1047,7 +1210,8 @@ Portfolio Hero End
                 <div class="col-lg-2 col-md-6 col-6">
                     <h6 class="footer-col-title">Our Services</h6>
                     <ul class="footer-link-list">
-                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital Marketing</a></li>
+                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital
+                                Marketing</a></li>
                         <li><a href="/services/seo/"><i class="fas fa-angle-right"></i> SEO Services</a></li>
                         <li><a href="/services/ppc/"><i class="fas fa-angle-right"></i> PPC Advertising</a></li>
                         <li><a href="/services/smm/"><i class="fas fa-angle-right"></i> Social Media</a></li>
@@ -1056,8 +1220,10 @@ Portfolio Hero End
                         <li><a href="/services/ecommerce/"><i class="fas fa-angle-right"></i> E-commerce</a></li>
                         <li><a href="/services/graphics-uiux/"><i class="fas fa-angle-right"></i> UI/UX Design</a></li>
                         <li><a href="/services/cloud/"><i class="fas fa-angle-right"></i> Cloud Solutions</a></li>
+                        <li><a href="/services/crm/"><i class="fas fa-angle-right"></i> Travel &amp; Custom CRM</a></li>
                         <li><a href="/services/security/"><i class="fas fa-angle-right"></i> Cyber Security</a></li>
-                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a></li>
+                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -1068,7 +1234,8 @@ Portfolio Hero End
                         <li><a href="/about/"><i class="fas fa-angle-right"></i> About Us</a></li>
                         <li><a href="/portfolio/"><i class="fas fa-angle-right"></i> Our Portfolio</a></li>
                         <li><a href="/blog/"><i class="fas fa-angle-right"></i> Blog & Insights</a></li>
-                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span class="hiring-tag">Hiring</span></a></li>
+                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span
+                                    class="hiring-tag">Hiring</span></a></li>
                         <li><a href="/contact/"><i class="fas fa-angle-right"></i> Contact Us</a></li>
                         <li><a href="/privacy/"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
                         <li><a href="/terms/"><i class="fas fa-angle-right"></i> Terms of Service</a></li>
@@ -1087,7 +1254,7 @@ Portfolio Hero End
                             </div>
                             <div>
                                 <strong>Our Location</strong>
-                                <span>Bhubaneswar, Odisha, India — 751001</span>
+                                <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer">Ekamra Marg, near Airport, Bhimpur, Forest Park, Bhubaneswar, Odisha 751020</a>
                             </div>
                         </li>
                         <li>
@@ -1095,9 +1262,12 @@ Portfolio Hero End
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div>
-                                <strong>Call Us Anytime</strong>
+                                <strong>Call / WhatsApp Anytime</strong>
+                                <a href="tel:+918926256472">+91 8926256472 (Primary)</a>
+                                <a href="https://wa.me/918926256472" target="_blank" rel="noopener noreferrer">WhatsApp:
+                                    +91 8926256472</a>
                                 <a href="tel:+916370584682">+91 6370584682</a>
-                                <a href="tel:+919861117158">+91 9861117158</a>
+                                <a href="tel:+919861117158">+91 98611 17158</a>
                             </div>
                         </li>
                         <li>
@@ -1122,11 +1292,39 @@ Portfolio Hero End
                     </ul>
 
                     <!-- Map Button -->
-                    <a href="https://maps.google.com/?q=Bhubaneswar,Odisha,India" target="_blank" class="footer-map-btn mt-3">
+                    <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer"
+                        class="footer-map-btn mt-3">
                         <i class="fas fa-map me-2"></i> View on Google Maps
                     </a>
                 </div>
 
+            </div>
+
+            <!-- Regional & National Hubs Links -->
+            <div class="row mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-12">
+                    <p class="small text-muted mb-2"><strong class="text-light">Regional &amp; National Hubs:</strong>
+                        <a href="/software-company-bhubaneswar/" class="text-info text-decoration-none ms-2">Software
+                            Company in Bhubaneswar</a> ·
+                        <a href="/software-company-odisha/" class="text-info text-decoration-none">Software Company in
+                            Odisha</a> ·
+                        <a href="/software-company-india/" class="text-info text-decoration-none">Software Company in
+                            India</a> ·
+                        <a href="/it-company-odisha/" class="text-info text-decoration-none">IT Company in Odisha</a> ·
+                        <a href="/it-support-bhubaneswar/" class="text-info text-decoration-none">Tech Support in
+                            Bhubaneswar</a> ·
+                        <a href="/web-development-company-bhubaneswar/" class="text-info text-decoration-none">Web
+                            Development in Bhubaneswar</a> ·
+                        <a href="/web-development-company-india/" class="text-info text-decoration-none">Web Development
+                            in India</a> ·
+                        <a href="/digital-marketing-agency-bhubaneswar/" class="text-info text-decoration-none">Digital
+                            Marketing in Bhubaneswar</a> ·
+                        <a href="/digital-marketing-agency-odisha/" class="text-info text-decoration-none">Digital
+                            Marketing in Odisha</a> ·
+                        <a href="/digital-marketing-agency-india/" class="text-info text-decoration-none">Digital
+                            Marketing in India</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -1156,19 +1354,35 @@ Portfolio Hero End
 
 </footer>
 
+<!-- ═══ Advanced Scroll Progress Tracker ═══ -->
+<div id="scroll-tracker" aria-hidden="true">
+    <!-- Track fill bar -->
+    <div id="scroll-fill"></div>
+    <!-- Glowing thumb dot -->
+    <div id="scroll-dot">
+        <div id="scroll-dot-inner"></div>
+    </div>
+    <!-- Live percentage label -->
+    <div id="scroll-pct">0%</div>
+</div>
 
 
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/916370584682?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
-   class="whatsapp-float" target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-tooltip">Chat with us!</span>
-</a>
-
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
+<!-- Floating Action Stack (Back to Top + WhatsApp + Call) -->
+<div class="pt-float-stack" aria-label="Quick contact actions">
+    <button class="back-to-top pt-float-btn pt-float-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <a href="https://wa.me/918926256472?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
+        class="whatsapp-float pt-float-btn pt-float-wa" target="_blank" rel="noopener noreferrer"
+        title="Chat on WhatsApp (+91 8926256472)" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+    <a href="tel:+918926256472" class="pt-float-btn pt-float-call" title="Call +91 8926256472"
+        aria-label="Call Pabitra Technology">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+    </a>
+</div>
 
 <script>
     // Auto-update copyright year
@@ -1187,7 +1401,7 @@ Portfolio Hero End
     // Newsletter Form
     const nlForm = document.getElementById('newsletterForm');
     if (nlForm) {
-        nlForm.addEventListener('submit', function(e) {
+        nlForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const input = this.querySelector('.newsletter-input');
             if (input && input.value) {
@@ -1198,17 +1412,15 @@ Portfolio Hero End
         });
     }
 </script>
-
 <!-- END_FOOTER_COMPONENT -->
 <!-- END_FOOTER_COMPONENT -->
 
 <!-- JS Libraries -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
 <!-- Filter Logic JS -->
-<script>
-    AOS.init({
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof AOS!=="undefined"){AOS.init({
         duration: 800,
         once: true
     });
@@ -1236,9 +1448,12 @@ Portfolio Hero End
                 });
             });
         });
-    });
-</script>
+    });}});</script>
 
-    <script src="/JS/components.js"></script>
+    <script src="/JS/components.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="/JS/ui.js" defer></script>
+
+    <script src="/JS/motion.js" defer></script>
 </body>
 </html>

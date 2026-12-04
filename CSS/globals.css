@@ -4,55 +4,101 @@
    ========================================================================== */
 
 :root {
-    /* Main Color Palette */
+    /* Core Brand Palette (Preserved) */
     --bg-dark-primary: #0A192F;
-    /* Deepest blue-black */
     --bg-dark-secondary: #112240;
-    /* Slightly lighter for alternating sections */
     --bg-dark-card: #1A2A40;
-    /* Card backgrounds */
     --bg-dark-card-hover: #21324B;
-    /* Card hover background */
 
     --color-primary: #00C4FF;
-    /* Vibrant Blue */
     --color-primary-dark: #0099CC;
-    /* Darker primary for hover */
     --color-accent: #FFD700;
-    /* Gold/Yellow Accent */
     --color-accent-dark: #CCAA00;
 
+    /* Phase 1 Extended Accent & CTA Tokens */
+    --color-violet: #6C5CE7;
+    --color-pink: #FF4DA6;
+    --color-cta: #FF9F1C;
+    --color-cta-hover: #E68A00;
+    --gradient-brand: linear-gradient(135deg, #6C5CE7 0%, #00C4FF 52%, #FF4DA6 100%);
+    --gradient-accent: var(--gradient-brand);
+    --gradient-text: linear-gradient(135deg, #00C4FF 0%, #FF4DA6 60%, #FFD700 100%);
+    --gradient-border: linear-gradient(135deg, rgba(108, 92, 231, 0.75), rgba(0, 196, 255, 0.75), rgba(255, 77, 166, 0.75));
+    --gradient-cta: linear-gradient(135deg, #FF9F1C 0%, #FFD700 100%);
+    --glow-cyan: 0 0 24px rgba(0, 196, 255, 0.28);
+    --glow-violet: 0 0 24px rgba(108, 92, 231, 0.26);
+
+    /* Text & Borders (Dark Theme Default) */
     --text-light: #E6F0FF;
-    /* Soft white for main text */
     --text-muted-light: #C8D7EE;
-    /* BRIGHTER Muted light gray for secondary text */
     --border-dark: rgba(255, 255, 255, 0.1);
-    /* Subtle white border for dark elements */
     --shadow-dark: rgba(0, 0, 0, 0.4);
 
-    /* Font Families */
-    --font-heading: 'Montserrat', sans-serif;
-    --font-body: 'Roboto', sans-serif;
+    /* Surface & Glassmorphism Tokens */
+    --bg-surface: rgba(17, 34, 64, 0.72);
+    --glass-bg: rgba(17, 34, 64, 0.58);
+    --glass-bg-hover: rgba(26, 42, 64, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-glow: 0 12px 36px rgba(0, 196, 255, 0.14);
+    --noise-opacity: 0.035;
 
-    /* Spacing */
-    --section-padding-y: 6rem;
-    --section-padding-y-lg: 9rem;
+    /* Unified Font System (Self-hosted Sora Variable) */
+    --font-main: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: var(--font-main);
+    --font-body: var(--font-main);
+
+    /* Standardized Spacing & Radius */
+    --section-padding-y: 5rem;
+    --section-padding-y-mobile: 3rem;
+    --card-radius: 16px;
+}
+
+/* Light Theme Overrides (toggled via html[data-theme="light"]) */
+html[data-theme="light"] {
+    --bg-dark-primary: #F4F7FB;
+    --bg-dark-secondary: #E9EFF8;
+    --bg-dark-card: #FFFFFF;
+    --bg-dark-card-hover: #F0F5FC;
+    --color-primary: #0077B6;
+    --color-primary-dark: #005A8D;
+    --color-accent: #C78A00;
+    --color-accent-dark: #9E6D00;
+    --text-light: #0A192F;
+    --text-muted-light: #334155;
+    --border-dark: rgba(10, 25, 47, 0.12);
+    --shadow-dark: rgba(10, 25, 47, 0.1);
+    --bg-surface: rgba(255, 255, 255, 0.85);
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-hover: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(10, 25, 47, 0.12);
+    --glass-glow: 0 12px 32px rgba(10, 25, 47, 0.08);
+    --noise-opacity: 0.02;
 }
 
 html {
-    background-color: #0A192F;
+    background-color: var(--bg-dark-primary);
     overflow-x: hidden;
+    overflow-x: clip;
     /* Custom scrollbar for Firefox */
     scrollbar-width: thin;
     scrollbar-color: var(--color-primary) var(--bg-dark-primary);
 }
 
 body {
-    font-family: var(--font-body);
+    font-family: var(--font-main);
+    font-size: 1rem;
     color: var(--text-light);
-    line-height: 1.8;
+    line-height: 1.7;
     background-color: var(--bg-dark-primary);
-    overflow-x: hidden;
+}
+
+::selection {
+    background: rgba(0, 196, 255, 0.3);
+    color: #ffffff;
+}
+
+button, input, select, textarea, .navbar, footer {
+    font-family: var(--font-main);
 }
 
 /* Premium Custom Scrollbar for WebKit (Chrome, Safari, Edge, Opera) */
@@ -83,7 +129,7 @@ footer,
 .hero-section,
 [class*="-hero-section"],
 [class*="hero-section"] {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
 }
 
@@ -93,10 +139,14 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-main);
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--text-light);
 }
+h1 { font-size: clamp(2.4rem, 4.5vw, 4rem); line-height: 1.15; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.2; }
+h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.28; }
 
 .display-3,
 .display-4,
@@ -1042,3 +1092,33 @@ body.scrolled #scroll-tracker {
         padding-bottom: 2rem !important;
     }
 }
+
+/* Lightweight replacement for used Animate.css classes */
+.animate__animated { animation-duration: 0.75s; animation-fill-mode: both; }
+.animate__delay-05s { animation-delay: 0.25s; }
+.animate__delay-1s, .animate__delay-1 { animation-delay: 0.5s; }
+.animate__delay-2s { animation-delay: 1s; }
+.animate__delay-3s { animation-delay: 1.5s; }
+@keyframes ptFadeInUp { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInDown { from { opacity: 0; transform: translate3d(0, -20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInLeft { from { opacity: 0; transform: translate3d(-20px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInRight { from { opacity: 0; transform: translate3d(20px, 0, 0); } to { opacity: 1; transform: none; } }
+.animate__fadeInUp { animation-name: ptFadeInUp; }
+.animate__fadeInDown { animation-name: ptFadeInDown; }
+.animate__fadeInLeft { animation-name: ptFadeInLeft; }
+.animate__fadeInRight { animation-name: ptFadeInRight; }
+
+/* Lightweight replacement for used Animate.css classes */
+.animate__animated { animation-duration: 0.75s; animation-fill-mode: both; }
+.animate__delay-05s { animation-delay: 0.25s; }
+.animate__delay-1s, .animate__delay-1 { animation-delay: 0.5s; }
+.animate__delay-2s { animation-delay: 1s; }
+.animate__delay-3s { animation-delay: 1.5s; }
+@keyframes ptFadeInUp { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInDown { from { opacity: 0; transform: translate3d(0, -20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInLeft { from { opacity: 0; transform: translate3d(-20px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes ptFadeInRight { from { opacity: 0; transform: translate3d(20px, 0, 0); } to { opacity: 1; transform: none; } }
+.animate__fadeInUp { animation-name: ptFadeInUp; }
+.animate__fadeInDown { animation-name: ptFadeInDown; }
+.animate__fadeInLeft { animation-name: ptFadeInLeft; }
+.animate__fadeInRight { animation-name: ptFadeInRight; }

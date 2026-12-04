@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const submitButtonText = submitButton ? submitButton.querySelector('.submit-text') : null;
         const spinner = submitButton ? submitButton.querySelector('.spinner-border') : null;
 
-        contactForm.addEventListener('submit', function(event) {
+        contactForm.addEventListener('submit', async function(event) {
             event.preventDefault(); // Stop normal submission
 
             // Client-side Validation Check
@@ -219,77 +219,36 @@ document.addEventListener('DOMContentLoaded', function() {
             if (submitButton) submitButton.disabled = true;
             if (spinner) spinner.classList.remove('visually-hidden');
             if (submitButtonText) submitButtonText.classList.add('visually-hidden');
-            if (messagesDiv) messagesDiv.innerHTML = ''; // Clear previous messages
+            if (messagesDiv) messagesDiv.innerHTML = '';
             contactForm.classList.remove('was-validated');
 
-            const formData = new FormData(contactForm);
-            const actionUrl = contactForm.getAttribute('action') || 'https://formspree.io/f/xyzngeoq';
+            const payload = Object.fromEntries(new FormData(contactForm).entries());
+            payload.formType = 'Contact Page Inquiry';
+            payload.pageUrl = window.location.href;
 
-            fetch(actionUrl, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(response => {
-                if (response.ok) {
-                    return response.json();
-                } else {
-                    return response.json().then(errorData => {
-                        let errorMessage = 'An error occurred during submission.';
-                        if (errorData.errors && errorData.errors.length > 0) {
-                            errorMessage = 'Please fix the following issues:';
-                            errorData.errors.forEach(err => {
-                                errorMessage += `<br>- ${err.field}: ${err.message}`;
-                            });
-                        } else if (errorData.error) {
-                            errorMessage = errorData.error;
-                        }
-                        throw new Error(errorMessage);
-                    }).catch((e) => {
-                        throw new Error(e.message || 'Server responded with error.');
-                    });
-                }
-            })
-            .then(data => {
-                if (data.ok) {
-                    if (messagesDiv) {
-                        messagesDiv.innerHTML = `<div class="alert alert-success alert-dismissible fade show small p-3" role="alert">
-                            Thank you! Your message has been sent successfully. We will get back to you shortly.
-                            <button type="button" class="btn-close btn-sm p-2" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>`;
-                        messagesDiv.setAttribute('role', 'status');
-                        messagesDiv.setAttribute('aria-live', 'polite');
-                        try { messagesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
-                    }
-                    contactForm.reset();
-                } else {
-                    if (messagesDiv) {
-                        messagesDiv.innerHTML = `<div class="alert alert-danger alert-dismissible fade show small p-3" role="alert">
-                            Oops! Something went wrong and we could not send your message. Please try again.
-                        </div>`;
-                        messagesDiv.setAttribute('role', 'status');
-                        messagesDiv.setAttribute('aria-live', 'polite');
-                        try { messagesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
-                    }
-                }
-            })
-            .catch(error => {
-                console.error('Submission error:', error);
+            try {
+                const result = window.PTSubmitForm
+                    ? await window.PTSubmitForm(payload)
+                    : { ok: false, via: 'offline' };
+
                 if (messagesDiv) {
-                    messagesDiv.innerHTML = `<div class="alert alert-danger alert-dismissible fade show small p-3" role="alert">
-                        ${error.message || 'A network or server error occurred. Please try again.'}
-                        <button type="button" class="btn-close btn-sm p-2" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>`;
+                    if (window.PTRenderFormSummary) {
+                        window.PTRenderFormSummary(messagesDiv, payload, result);
+                    } else if (result.ok) {
+                        messagesDiv.innerHTML = `<div class="alert alert-success small p-3" role="alert">Thank you! Your message has been sent to analyticspabitratech@gmail.com.</div>`;
+                    }
+                    messagesDiv.setAttribute('role', 'status');
+                    messagesDiv.setAttribute('aria-live', 'polite');
+                    try { messagesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
                 }
-            })
-            .finally(() => {
+                if (result.ok) {
+                    contactForm.reset();
+                }
+            } finally {
                 if (submitButton) submitButton.disabled = false;
                 if (spinner) spinner.classList.add('visually-hidden');
                 if (submitButtonText) submitButtonText.classList.remove('visually-hidden');
-            });
+            }
         });
     }
 
@@ -399,9 +358,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
             currentSlideIndex = index;
 
-            // 1. Update background slide elements
+            // 1. Update background slide elements (lazy-load image on demand)
             slides.forEach((slide, i) => {
                 if (i === index) {
+                    const lazyImg = slide.querySelector('img[data-src]');
+                    if (lazyImg) {
+                        lazyImg.src = lazyImg.getAttribute('data-src');
+                        lazyImg.removeAttribute('data-src');
+                    }
                     slide.classList.add('active');
                 } else {
                     slide.classList.remove('active');

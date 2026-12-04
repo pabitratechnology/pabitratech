@@ -68,7 +68,7 @@
 
                 const flag = this.dataset.flag;
                 const code = this.dataset.code;
-                const newPhone = this.dataset.fullphone || "+91 6370584682";
+                const newPhone = this.dataset.fullphone || "+91 8926256472";
                 const cleanPhone = newPhone.replace(/[\s()\-]/g, '');
 
                 // 1. Update Desktop Selector Button if visible/active
@@ -197,10 +197,9 @@
                 }
             }
 
-            auditForm.addEventListener('submit', function (e) {
+            auditForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
 
-                // Client-side validity
                 if (!this.checkValidity()) {
                     this.classList.add('was-validated');
                     messagesEl.innerHTML = `<div class="alert alert-warning small p-2" role="alert">Please complete all required fields before submitting.</div>`;
@@ -209,19 +208,9 @@
                     return;
                 }
 
-                // Trim access_key to avoid accidental spaces which cause invalid key errors
-                const accessInput = this.querySelector('input[name="access_key"]');
-                if (accessInput && typeof accessInput.value === 'string') {
-                    accessInput.value = accessInput.value.trim();
-                }
-
-                // If access_key is missing or empty, show a clear error to help debugging
-                if (!accessInput || !accessInput.value) {
-                    messagesEl.innerHTML = `<div class="alert alert-danger small p-2" role="alert">Invalid Form ID / Access Key. Please verify the hidden <strong>access_key</strong> value in the form and ensure there are no extra spaces.</div>`;
-                    messagesEl.setAttribute('aria-live', 'polite');
-                    try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
-                    return;
-                }
+                const payload = Object.fromEntries(new FormData(this).entries());
+                payload.formType = 'Free Website Audit';
+                payload.pageUrl = window.location.href;
 
                 const btn = this.querySelector('.audit-submit-btn');
                 const origHtml = btn ? btn.innerHTML : 'Sending...';
@@ -235,67 +224,132 @@
                 messagesEl.innerHTML = '';
                 messagesEl.removeAttribute('role');
 
-                fetch(this.action, {
-                    method: 'POST',
-                    body: new FormData(this),
-                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
-                })
-                .then(async res => {
-                    const text = await res.text();
-                    let data = {};
-                    try { data = text ? JSON.parse(text) : {}; } catch (err) { data = { raw: text }; }
+                const result = await window.PTSubmitForm(payload);
+                window.PTRenderFormSummary(messagesEl, payload, result);
+                messagesEl.setAttribute('aria-live', 'polite');
+                try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
 
-                    if (res.ok) {
-                        // Prefer server message if available
-                        const successMsg = (data.message || data.success || 'Thank you! Your free audit request has been received. Check your email for details.');
-                        messagesEl.innerHTML = `<div class="alert alert-success small p-3" role="status">${successMsg}</div>`;
-                        messagesEl.setAttribute('aria-live', 'polite');
-                        try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
-                        this.reset();
-                        // small visual confirmation on button
-                        if (btn) {
-                            btn.innerHTML = '<i class="fas fa-check me-2" aria-hidden="true"></i>Request Sent';
-                            btn.style.background = '#25d366';
-                            btn.style.color = '#fff';
-                        }
-                        // close the modal after a short pause
-                        setTimeout(() => {
-                            closeAudit();
-                            if (btn) {
-                                btn.innerHTML = origHtml;
-                                btn.style.background = '';
-                                btn.style.color = '';
-                                btn.disabled = false;
-                                btn.removeAttribute('aria-disabled');
-                            }
-                        }, 2200);
-                    } else {
-                        // show server-provided error details when possible
-                        const errMsg = (data.error || data.message || 'We could not process your request. Please try again later.');
-                        messagesEl.innerHTML = `<div class="alert alert-danger small p-3" role="alert">${errMsg}</div>`;
-                        messagesEl.setAttribute('aria-live', 'polite');
-                        try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
-                        if (btn) {
-                            btn.innerHTML = origHtml;
-                            btn.disabled = false;
-                            btn.removeAttribute('aria-disabled');
-                        }
+                if (result.ok) {
+                    this.reset();
+                    this.classList.remove('was-validated');
+                }
+                if (btn) {
+                    btn.innerHTML = result.ok
+                        ? '<i class="fas fa-check me-2" aria-hidden="true"></i>Submitted'
+                        : origHtml;
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-disabled');
+                    if (result.ok) {
+                        setTimeout(() => { btn.innerHTML = origHtml; }, 3500);
                     }
-                })
-                .catch((err) => {
-                    console.error('Audit submit error:', err);
-                    messagesEl.innerHTML = `<div class="alert alert-danger small p-3" role="alert">A network error occurred. Please check your connection and try again.</div>`;
-                    messagesEl.setAttribute('aria-live', 'polite');
-                    try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-                    if (btn) {
-                        btn.innerHTML = origHtml;
-                        btn.disabled = false;
-                        btn.removeAttribute('aria-disabled');
-                    }
-                });
+                }
             });
         }
     }
+
+    // ── Shared Form Submission + Clear Summary Card (Local Node + GitHub Pages) ──
+    function escHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function formatPlainSummary(payload) {
+        const lines = [`*${payload.formType || 'Website Inquiry'}* — Pabitra Technology`];
+        Object.entries(payload).forEach(([k, v]) => {
+            if (k === 'formType' || !v || !String(v).trim()) return;
+            const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            lines.push(`${label}: ${String(v).trim()}`);
+        });
+        return lines.join('\n');
+    }
+
+    window.PTSubmitForm = async function (payload) {
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const endpoints = [];
+        if (window.PT_MAIL_ENDPOINT) {
+            endpoints.push({ url: window.PT_MAIL_ENDPOINT, type: 'node' });
+        } else if (isLocal) {
+            endpoints.push({ url: '/api/send-mail', type: 'node' });
+        }
+        // Static GitHub Pages fallback (no API key required; delivers to analyticspabitratech@gmail.com)
+        endpoints.push({ url: 'https://formsubmit.co/ajax/analyticspabitratech@gmail.com', type: 'formsubmit' });
+
+        for (const ep of endpoints) {
+            try {
+                const bodyObj = ep.type === 'formsubmit'
+                    ? {
+                        ...payload,
+                        _subject: `[Pabitra Tech] ${payload.formType || 'Website Inquiry'}${payload.name ? ' — ' + payload.name : ''}`,
+                        _template: 'table',
+                        _captcha: 'false'
+                    }
+                    : payload;
+
+                const res = await fetch(ep.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(bodyObj)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && (data.ok || data.success === 'true' || data.success === true || ep.type === 'formsubmit')) {
+                    return { ok: true, via: ep.type, data };
+                }
+            } catch (err) {
+                console.warn('Endpoint failed, trying next:', ep.url, err);
+            }
+        }
+        return { ok: false, via: 'offline' };
+    };
+
+    window.PTRenderFormSummary = function (container, payload, result) {
+        if (!container) return;
+        const ignored = new Set(['formType', 'access_key', '_gotcha']);
+        const rows = Object.entries(payload)
+            .filter(([k, v]) => !ignored.has(k) && v !== undefined && String(v).trim() !== '')
+            .map(([k, v]) => {
+                const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                return `<tr><th style="text-align:left;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.12);color:#00C4FF;font-weight:600;width:34%;vertical-align:top;">${escHtml(label)}</th><td style="padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.12);word-break:break-word;">${escHtml(v)}</td></tr>`;
+            })
+            .join('');
+
+        const plain = formatPlainSummary(payload);
+        const waUrl = `https://wa.me/918926256472?text=${encodeURIComponent(plain)}`;
+        const mailtoUrl = `mailto:analyticspabitratech@gmail.com?subject=${encodeURIComponent('[Pabitra Tech] ' + (payload.formType || 'Inquiry'))}&body=${encodeURIComponent(plain)}`;
+
+        const badge = result.ok
+            ? `<div class="d-flex align-items-center gap-2 text-success fw-semibold mb-2"><i class="fas fa-check-circle"></i><span>Submitted! Sent to analyticspabitratech@gmail.com</span></div>`
+            : `<div class="d-flex align-items-center gap-2 text-warning fw-semibold mb-2"><i class="fas fa-info-circle"></i><span>Your details are ready below — send instantly via WhatsApp or Email:</span></div>`;
+
+        container.innerHTML = `
+            <div class="p-3 rounded-3 border" style="background:rgba(10,25,47,0.92);border-color:rgba(0,196,255,0.35)!important;color:#E6F0FF;">
+                ${badge}
+                <div class="table-responsive">
+                    <table class="w-100 small" style="border-collapse:collapse;">${rows}</table>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">
+                        <i class="fab fa-whatsapp me-1"></i>Send on WhatsApp (+91 8926256472)
+                    </a>
+                    ${!result.ok ? `<a href="${mailtoUrl}" class="btn btn-info btn-sm"><i class="fas fa-envelope me-1"></i>Open Email App</a>` : ''}
+                    <button type="button" class="btn btn-outline-light btn-sm pt-copy-lead-btn">
+                        <i class="fas fa-copy me-1"></i>Copy Details
+                    </button>
+                </div>
+            </div>`;
+
+        const copyBtn = container.querySelector('.pt-copy-lead-btn');
+        if (copyBtn && navigator.clipboard) {
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(plain).then(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+                    setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy me-1"></i>Copy Details'; }, 2000);
+                });
+            });
+        }
+    };
 
     // ── 6. Back to Top Button ────────────────────────────────────────────────
     function initBackToTop() {
@@ -314,6 +368,51 @@
         onScroll(); // Run immediately
     }
 
+    // ── 7. Newsletter Form Handler ───────────────────────────────────────────
+    function initNewsletterForm() {
+        const form = document.getElementById('newsletterForm');
+        if (!form) return;
+
+        let statusEl = form.querySelector('.newsletter-status');
+        if (!statusEl) {
+            statusEl = document.createElement('div');
+            statusEl.className = 'newsletter-status small mt-2';
+            form.appendChild(statusEl);
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const emailInput = form.querySelector('input[type="email"]');
+            const btn = form.querySelector('.newsletter-btn');
+            if (!emailInput || !emailInput.checkValidity()) {
+                statusEl.innerHTML = '<span class="text-warning">Please enter a valid email address.</span>';
+                return;
+            }
+            const origHtml = btn ? btn.innerHTML : 'Subscribe';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = 'Subscribing...';
+            }
+            statusEl.innerHTML = '';
+            const payload = {
+                formType: 'Newsletter Subscription',
+                email: emailInput.value.trim(),
+                pageUrl: window.location.href
+            };
+            const result = await window.PTSubmitForm(payload);
+            if (result.ok) {
+                statusEl.innerHTML = `<span class="text-success"><i class="fas fa-check-circle me-1"></i>Subscribed (${escHtml(payload.email)})!</span>`;
+                form.reset();
+            } else {
+                statusEl.innerHTML = `<span class="text-warning">Could not send automatically. <a href="mailto:analyticspabitratech@gmail.com?subject=Newsletter%20Signup&body=${encodeURIComponent(payload.email)}" class="text-info">Email us directly</a>.</span>`;
+            }
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        });
+    }
+
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -322,6 +421,7 @@
         initMobileDropdowns();
         initAuditModal();
         initBackToTop();
+        initNewsletterForm();
     }
 
     if (document.readyState === 'loading') {

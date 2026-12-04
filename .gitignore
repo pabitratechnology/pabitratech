@@ -1,4 +1,6 @@
 node_modules/ 
+.env
+*.xlsx
 .DS_Store 
 CNAME_backup 
 *.log 

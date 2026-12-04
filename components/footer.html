@@ -17,14 +17,16 @@
                     <p class="newsletter-sub">Get weekly insights, tips & news delivered to your inbox.</p>
                 </div>
                 <div class="col-lg-7">
-                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <form class="newsletter-form" id="newsletterForm" action="/api/send-mail" method="POST" novalidate>
                         <div class="newsletter-input-wrap">
-                            <input type="email" class="newsletter-input" placeholder="Enter your email address..." aria-label="Email Address" required>
+                            <input type="email" name="email" class="newsletter-input"
+                                placeholder="Enter your email address..." aria-label="Email Address" required>
                             <button type="submit" class="newsletter-btn">
                                 Subscribe <i class="fas fa-arrow-right ms-2"></i>
                             </button>
                         </div>
-                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.</p>
+                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.
+                        </p>
                     </form>
                 </div>
             </div>
@@ -38,9 +40,15 @@
 
                 <!-- Col 1: About & Logo -->
                 <div class="col-lg-4 col-md-6">
-                    <a  href="/" class="footer-logo-wrap" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology White Logo" class="footer-logo-img" width="237" height="97" loading="eager"></a>
+                    <a href="/" class="footer-logo-wrap" aria-label="Pabitra Technology — Home">
+                        <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-dark" width="217" height="74" loading="eager">
+                        <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-light" width="217" height="74" loading="eager">
+                    </a>
                     <p class="footer-about-text">
-                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing, web &amp; app development, and tech solutions that drive real business growth.
+                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing,
+                        web &amp; app development, and tech solutions that drive real business growth.
                     </p>
 
                     <!-- Trust Badges -->
@@ -61,22 +69,28 @@
 
                     <!-- Social Icons -->
                     <div class="footer-socials mt-4">
-                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook" target="_blank" aria-label="Facebook" title="Facebook">
+                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook"
+                            target="_blank" aria-label="Facebook" title="Facebook">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram" target="_blank" aria-label="Instagram" title="Instagram">
+                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram"
+                            target="_blank" aria-label="Instagram" title="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/company/pabitra-technology/" class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+                        <a href="https://www.linkedin.com/company/pabitra-technology/"
+                            class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank" aria-label="Twitter/X" title="Twitter">
+                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank"
+                            aria-label="Twitter/X" title="Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://wa.me/916370584682" class="footer-social-icon whatsapp" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+                        <a href="https://wa.me/918926256472" class="footer-social-icon whatsapp" target="_blank"
+                            aria-label="WhatsApp" title="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube" target="_blank" aria-label="YouTube" title="YouTube">
+                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube"
+                            target="_blank" aria-label="YouTube" title="YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -86,7 +100,8 @@
                 <div class="col-lg-2 col-md-6 col-6">
                     <h6 class="footer-col-title">Our Services</h6>
                     <ul class="footer-link-list">
-                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital Marketing</a></li>
+                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital
+                                Marketing</a></li>
                         <li><a href="/services/seo/"><i class="fas fa-angle-right"></i> SEO Services</a></li>
                         <li><a href="/services/ppc/"><i class="fas fa-angle-right"></i> PPC Advertising</a></li>
                         <li><a href="/services/smm/"><i class="fas fa-angle-right"></i> Social Media</a></li>
@@ -95,8 +110,10 @@
                         <li><a href="/services/ecommerce/"><i class="fas fa-angle-right"></i> E-commerce</a></li>
                         <li><a href="/services/graphics-uiux/"><i class="fas fa-angle-right"></i> UI/UX Design</a></li>
                         <li><a href="/services/cloud/"><i class="fas fa-angle-right"></i> Cloud Solutions</a></li>
+                        <li><a href="/services/crm/"><i class="fas fa-angle-right"></i> Travel &amp; Custom CRM</a></li>
                         <li><a href="/services/security/"><i class="fas fa-angle-right"></i> Cyber Security</a></li>
-                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a></li>
+                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -107,7 +124,8 @@
                         <li><a href="/about/"><i class="fas fa-angle-right"></i> About Us</a></li>
                         <li><a href="/portfolio/"><i class="fas fa-angle-right"></i> Our Portfolio</a></li>
                         <li><a href="/blog/"><i class="fas fa-angle-right"></i> Blog & Insights</a></li>
-                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span class="hiring-tag">Hiring</span></a></li>
+                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span
+                                    class="hiring-tag">Hiring</span></a></li>
                         <li><a href="/contact/"><i class="fas fa-angle-right"></i> Contact Us</a></li>
                         <li><a href="/privacy/"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
                         <li><a href="/terms/"><i class="fas fa-angle-right"></i> Terms of Service</a></li>
@@ -126,7 +144,7 @@
                             </div>
                             <div>
                                 <strong>Our Location</strong>
-                                <span>Bhubaneswar, Odisha, India — 751001</span>
+                                <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer">Ekamra Marg, near Airport, Bhimpur, Forest Park, Bhubaneswar, Odisha 751020</a>
                             </div>
                         </li>
                         <li>
@@ -134,9 +152,12 @@
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div>
-                                <strong>Call Us Anytime</strong>
+                                <strong>Call / WhatsApp Anytime</strong>
+                                <a href="tel:+918926256472">+91 8926256472 (Primary)</a>
+                                <a href="https://wa.me/918926256472" target="_blank" rel="noopener noreferrer">WhatsApp:
+                                    +91 8926256472</a>
                                 <a href="tel:+916370584682">+91 6370584682</a>
-                                <a href="tel:+919861117158">+91 9861117158</a>
+                                <a href="tel:+919861117158">+91 98611 17158</a>
                             </div>
                         </li>
                         <li>
@@ -161,11 +182,39 @@
                     </ul>
 
                     <!-- Map Button -->
-                    <a href="https://maps.google.com/?q=Bhubaneswar,Odisha,India" target="_blank" class="footer-map-btn mt-3">
+                    <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer"
+                        class="footer-map-btn mt-3">
                         <i class="fas fa-map me-2"></i> View on Google Maps
                     </a>
                 </div>
 
+            </div>
+
+            <!-- Regional & National Hubs Links -->
+            <div class="row mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-12">
+                    <p class="small text-muted mb-2"><strong class="text-light">Regional &amp; National Hubs:</strong>
+                        <a href="/software-company-bhubaneswar/" class="text-info text-decoration-none ms-2">Software
+                            Company in Bhubaneswar</a> ·
+                        <a href="/software-company-odisha/" class="text-info text-decoration-none">Software Company in
+                            Odisha</a> ·
+                        <a href="/software-company-india/" class="text-info text-decoration-none">Software Company in
+                            India</a> ·
+                        <a href="/it-company-odisha/" class="text-info text-decoration-none">IT Company in Odisha</a> ·
+                        <a href="/it-support-bhubaneswar/" class="text-info text-decoration-none">Tech Support in
+                            Bhubaneswar</a> ·
+                        <a href="/web-development-company-bhubaneswar/" class="text-info text-decoration-none">Web
+                            Development in Bhubaneswar</a> ·
+                        <a href="/web-development-company-india/" class="text-info text-decoration-none">Web Development
+                            in India</a> ·
+                        <a href="/digital-marketing-agency-bhubaneswar/" class="text-info text-decoration-none">Digital
+                            Marketing in Bhubaneswar</a> ·
+                        <a href="/digital-marketing-agency-odisha/" class="text-info text-decoration-none">Digital
+                            Marketing in Odisha</a> ·
+                        <a href="/digital-marketing-agency-india/" class="text-info text-decoration-none">Digital
+                            Marketing in India</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -208,17 +257,22 @@
 </div>
 
 
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/916370584682?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
-   class="whatsapp-float" target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-tooltip">Chat with us!</span>
-</a>
-
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
+<!-- Floating Action Stack (Back to Top + WhatsApp + Call) -->
+<div class="pt-float-stack" aria-label="Quick contact actions">
+    <button class="back-to-top pt-float-btn pt-float-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <a href="https://wa.me/918926256472?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
+        class="whatsapp-float pt-float-btn pt-float-wa" target="_blank" rel="noopener noreferrer"
+        title="Chat on WhatsApp (+91 8926256472)" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+    <a href="tel:+918926256472" class="pt-float-btn pt-float-call" title="Call +91 8926256472"
+        aria-label="Call Pabitra Technology">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+    </a>
+</div>
 
 <script>
     // Auto-update copyright year
@@ -237,7 +291,7 @@
     // Newsletter Form
     const nlForm = document.getElementById('newsletterForm');
     if (nlForm) {
-        nlForm.addEventListener('submit', function(e) {
+        nlForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const input = this.querySelector('.newsletter-input');
             if (input && input.value) {

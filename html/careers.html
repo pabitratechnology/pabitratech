@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <!-- === ADVANCED SEO METADATA === -->
     <title>Join Our Team: Careers & Jobs in Bhubaneswar | Pabitra Technology</title>
     <meta name="description" content="Start your career with Pabitra Technology. Explore active job openings for web developers, SEO specialists, UI/UX designers, and project managers in Bhubaneswar.">
@@ -27,11 +31,6 @@
     
     
 <!-- === ADVANCED SEO METADATA === -->
-    
-    
-    
-    
-<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- === SEO: Title & Description for Careers Page === -->
     
@@ -41,9 +40,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- === Custom CSS (New file for careers page) === -->
@@ -55,8 +52,23 @@
     <!-- Favicon -->
     <link rel="icon" href="/images/pabitra1.webp" type="image/png">
 
-    <link rel="stylesheet" href="/CSS/components.css">
-    </head>
+    <style id="pt-critical-css">/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;overflow-x:clip;}
+body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;line-height:1.7;}
+@media(max-width:991.98px){body{padding-top:72px;}}</style>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/CSS/core.min.css">
+</head>
 <body>
 <!-- START_HEADER_COMPONENT -->
 <!-- ============================================================
@@ -67,6 +79,26 @@
      - Free Website Audit modal form
      - Fully mobile responsive
      ============================================================ -->
+
+<!-- ====== PHASE 1: TOP SCROLL PROGRESS & BRANDED PRELOADER ====== -->
+<div id="pt-top-progress" aria-hidden="true"><div id="pt-top-progress-bar"></div></div>
+<div id="pt-preloader" role="status" aria-label="Loading Pabitra Technology">
+    <div class="pt-preloader-ring"></div>
+    <span class="pt-preloader-label">Pabitra Technology</span>
+</div>
+<script>
+    (function () {
+        try {
+            if (localStorage.getItem('pt_theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            if (sessionStorage.getItem('pt_visited') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var p = document.getElementById('pt-preloader');
+                if (p) p.style.display = 'none';
+            }
+        } catch (e) {}
+    })();
+</script>
 
 <!-- ====== FREE WEBSITE AUDIT MODAL ====== -->
 <div class="audit-modal-overlay" id="auditModalOverlay">
@@ -79,7 +111,7 @@
             <h4>Free Website Audit Report</h4>
             <p>Get a comprehensive SEO &amp; performance audit — 100% Free, delivered in 24 hours.</p>
         </div>
-        <form class="audit-form" id="auditForm" action="https://formspree.io/f/mzdwnvwp" method="POST">
+        <form class="audit-form" id="auditForm" action="/api/send-mail" method="POST">
             <input type="hidden" name="subject" value="New Free Website Audit Request - Pabitra Technology">
             <input type="hidden" name="from_name" value="Pabitra Audit Portal">
             <div class="audit-form-group">
@@ -121,9 +153,9 @@
 
                 <!-- LEFT: Contact details -->
                 <div class="top-bar-left d-flex align-items-center gap-3">
-                    <a href="tel:+916370584682" class="tbl-item dynamic-phone-link">
+                    <a href="tel:+918926256472" class="tbl-item dynamic-phone-link">
                         <i class="fas fa-phone-alt"></i>
-                        <span class="dynamic-phone-text">+91 6370584682</span>
+                        <span class="dynamic-phone-text">+91 8926256472</span>
                     </a>
                     <span class="tbl-sep d-none d-md-inline">|</span>
                     <a href="mailto:infopabitratechnology@gmail.com" class="tbl-item d-none d-md-flex">
@@ -147,7 +179,7 @@
                         <a href="https://www.instagram.com/pabitratechnology/" class="tb-social instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.linkedin.com/company/pabitra-technology/" class="tb-social linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         <a href="https://x.com/PabitraTech2025" class="tb-social twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/916370584682" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/918926256472" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
 
                     <span class="tbl-sep d-none d-sm-inline">|</span>
@@ -160,7 +192,7 @@
                             <i class="fas fa-chevron-down caret ms-1"></i>
                         </button>
                         <div class="country-dropdown" id="countryDropdown">
-                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                             <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                             <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                             <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -196,10 +228,16 @@
         <div class="container-xl">
 
             <!-- Brand Logo -->
-            <a  class="navbar-brand brand-logo" href="/" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology" class="logo-img" width="237" height="97" loading="eager"></a>
+            <a class="navbar-brand brand-logo" href="/" aria-label="Pabitra Technology — Home">
+                <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" class="logo-img logo-dark" width="217" height="74" loading="eager">
+                <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology" class="logo-img logo-light" width="217" height="74" loading="eager">
+            </a>
 
-            <!-- Mobile: Audit + Hamburger -->
+            <!-- Mobile: Theme Toggle + Audit + Hamburger -->
             <div class="d-flex d-xl-none align-items-center gap-2 ms-auto">
+                <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
                 <button class="tb-audit-btn mobile-audit" id="openAuditModalMobile" type="button" aria-label="Request Free Website Audit">
                     <i class="fas fa-chart-bar"></i>
                 </button>
@@ -293,6 +331,7 @@
                                             <li><a href="/services/graphics-uiux/" class="mega-link"><i class="fas fa-paint-brush"></i><span><strong>UI/UX &amp; Graphic Design</strong><small>Stunning interfaces</small></span></a></li>
                                             <li><a href="/services/api-cms/" class="mega-link"><i class="fas fa-plug"></i><span><strong>API &amp; CMS Integration</strong><small>Connect your systems</small></span></a></li>
                                             <li><a href="/services/custom-software/" class="mega-link"><i class="fas fa-cogs"></i><span><strong>Custom Software Dev</strong><small>Tailored business tools</small></span></a></li>
+                                            <li><a href="/services/crm/" class="mega-link"><i class="fas fa-hotel"></i><span><strong>Travel, Hotel &amp; Custom CRM</strong><small>Flagship agency &amp; B2B CRM</small></span></a></li>
                                             <li><a href="/services/pwa/" class="mega-link"><i class="fas fa-window-restore"></i><span><strong>PWA Development</strong><small>App-like web experience</small></span></a></li>
                                             <li><a href="/services/saas/" class="mega-link"><i class="fas fa-cube"></i><span><strong>SaaS Development</strong><small>Scalable cloud products</small></span></a></li>
                                         </ul>
@@ -339,7 +378,63 @@
                                         </a>
                                     </div>
 
+                                    <!-- Regional & National Practice Hubs -->
+                                    <div class="col-12 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 small">
+                                            <span class="text-info fw-bold me-1">Regional Hubs:</span>
+                                            <a href="/software-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Software Bhubaneswar</a> ·
+                                            <a href="/software-company-odisha/" class="text-light text-decoration-none opacity-75">Software Odisha</a> ·
+                                            <a href="/software-company-india/" class="text-light text-decoration-none opacity-75">Software India</a> ·
+                                            <a href="/it-company-odisha/" class="text-light text-decoration-none opacity-75">IT Company Odisha</a> ·
+                                            <a href="/it-support-bhubaneswar/" class="text-light text-decoration-none opacity-75">Tech Support Bhubaneswar</a> ·
+                                            <a href="/web-development-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Web Dev Bhubaneswar</a> ·
+                                            <a href="/web-development-company-india/" class="text-light text-decoration-none opacity-75">Web Dev India</a> ·
+                                            <a href="/digital-marketing-agency-bhubaneswar/" class="text-light text-decoration-none opacity-75">Marketing Bhubaneswar</a> ·
+                                            <a href="/digital-marketing-agency-odisha/" class="text-light text-decoration-none opacity-75">Marketing Odisha</a> ·
+                                            <a href="/digital-marketing-agency-india/" class="text-light text-decoration-none opacity-75">Marketing India</a>
+                                        </div>
+                                    </div>
+
                                 </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Products & CRM Dropdown -->
+                    <li class="nav-item dropdown simple-dropdown" id="productsDropdown">
+                        <a class="nav-link-custom" href="/services/crm/" id="productsBtn">
+                            Products &amp; CRM <i class="fas fa-chevron-down chevron-icon ms-1"></i>
+                        </a>
+                        <div class="simple-menu wide-menu">
+                            <div class="simple-menu-grid">
+                                <a href="/services/crm/" class="simple-item">
+                                    <i class="fas fa-hotel"></i>
+                                    <span><strong>Travel &amp; Hotel CRM</strong><small>Itineraries, rooms &amp; fleet</small></span>
+                                </a>
+                                <a href="/services/crm/#custom-crm" class="simple-item">
+                                    <i class="fas fa-users-cog"></i>
+                                    <span><strong>Custom CRM Systems</strong><small>Real estate, education &amp; B2B</small></span>
+                                </a>
+                                <a href="/services/saas/" class="simple-item">
+                                    <i class="fas fa-cube"></i>
+                                    <span><strong>SaaS Platforms</strong><small>Multi-tenant cloud apps</small></span>
+                                </a>
+                                <a href="/services/ecommerce/" class="simple-item">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span><strong>E-Commerce Engine</strong><small>UPI, GST &amp; order tracking</small></span>
+                                </a>
+                                <a href="https://job4odisha.com/" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span><strong>Job4Odisha Portal</strong><small>Web + Android collaboration</small></span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.job4odisha.app" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fab fa-google-play"></i>
+                                    <span><strong>Job4Odisha Android App</strong><small>Live on Google Play</small></span>
+                                </a>
+                            </div>
+                            <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between gap-2 px-2">
+                                <span class="small text-muted-light">Need a custom CRM or workflow?</span>
+                                <a href="/services/crm/" class="btn btn-cta-accent btn-sm py-1 px-2">Explore CRM</a>
                             </div>
                         </div>
                     </li>
@@ -454,7 +549,7 @@
                                 <i class="fas fa-chevron-down caret ms-auto"></i>
                             </button>
                             <div class="mobile-country-dropdown" id="mobileCountryDropdown">
-                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                                 <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                                 <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                                 <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -469,16 +564,20 @@
 
                     <div class="navbar-cta-buttons d-flex align-items-center gap-2">
                         <!-- Desktop Dynamic Call Button -->
-                        <a href="tel:+916370584682" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call us">
+                        <a href="tel:+918926256472" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call +91 8926256472">
                             <i class="fas fa-phone-alt"></i>
                         </a>
 
                         <!-- Mobile Dynamic Call Button (Full width, visible on mobile) -->
-                        <a href="tel:+916370584682" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
+                        <a href="tel:+918926256472" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
                             <i class="fas fa-phone-alt me-2"></i>
                             <span>Call Us: </span>
-                            <span class="dynamic-phone-text ms-1">+91 6370584682</span>
+                            <span class="dynamic-phone-text ms-1">+91 8926256472</span>
                         </a>
+
+                        <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                        </button>
 
                         <button type="button" class="btn-get-quote" id="navAuditBtn" aria-label="Request Free Website Audit">
                             <i class="fas fa-search-plus me-1"></i>Free Audit
@@ -522,7 +621,7 @@
                                         <li class="active" aria-current="page">Careers</li>
                         </ol>
                     </nav>
-<h1 class="display-4 fw-bold mb-3" style="font-family: 'Montserrat', sans-serif; letter-spacing: -1px; line-height: 1.2;">Innovate Your Future With <span class="gradient-word" style="background: linear-gradient(135deg, #00c4ff 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Odisha's Top Tech Team</span></h1>
+<h1 class="display-4 fw-bold mb-3" style="font-family: var(--font-main); letter-spacing: -1px; line-height: 1.2;">Innovate Your Future With <span class="gradient-word" style="background: linear-gradient(135deg, #00c4ff 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Odisha's Top Tech Team</span></h1>
                     <p class="lead text-muted-light mb-4" style="max-width: 640px; font-size: 1.15rem; color: #a0aec0; line-height: 1.7;">
                         Join a premium software engineering and digital design studio. Build cutting-edge products, master advanced tech stacks, and scale your potential in a vibrant workspace.
                     </p>
@@ -537,7 +636,7 @@
                 </div>
                 <div class="col-lg-5" data-aos="fade-left">
                     <div class="image-showcase-wrapper" style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 45px rgba(0,0,0,0.5);">
-                        <img src="/images/careers_illustration.webp" class="img-fluid" alt="Pabitra Tech Careers Illustration" style="width: 100%; transition: transform 0.5s ease;" width="1024" height="1024" loading="lazy">
+                        <img src="/images/careers_illustration.webp" class="img-fluid" alt="Pabitra Tech Careers Illustration" style="width: 100%; transition: transform 0.5s ease;" width="1024" height="1024" loading="lazy" decoding="async">
                         <div class="glass-float-card" style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center;">
                             <span style="font-weight: 700; color: #00c4ff; display: block; font-size: 1.1rem;">Bhubaneswar-Based Hub</span>
                             <span style="color: #a0aec0; font-size: 0.85rem;">Global Scale Projects & Flexible Dev Paradigms</span>
@@ -559,7 +658,7 @@
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6" data-aos="fade-right">
                         <span class="badge bg-primary-soft text-primary mb-2" style="background: rgba(0, 196, 255, 0.1); color: #00c4ff; padding: 6px 14px; border-radius: 50px; font-weight: 600;">Workplace Redefined</span>
-                        <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: 'Montserrat', sans-serif;">Where Engineering Passion <br>Meets Market Impact</h2>
+                        <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: var(--font-main);">Where Engineering Passion <br>Meets Market Impact</h2>
                         <p class="lead text-muted mb-4" style="color: #a0aec0; font-size: 1.1rem; line-height: 1.7;">
                             Pabitra Technology is a launchpad for world-class technical careers. We empower our software creators, digital marketers, and creative designers to own their workflows, design scalable systems, and collaborate directly with international brands.
                         </p>
@@ -570,9 +669,9 @@
                     </div>
                     <div class="col-lg-6" data-aos="fade-left">
                         <div class="position-relative p-2 rounded-4" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 30px 60px rgba(0,0,0,0.6);">
-                            <img src="/images/innovate_future.webp" class="img-fluid rounded-4" alt="Innovation Concept Illustration" style="width: 100%;" width="1024" height="1024" loading="lazy">
+                            <img src="/images/innovate_future.webp" class="img-fluid rounded-4" alt="Innovation Concept Illustration" style="width: 100%;" width="1024" height="1024" loading="lazy" decoding="async">
                             <div class="overlay-card p-3 p-md-4 rounded-3 text-center" style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); background: rgba(17, 34, 64, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); width: 85%; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">
-                                <h5 class="fw-bold text-primary mb-1" style="color: #00c4ff !important; font-size: 1.15rem;">Our Guiding Principle</h5>
+                                <h3 class="h5 fw-bold text-primary mb-1" style="color: #00c4ff !important; font-size: 1.15rem;">Our Guiding Principle</h3>
                                 <p class="small text-muted mb-0" style="color: #8892b0 !important; font-size: 0.85rem;">Continuous Innovation & Zero Compromise on Quality</p>
                             </div>
                         </div>
@@ -586,7 +685,7 @@
             <div class="container">
                 <div class="text-center mb-5" data-aos="fade-up">
                     <span class="badge bg-success-soft text-success mb-2" style="background: rgba(40, 167, 69, 0.15); color: #28a745; padding: 6px 14px; border-radius: 50px; font-weight: 600;">Premium Perks</span>
-                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: 'Montserrat', sans-serif;">Supporting Your Growth &amp; Well-being</h2>
+                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: var(--font-main);">Supporting Your Growth &amp; Well-being</h2>
                     <p class="lead text-muted mx-auto" style="max-width: 720px; color: #a0aec0;">
                         We believe that an inspired developer or marketer needs space, comfort, and security to construct exceptional systems. Here is exactly what we provide:
                     </p>
@@ -596,7 +695,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #00c4ff;"><i class="fas fa-heartbeat"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Health &amp; Wellness Program</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Health &amp; Wellness Program</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">Comprehensive health checkups, premium medical coverage, and flexible mental-wellness leaves.</p>
                         </div>
                     </div>
@@ -604,7 +703,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #8b5cf6;"><i class="fas fa-graduation-cap"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Learning Allowances</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Learning Allowances</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">100% reimbursement for technical certifications, research papers, and global industry courses.</p>
                         </div>
                     </div>
@@ -612,7 +711,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #28a745;"><i class="fas fa-laptop-code"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Top-Tier Workstations</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Top-Tier Workstations</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">Dual monitors, fast SSDs, ergonomic chairs, and high-performance machines tailored for high dev speeds.</p>
                         </div>
                     </div>
@@ -620,7 +719,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #17a2b8;"><i class="fas fa-wallet"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Performance Bonuses</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Performance Bonuses</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">Biannual reviews with transparent performance bonuses linked to high-quality code delivery and project successes.</p>
                         </div>
                     </div>
@@ -628,7 +727,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #dc3545;"><i class="fas fa-champagne-glasses"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Team Retreats &amp; Outings</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Team Retreats &amp; Outings</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">Weekend getaways, regular gaming nights, team dinners, and annual corporate retreats to reset and recharge.</p>
                         </div>
                     </div>
@@ -636,7 +735,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
                         <div class="benefit-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); transition: all 0.3s ease;">
                             <div class="benefit-icon mb-3 fs-1" style="color: #ffc107;"><i class="fas fa-mug-hot"></i></div>
-                            <h5 class="fw-semibold text-white mb-2" style="font-size: 1.25rem;">Unlimited Coffee &amp; Snacks</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2" style="font-size: 1.25rem;">Unlimited Coffee &amp; Snacks</h3>
                             <p class="small text-muted-light mb-0" style="color: #8892b0; font-size: 0.92rem;">A fully-stocked office kitchen offering unlimited espresso, fresh juices, and healthy protein snacks.</p>
                         </div>
                     </div>
@@ -649,7 +748,7 @@
             <div class="container">
                 <div class="text-center mb-5" data-aos="fade-up">
                     <span class="badge bg-info-soft text-info mb-2" style="background: rgba(0, 196, 255, 0.1); color: #00c4ff; padding: 6px 14px; border-radius: 50px; font-weight: 600;">Active Vacancies</span>
-                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: 'Montserrat', sans-serif;">Join Our High-Performance Studio</h2>
+                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: var(--font-main);">Join Our High-Performance Studio</h2>
                     <p class="lead text-muted mx-auto" style="max-width: 720px; color: #a0aec0;">
                         Are you ready to build robust products using clean coding principles? Review our open roles and apply to accelerate your career trajectory.
                     </p>
@@ -660,7 +759,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
                         <div class="job-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.3s ease; display: flex; flex-direction: column;">
                             <span class="badge mb-3 align-self-start" style="background: rgba(0, 196, 255, 0.15); color: #00c4ff; padding: 4px 10px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Full-Time</span>
-                            <h4 class="fw-bold text-white mb-2" style="font-size: 1.35rem;">Senior Web Engineer</h4>
+                            <h3 class="h4 fw-bold text-white mb-2" style="font-size: 1.35rem;">Senior Web Engineer</h3>
                             <p class="small mb-3" style="color: #00c4ff;"><i class="fas fa-map-marker-alt me-1"></i> Bhubaneswar Office / Hybrid</p>
                             <p class="small text-muted mb-4" style="color: #8892b0 !important; line-height: 1.6; flex-grow: 1;">
                                 Seek an advanced Frontend/Full-stack engineer proficient in Next.js 15, React, Node, and tailwind architecture to lead enterprise web system development.
@@ -678,7 +777,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
                         <div class="job-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.3s ease; display: flex; flex-direction: column;">
                             <span class="badge mb-3 align-self-start" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; padding: 4px 10px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Full-Time</span>
-                            <h4 class="fw-bold text-white mb-2" style="font-size: 1.35rem;">SEO &amp; Growth Specialist</h4>
+                            <h3 class="h4 fw-bold text-white mb-2" style="font-size: 1.35rem;">SEO &amp; Growth Specialist</h3>
                             <p class="small mb-3" style="color: #8b5cf6;"><i class="fas fa-map-marker-alt me-1"></i> Bhubaneswar Office</p>
                             <p class="small text-muted mb-4" style="color: #8892b0 !important; line-height: 1.6; flex-grow: 1;">
                                 Looking for a results-driven growth marketer to execute multi-channel organic campaigns, technical site audits, content optimizations, and Google partner ads.
@@ -696,7 +795,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
                         <div class="job-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.3s ease; display: flex; flex-direction: column;">
                             <span class="badge mb-3 align-self-start" style="background: rgba(40, 167, 69, 0.15); color: #28a745; padding: 4px 10px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Full-Time</span>
-                            <h4 class="fw-bold text-white mb-2" style="font-size: 1.35rem;">Flutter App Developer</h4>
+                            <h3 class="h4 fw-bold text-white mb-2" style="font-size: 1.35rem;">Flutter App Developer</h3>
                             <p class="small mb-3" style="color: #28a745;"><i class="fas fa-map-marker-alt me-1"></i> Bhubaneswar Office</p>
                             <p class="small text-muted mb-4" style="color: #8892b0 !important; line-height: 1.6; flex-grow: 1;">
                                 Seek an agile cross-platform developer capable of building premium, fast-loading iOS and Android mobile apps using the Flutter SDK ecosystem.
@@ -726,7 +825,7 @@
             <div class="container">
                 <div class="text-center mb-5" data-aos="fade-up">
                     <span class="badge bg-secondary-soft text-secondary mb-2" style="background: rgba(255, 255, 255, 0.1); color: #a0aec0; padding: 6px 14px; border-radius: 50px; font-weight: 600;">Selection Stream</span>
-                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: 'Montserrat', sans-serif;">Our Recruitment Lifecycle</h2>
+                    <h2 class="display-6 fw-bold mb-3 text-white" style="font-family: var(--font-main);">Our Recruitment Lifecycle</h2>
                     <p class="lead text-muted mx-auto" style="max-width: 720px; color: #a0aec0;">
                         We appreciate your energy and time. That's why we maintain a fast, high-transparency interview roadmap:
                     </p>
@@ -736,7 +835,7 @@
                     <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
                         <div class="process-step-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; position: relative;">
                             <div class="step-number text-primary mb-3" style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #00c4ff; color: #0A192F; font-size: 1.3rem; font-weight: 700; display: inline-flex; justify-content: center; align-items: center;">1</div>
-                            <h5 class="fw-semibold text-white mb-2">CV Submission</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2">CV Submission</h3>
                             <p class="small text-muted mb-0" style="color: #8892b0; font-size: 0.9rem;">Email us your comprehensive CV alongside relevant Github/Figma case portfolios.</p>
                         </div>
                     </div>
@@ -744,7 +843,7 @@
                     <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
                         <div class="process-step-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; position: relative;">
                             <div class="step-number text-primary mb-3" style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #00c4ff; color: #0A192F; font-size: 1.3rem; font-weight: 700; display: inline-flex; justify-content: center; align-items: center;">2</div>
-                            <h5 class="fw-semibold text-white mb-2">Technical Screen</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2">Technical Screen</h3>
                             <p class="small text-muted mb-0" style="color: #8892b0; font-size: 0.9rem;">A brief 30-min call focusing on core technical architectures and algorithmic concepts.</p>
                         </div>
                     </div>
@@ -752,7 +851,7 @@
                     <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
                         <div class="process-step-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; position: relative;">
                             <div class="step-number text-primary mb-3" style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #00c4ff; color: #0A192F; font-size: 1.3rem; font-weight: 700; display: inline-flex; justify-content: center; align-items: center;">3</div>
-                            <h5 class="fw-semibold text-white mb-2">Practical Assessment</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2">Practical Assessment</h3>
                             <p class="small text-muted mb-0" style="color: #8892b0; font-size: 0.9rem;">Showcase your coding speed or campaign setup with a clean sandbox real-world problem.</p>
                         </div>
                     </div>
@@ -760,7 +859,7 @@
                     <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
                         <div class="process-step-card h-100 p-4 rounded-4" style="background: rgba(17, 34, 64, 0.3); border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; position: relative;">
                             <div class="step-number text-primary mb-3" style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #00c4ff; color: #0A192F; font-size: 1.3rem; font-weight: 700; display: inline-flex; justify-content: center; align-items: center;">4</div>
-                            <h5 class="fw-semibold text-white mb-2">Final Meet &amp; Offer</h5>
+                            <h3 class="h5 fw-semibold text-white mb-2">Final Meet &amp; Offer</h3>
                             <p class="small text-muted mb-0" style="color: #8892b0; font-size: 0.9rem;">A chat with the executive leadership, alignment on compensation, and formal onboarding offer!</p>
                         </div>
                     </div>
@@ -771,7 +870,7 @@
         <!-- Call to Action Section - Existing design styled premium -->
         <section class="py-6 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, #071224 0%, #0A192F 100%); padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.05);">
             <div class="container position-relative" style="z-index: 5;" data-aos="zoom-in">
-                <h2 class="display-5 fw-bold mb-3 text-white" style="font-family: 'Montserrat', sans-serif;">Build the Future of Technology</h2>
+                <h2 class="display-5 fw-bold mb-3 text-white" style="font-family: var(--font-main);">Build the Future of Technology</h2>
                 <p class="lead mb-4 mx-auto" style="max-width: 720px; color: #a0aec0; font-size: 1.15rem;">
                    Join us in Bhubaneswar to engineer premium software architectures and execute game-changing digital growth campaigns. Your workspace is waiting.
                 </p>
@@ -798,14 +897,12 @@
     <!-- Scroll Progress & WhatsApp -->
     <!-- Scroll Progress & WhatsApp Widgets (Unified) -->
     <div id="scroll-tracker"><div id="scroll-dot"></div></div>
-    <a href="https://wa.me/916370584682?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services." class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
-        <i class="fab fa-whatsapp" aria-label="Chat on WhatsApp"></i>
-    </a>
+    
 
     <!-- JS Libraries & Custom Unified Script -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="/JS/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="/JS/main.js" defer></script>
 <!-- START_FOOTER_COMPONENT -->
 <!-- ============================================================
      PABITRA TECHNOLOGY — REUSABLE FOOTER COMPONENT
@@ -826,14 +923,16 @@
                     <p class="newsletter-sub">Get weekly insights, tips & news delivered to your inbox.</p>
                 </div>
                 <div class="col-lg-7">
-                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <form class="newsletter-form" id="newsletterForm" action="/api/send-mail" method="POST" novalidate>
                         <div class="newsletter-input-wrap">
-                            <input type="email" class="newsletter-input" placeholder="Enter your email address..." aria-label="Email Address" required>
+                            <input type="email" name="email" class="newsletter-input"
+                                placeholder="Enter your email address..." aria-label="Email Address" required>
                             <button type="submit" class="newsletter-btn">
                                 Subscribe <i class="fas fa-arrow-right ms-2"></i>
                             </button>
                         </div>
-                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.</p>
+                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.
+                        </p>
                     </form>
                 </div>
             </div>
@@ -847,9 +946,15 @@
 
                 <!-- Col 1: About & Logo -->
                 <div class="col-lg-4 col-md-6">
-                    <a  href="/" class="footer-logo-wrap" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology White Logo" class="footer-logo-img" width="237" height="97" loading="eager"></a>
+                    <a href="/" class="footer-logo-wrap" aria-label="Pabitra Technology — Home">
+                        <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-dark" width="217" height="74" loading="eager" decoding="async">
+                        <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-light" width="217" height="74" loading="eager" decoding="async">
+                    </a>
                     <p class="footer-about-text">
-                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing, web &amp; app development, and tech solutions that drive real business growth.
+                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing,
+                        web &amp; app development, and tech solutions that drive real business growth.
                     </p>
 
                     <!-- Trust Badges -->
@@ -870,22 +975,28 @@
 
                     <!-- Social Icons -->
                     <div class="footer-socials mt-4">
-                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook" target="_blank" aria-label="Facebook" title="Facebook">
+                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook"
+                            target="_blank" aria-label="Facebook" title="Facebook">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram" target="_blank" aria-label="Instagram" title="Instagram">
+                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram"
+                            target="_blank" aria-label="Instagram" title="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/company/pabitra-technology/" class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+                        <a href="https://www.linkedin.com/company/pabitra-technology/"
+                            class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank" aria-label="Twitter/X" title="Twitter">
+                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank"
+                            aria-label="Twitter/X" title="Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://wa.me/916370584682" class="footer-social-icon whatsapp" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+                        <a href="https://wa.me/918926256472" class="footer-social-icon whatsapp" target="_blank"
+                            aria-label="WhatsApp" title="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube" target="_blank" aria-label="YouTube" title="YouTube">
+                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube"
+                            target="_blank" aria-label="YouTube" title="YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -895,7 +1006,8 @@
                 <div class="col-lg-2 col-md-6 col-6">
                     <h6 class="footer-col-title">Our Services</h6>
                     <ul class="footer-link-list">
-                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital Marketing</a></li>
+                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital
+                                Marketing</a></li>
                         <li><a href="/services/seo/"><i class="fas fa-angle-right"></i> SEO Services</a></li>
                         <li><a href="/services/ppc/"><i class="fas fa-angle-right"></i> PPC Advertising</a></li>
                         <li><a href="/services/smm/"><i class="fas fa-angle-right"></i> Social Media</a></li>
@@ -904,8 +1016,10 @@
                         <li><a href="/services/ecommerce/"><i class="fas fa-angle-right"></i> E-commerce</a></li>
                         <li><a href="/services/graphics-uiux/"><i class="fas fa-angle-right"></i> UI/UX Design</a></li>
                         <li><a href="/services/cloud/"><i class="fas fa-angle-right"></i> Cloud Solutions</a></li>
+                        <li><a href="/services/crm/"><i class="fas fa-angle-right"></i> Travel &amp; Custom CRM</a></li>
                         <li><a href="/services/security/"><i class="fas fa-angle-right"></i> Cyber Security</a></li>
-                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a></li>
+                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -916,7 +1030,8 @@
                         <li><a href="/about/"><i class="fas fa-angle-right"></i> About Us</a></li>
                         <li><a href="/portfolio/"><i class="fas fa-angle-right"></i> Our Portfolio</a></li>
                         <li><a href="/blog/"><i class="fas fa-angle-right"></i> Blog & Insights</a></li>
-                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span class="hiring-tag">Hiring</span></a></li>
+                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span
+                                    class="hiring-tag">Hiring</span></a></li>
                         <li><a href="/contact/"><i class="fas fa-angle-right"></i> Contact Us</a></li>
                         <li><a href="/privacy/"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
                         <li><a href="/terms/"><i class="fas fa-angle-right"></i> Terms of Service</a></li>
@@ -935,7 +1050,7 @@
                             </div>
                             <div>
                                 <strong>Our Location</strong>
-                                <span>Bhubaneswar, Odisha, India — 751001</span>
+                                <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer">Ekamra Marg, near Airport, Bhimpur, Forest Park, Bhubaneswar, Odisha 751020</a>
                             </div>
                         </li>
                         <li>
@@ -943,9 +1058,12 @@
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div>
-                                <strong>Call Us Anytime</strong>
+                                <strong>Call / WhatsApp Anytime</strong>
+                                <a href="tel:+918926256472">+91 8926256472 (Primary)</a>
+                                <a href="https://wa.me/918926256472" target="_blank" rel="noopener noreferrer">WhatsApp:
+                                    +91 8926256472</a>
                                 <a href="tel:+916370584682">+91 6370584682</a>
-                                <a href="tel:+919861117158">+91 9861117158</a>
+                                <a href="tel:+919861117158">+91 98611 17158</a>
                             </div>
                         </li>
                         <li>
@@ -970,11 +1088,39 @@
                     </ul>
 
                     <!-- Map Button -->
-                    <a href="https://maps.google.com/?q=Bhubaneswar,Odisha,India" target="_blank" class="footer-map-btn mt-3">
+                    <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer"
+                        class="footer-map-btn mt-3">
                         <i class="fas fa-map me-2"></i> View on Google Maps
                     </a>
                 </div>
 
+            </div>
+
+            <!-- Regional & National Hubs Links -->
+            <div class="row mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-12">
+                    <p class="small text-muted mb-2"><strong class="text-light">Regional &amp; National Hubs:</strong>
+                        <a href="/software-company-bhubaneswar/" class="text-info text-decoration-none ms-2">Software
+                            Company in Bhubaneswar</a> ·
+                        <a href="/software-company-odisha/" class="text-info text-decoration-none">Software Company in
+                            Odisha</a> ·
+                        <a href="/software-company-india/" class="text-info text-decoration-none">Software Company in
+                            India</a> ·
+                        <a href="/it-company-odisha/" class="text-info text-decoration-none">IT Company in Odisha</a> ·
+                        <a href="/it-support-bhubaneswar/" class="text-info text-decoration-none">Tech Support in
+                            Bhubaneswar</a> ·
+                        <a href="/web-development-company-bhubaneswar/" class="text-info text-decoration-none">Web
+                            Development in Bhubaneswar</a> ·
+                        <a href="/web-development-company-india/" class="text-info text-decoration-none">Web Development
+                            in India</a> ·
+                        <a href="/digital-marketing-agency-bhubaneswar/" class="text-info text-decoration-none">Digital
+                            Marketing in Bhubaneswar</a> ·
+                        <a href="/digital-marketing-agency-odisha/" class="text-info text-decoration-none">Digital
+                            Marketing in Odisha</a> ·
+                        <a href="/digital-marketing-agency-india/" class="text-info text-decoration-none">Digital
+                            Marketing in India</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -1017,17 +1163,22 @@
 </div>
 
 
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/916370584682?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
-   class="whatsapp-float" target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-tooltip">Chat with us!</span>
-</a>
-
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
+<!-- Floating Action Stack (Back to Top + WhatsApp + Call) -->
+<div class="pt-float-stack" aria-label="Quick contact actions">
+    <button class="back-to-top pt-float-btn pt-float-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <a href="https://wa.me/918926256472?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
+        class="whatsapp-float pt-float-btn pt-float-wa" target="_blank" rel="noopener noreferrer"
+        title="Chat on WhatsApp (+91 8926256472)" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+    <a href="tel:+918926256472" class="pt-float-btn pt-float-call" title="Call +91 8926256472"
+        aria-label="Call Pabitra Technology">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+    </a>
+</div>
 
 <script>
     // Auto-update copyright year
@@ -1046,7 +1197,7 @@
     // Newsletter Form
     const nlForm = document.getElementById('newsletterForm');
     if (nlForm) {
-        nlForm.addEventListener('submit', function(e) {
+        nlForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const input = this.querySelector('.newsletter-input');
             if (input && input.value) {
@@ -1057,8 +1208,11 @@
         });
     }
 </script>
-
 <!-- END_FOOTER_COMPONENT -->
-    <script src="/JS/components.js"></script>
+    <script src="/JS/components.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="/JS/ui.js" defer></script>
+
+    <script src="/JS/motion.js" defer></script>
 </body>
 </html>

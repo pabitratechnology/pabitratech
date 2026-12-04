@@ -1,0 +1,27 @@
+{
+  "flagshipCollaboration": {
+    "name": "Job4Odisha",
+    "type": "Web Platform & Android Mobile App Collaboration",
+    "webUrl": "https://job4odisha.com/",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.job4odisha.app",
+    "summary": "Regional employment portal and Android mobile application connecting job seekers and employers across Odisha.",
+    "tags": ["Web Platform", "Android App", "Collaboration"]
+  },
+  "clients": [
+    { "name": "The Royal Journey", "url": "https://www.theroyaljourney.in/", "category": "Travel & Tourism", "services": ["Web Development", "Digital Marketing"] },
+    { "name": "Odisha Holiday Planners", "url": "https://www.odishaholidayplanners.com/", "category": "Travel & Tourism", "services": ["Web Development", "SEO & Marketing"] },
+    { "name": "Odisha Tour Travels", "url": "https://www.odishatourtravels.com/", "category": "Travel & Tourism", "services": ["Web Development", "Travel CRM"] },
+    { "name": "Our Dream Trip", "url": "https://www.ourdreamtrip.com/", "category": "Travel & Tourism", "services": ["Web Development", "Digital Marketing"] },
+    { "name": "Shibani Tour Travels", "url": "https://shibanitourtravels.com/", "category": "Travel & Tourism", "services": ["Web Development", "Lead Generation"] },
+    { "name": "Odisha Cars", "url": "https://odishacars.com/", "category": "Cab & Fleet", "services": ["Web Development", "SEO"] },
+    { "name": "Odisha Cabs", "url": "https://www.odishacabs.com/", "category": "Cab & Fleet", "services": ["Web Development", "Digital Marketing"] },
+    { "name": "Bhubaneswar Cab", "url": "https://bhubaneswarcab.com/", "category": "Cab & Fleet", "services": ["Web Development", "Local SEO"] },
+    { "name": "Urbania Tempo Travels", "url": "https://urbaniatempotravels.com/", "category": "Cab & Fleet", "services": ["Web Development", "Booking Funnel"] },
+    { "name": "OmegaOne", "url": "https://www.omegaone.co.in/", "category": "Corporate", "services": ["Web Development", "Digital Presence"] },
+    { "name": "KBSVM Education", "url": "https://kbsvmeducation.in/", "category": "Education", "services": ["Web Development", "Digital Marketing"] },
+    { "name": "MK Poultry", "url": "https://www.mkpoultry.in/", "category": "Agri & Business", "services": ["Web Development", "Digital Marketing"] },
+    { "name": "Pabitra Fixer", "url": "https://pabitrafixer.online/", "category": "Services Platform", "services": ["Web Development", "Product Engineering"] },
+    { "name": "Growbet Partners", "url": "https://growbetpartners.com/", "category": "Partner Platform", "services": ["Web Development", "Growth"] },
+    { "name": "Coolnut India", "url": "https://coolnutindia.com/", "category": "D2C & FMCG", "services": ["Web Development", "Digital Marketing"] }
+  ]
+}

@@ -7,6 +7,26 @@
      - Fully mobile responsive
      ============================================================ -->
 
+<!-- ====== PHASE 1: TOP SCROLL PROGRESS & BRANDED PRELOADER ====== -->
+<div id="pt-top-progress" aria-hidden="true"><div id="pt-top-progress-bar"></div></div>
+<div id="pt-preloader" role="status" aria-label="Loading Pabitra Technology">
+    <div class="pt-preloader-ring"></div>
+    <span class="pt-preloader-label">Pabitra Technology</span>
+</div>
+<script>
+    (function () {
+        try {
+            if (localStorage.getItem('pt_theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            if (sessionStorage.getItem('pt_visited') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var p = document.getElementById('pt-preloader');
+                if (p) p.style.display = 'none';
+            }
+        } catch (e) {}
+    })();
+</script>
+
 <!-- ====== FREE WEBSITE AUDIT MODAL ====== -->
 <div class="audit-modal-overlay" id="auditModalOverlay">
     <div class="audit-modal-box">
@@ -18,7 +38,7 @@
             <h4>Free Website Audit Report</h4>
             <p>Get a comprehensive SEO &amp; performance audit — 100% Free, delivered in 24 hours.</p>
         </div>
-        <form class="audit-form" id="auditForm" action="https://formspree.io/f/mzdwnvwp" method="POST">
+        <form class="audit-form" id="auditForm" action="/api/send-mail" method="POST">
             <input type="hidden" name="subject" value="New Free Website Audit Request - Pabitra Technology">
             <input type="hidden" name="from_name" value="Pabitra Audit Portal">
             <div class="audit-form-group">
@@ -60,9 +80,9 @@
 
                 <!-- LEFT: Contact details -->
                 <div class="top-bar-left d-flex align-items-center gap-3">
-                    <a href="tel:+916370584682" class="tbl-item dynamic-phone-link">
+                    <a href="tel:+918926256472" class="tbl-item dynamic-phone-link">
                         <i class="fas fa-phone-alt"></i>
-                        <span class="dynamic-phone-text">+91 6370584682</span>
+                        <span class="dynamic-phone-text">+91 8926256472</span>
                     </a>
                     <span class="tbl-sep d-none d-md-inline">|</span>
                     <a href="mailto:infopabitratechnology@gmail.com" class="tbl-item d-none d-md-flex">
@@ -86,7 +106,7 @@
                         <a href="https://www.instagram.com/pabitratechnology/" class="tb-social instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.linkedin.com/company/pabitra-technology/" class="tb-social linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         <a href="https://x.com/PabitraTech2025" class="tb-social twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/916370584682" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/918926256472" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
 
                     <span class="tbl-sep d-none d-sm-inline">|</span>
@@ -99,7 +119,7 @@
                             <i class="fas fa-chevron-down caret ms-1"></i>
                         </button>
                         <div class="country-dropdown" id="countryDropdown">
-                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                             <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                             <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                             <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -135,10 +155,16 @@
         <div class="container-xl">
 
             <!-- Brand Logo -->
-            <a  class="navbar-brand brand-logo" href="/" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology" class="logo-img" width="237" height="97" loading="eager"></a>
+            <a class="navbar-brand brand-logo" href="/" aria-label="Pabitra Technology — Home">
+                <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" class="logo-img logo-dark" width="217" height="74" loading="eager">
+                <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology" class="logo-img logo-light" width="217" height="74" loading="eager">
+            </a>
 
-            <!-- Mobile: Audit + Hamburger -->
+            <!-- Mobile: Theme Toggle + Audit + Hamburger -->
             <div class="d-flex d-xl-none align-items-center gap-2 ms-auto">
+                <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
                 <button class="tb-audit-btn mobile-audit" id="openAuditModalMobile" type="button" aria-label="Request Free Website Audit">
                     <i class="fas fa-chart-bar"></i>
                 </button>
@@ -232,6 +258,7 @@
                                             <li><a href="/services/graphics-uiux/" class="mega-link"><i class="fas fa-paint-brush"></i><span><strong>UI/UX &amp; Graphic Design</strong><small>Stunning interfaces</small></span></a></li>
                                             <li><a href="/services/api-cms/" class="mega-link"><i class="fas fa-plug"></i><span><strong>API &amp; CMS Integration</strong><small>Connect your systems</small></span></a></li>
                                             <li><a href="/services/custom-software/" class="mega-link"><i class="fas fa-cogs"></i><span><strong>Custom Software Dev</strong><small>Tailored business tools</small></span></a></li>
+                                            <li><a href="/services/crm/" class="mega-link"><i class="fas fa-hotel"></i><span><strong>Travel, Hotel &amp; Custom CRM</strong><small>Flagship agency &amp; B2B CRM</small></span></a></li>
                                             <li><a href="/services/pwa/" class="mega-link"><i class="fas fa-window-restore"></i><span><strong>PWA Development</strong><small>App-like web experience</small></span></a></li>
                                             <li><a href="/services/saas/" class="mega-link"><i class="fas fa-cube"></i><span><strong>SaaS Development</strong><small>Scalable cloud products</small></span></a></li>
                                         </ul>
@@ -278,7 +305,63 @@
                                         </a>
                                     </div>
 
+                                    <!-- Regional & National Practice Hubs -->
+                                    <div class="col-12 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 small">
+                                            <span class="text-info fw-bold me-1">Regional Hubs:</span>
+                                            <a href="/software-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Software Bhubaneswar</a> ·
+                                            <a href="/software-company-odisha/" class="text-light text-decoration-none opacity-75">Software Odisha</a> ·
+                                            <a href="/software-company-india/" class="text-light text-decoration-none opacity-75">Software India</a> ·
+                                            <a href="/it-company-odisha/" class="text-light text-decoration-none opacity-75">IT Company Odisha</a> ·
+                                            <a href="/it-support-bhubaneswar/" class="text-light text-decoration-none opacity-75">Tech Support Bhubaneswar</a> ·
+                                            <a href="/web-development-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Web Dev Bhubaneswar</a> ·
+                                            <a href="/web-development-company-india/" class="text-light text-decoration-none opacity-75">Web Dev India</a> ·
+                                            <a href="/digital-marketing-agency-bhubaneswar/" class="text-light text-decoration-none opacity-75">Marketing Bhubaneswar</a> ·
+                                            <a href="/digital-marketing-agency-odisha/" class="text-light text-decoration-none opacity-75">Marketing Odisha</a> ·
+                                            <a href="/digital-marketing-agency-india/" class="text-light text-decoration-none opacity-75">Marketing India</a>
+                                        </div>
+                                    </div>
+
                                 </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Products & CRM Dropdown -->
+                    <li class="nav-item dropdown simple-dropdown" id="productsDropdown">
+                        <a class="nav-link-custom" href="/services/crm/" id="productsBtn">
+                            Products &amp; CRM <i class="fas fa-chevron-down chevron-icon ms-1"></i>
+                        </a>
+                        <div class="simple-menu wide-menu">
+                            <div class="simple-menu-grid">
+                                <a href="/services/crm/" class="simple-item">
+                                    <i class="fas fa-hotel"></i>
+                                    <span><strong>Travel &amp; Hotel CRM</strong><small>Itineraries, rooms &amp; fleet</small></span>
+                                </a>
+                                <a href="/services/crm/#custom-crm" class="simple-item">
+                                    <i class="fas fa-users-cog"></i>
+                                    <span><strong>Custom CRM Systems</strong><small>Real estate, education &amp; B2B</small></span>
+                                </a>
+                                <a href="/services/saas/" class="simple-item">
+                                    <i class="fas fa-cube"></i>
+                                    <span><strong>SaaS Platforms</strong><small>Multi-tenant cloud apps</small></span>
+                                </a>
+                                <a href="/services/ecommerce/" class="simple-item">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span><strong>E-Commerce Engine</strong><small>UPI, GST &amp; order tracking</small></span>
+                                </a>
+                                <a href="https://job4odisha.com/" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span><strong>Job4Odisha Portal</strong><small>Web + Android collaboration</small></span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.job4odisha.app" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fab fa-google-play"></i>
+                                    <span><strong>Job4Odisha Android App</strong><small>Live on Google Play</small></span>
+                                </a>
+                            </div>
+                            <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between gap-2 px-2">
+                                <span class="small text-muted-light">Need a custom CRM or workflow?</span>
+                                <a href="/services/crm/" class="btn btn-cta-accent btn-sm py-1 px-2">Explore CRM</a>
                             </div>
                         </div>
                     </li>
@@ -393,7 +476,7 @@
                                 <i class="fas fa-chevron-down caret ms-auto"></i>
                             </button>
                             <div class="mobile-country-dropdown" id="mobileCountryDropdown">
-                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                                 <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                                 <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                                 <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -408,16 +491,20 @@
 
                     <div class="navbar-cta-buttons d-flex align-items-center gap-2">
                         <!-- Desktop Dynamic Call Button -->
-                        <a href="tel:+916370584682" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call us">
+                        <a href="tel:+918926256472" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call +91 8926256472">
                             <i class="fas fa-phone-alt"></i>
                         </a>
 
                         <!-- Mobile Dynamic Call Button (Full width, visible on mobile) -->
-                        <a href="tel:+916370584682" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
+                        <a href="tel:+918926256472" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
                             <i class="fas fa-phone-alt me-2"></i>
                             <span>Call Us: </span>
-                            <span class="dynamic-phone-text ms-1">+91 6370584682</span>
+                            <span class="dynamic-phone-text ms-1">+91 8926256472</span>
                         </a>
+
+                        <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                        </button>
 
                         <button type="button" class="btn-get-quote" id="navAuditBtn" aria-label="Request Free Website Audit">
                             <i class="fas fa-search-plus me-1"></i>Free Audit

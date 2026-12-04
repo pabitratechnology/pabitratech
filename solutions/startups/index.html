@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <!-- === ADVANCED SEO METADATA === -->
     <title>Custom IT & Software Solutions for Startups Industry | Pabitra Technology</title>
     <meta name="description" content="Custom web development, mobile apps, and 360° digital marketing systems engineered specifically for the Startups industry to streamline and scale operations.">
     <meta name="keywords" content="Startups software, custom Startups platform, industrial IT solutions Bhubaneswar, business automation Odisha, digital transformation, enterprise systems">
-    <link rel="canonical" href="https://pabitratechnology.com/solutions/startups/">
+    <link rel="canonical" href="https://pabitratechnology.com/solution-startups.html">
 <!-- === ADVANCED SEO METADATA === -->
     
     
@@ -27,11 +31,6 @@
     
     
 <!-- === ADVANCED SEO METADATA === -->
-    
-    
-    
-    
-<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- === SEO: Title & Description for Services Landing Page === -->
     
@@ -61,14 +60,14 @@
       "image": "https://pabitratechnology.com/images/pabitra250.webp",
       "@id": "https://pabitratechnology.com/services.html#professional-service",
       "url": "https://pabitratechnology.com/services.html",
-      "telephone": "+916370584682",
+      "telephone": "+918926256472",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Bhubaneswar",
         "addressLocality": "Bhubaneswar",
         "addressRegion": "Odisha",
-        "postalCode": "751001",
+        "postalCode": "751020",
         "addressCountry": "IN"
       },
       "geo": {
@@ -130,11 +129,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Animate.css -->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'">
     <!-- AOS (Animate On Scroll) CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
 
@@ -149,9 +146,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P236FM72');</script>
 
-    <link rel="stylesheet" href="/CSS/components.css">
     <link rel="stylesheet" href="/CSS/solutions.css">
-    </head>
+
+    <style id="pt-critical-css">/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;overflow-x:clip;}
+body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;line-height:1.7;}
+@media(max-width:991.98px){body{padding-top:72px;}}</style>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/CSS/core.min.css">
+</head>
 <body>
 <!-- START_HEADER_COMPONENT -->
 <!-- ============================================================
@@ -162,6 +175,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      - Free Website Audit modal form
      - Fully mobile responsive
      ============================================================ -->
+
+<!-- ====== PHASE 1: TOP SCROLL PROGRESS & BRANDED PRELOADER ====== -->
+<div id="pt-top-progress" aria-hidden="true"><div id="pt-top-progress-bar"></div></div>
+<div id="pt-preloader" role="status" aria-label="Loading Pabitra Technology">
+    <div class="pt-preloader-ring"></div>
+    <span class="pt-preloader-label">Pabitra Technology</span>
+</div>
+<script>
+    (function () {
+        try {
+            if (localStorage.getItem('pt_theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            if (sessionStorage.getItem('pt_visited') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var p = document.getElementById('pt-preloader');
+                if (p) p.style.display = 'none';
+            }
+        } catch (e) {}
+    })();
+</script>
 
 <!-- ====== FREE WEBSITE AUDIT MODAL ====== -->
 <div class="audit-modal-overlay" id="auditModalOverlay">
@@ -174,7 +207,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <h4>Free Website Audit Report</h4>
             <p>Get a comprehensive SEO &amp; performance audit — 100% Free, delivered in 24 hours.</p>
         </div>
-        <form class="audit-form" id="auditForm" action="https://formspree.io/f/mzdwnvwp" method="POST">
+        <form class="audit-form" id="auditForm" action="/api/send-mail" method="POST">
             <input type="hidden" name="subject" value="New Free Website Audit Request - Pabitra Technology">
             <input type="hidden" name="from_name" value="Pabitra Audit Portal">
             <div class="audit-form-group">
@@ -216,9 +249,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
                 <!-- LEFT: Contact details -->
                 <div class="top-bar-left d-flex align-items-center gap-3">
-                    <a href="tel:+916370584682" class="tbl-item dynamic-phone-link">
+                    <a href="tel:+918926256472" class="tbl-item dynamic-phone-link">
                         <i class="fas fa-phone-alt"></i>
-                        <span class="dynamic-phone-text">+91 6370584682</span>
+                        <span class="dynamic-phone-text">+91 8926256472</span>
                     </a>
                     <span class="tbl-sep d-none d-md-inline">|</span>
                     <a href="mailto:infopabitratechnology@gmail.com" class="tbl-item d-none d-md-flex">
@@ -242,7 +275,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         <a href="https://www.instagram.com/pabitratechnology/" class="tb-social instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.linkedin.com/company/pabitra-technology/" class="tb-social linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         <a href="https://x.com/PabitraTech2025" class="tb-social twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/916370584682" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/918926256472" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
 
                     <span class="tbl-sep d-none d-sm-inline">|</span>
@@ -255,7 +288,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <i class="fas fa-chevron-down caret ms-1"></i>
                         </button>
                         <div class="country-dropdown" id="countryDropdown">
-                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                             <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                             <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                             <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -291,10 +324,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="container-xl">
 
             <!-- Brand Logo -->
-            <a  class="navbar-brand brand-logo" href="/" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology" class="logo-img" width="237" height="97" loading="eager"></a>
+            <a class="navbar-brand brand-logo" href="/" aria-label="Pabitra Technology — Home">
+                <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" class="logo-img logo-dark" width="217" height="74" loading="eager">
+                <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology" class="logo-img logo-light" width="217" height="74" loading="eager">
+            </a>
 
-            <!-- Mobile: Audit + Hamburger -->
+            <!-- Mobile: Theme Toggle + Audit + Hamburger -->
             <div class="d-flex d-xl-none align-items-center gap-2 ms-auto">
+                <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
                 <button class="tb-audit-btn mobile-audit" id="openAuditModalMobile" type="button" aria-label="Request Free Website Audit">
                     <i class="fas fa-chart-bar"></i>
                 </button>
@@ -388,6 +427,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                             <li><a href="/services/graphics-uiux/" class="mega-link"><i class="fas fa-paint-brush"></i><span><strong>UI/UX &amp; Graphic Design</strong><small>Stunning interfaces</small></span></a></li>
                                             <li><a href="/services/api-cms/" class="mega-link"><i class="fas fa-plug"></i><span><strong>API &amp; CMS Integration</strong><small>Connect your systems</small></span></a></li>
                                             <li><a href="/services/custom-software/" class="mega-link"><i class="fas fa-cogs"></i><span><strong>Custom Software Dev</strong><small>Tailored business tools</small></span></a></li>
+                                            <li><a href="/services/crm/" class="mega-link"><i class="fas fa-hotel"></i><span><strong>Travel, Hotel &amp; Custom CRM</strong><small>Flagship agency &amp; B2B CRM</small></span></a></li>
                                             <li><a href="/services/pwa/" class="mega-link"><i class="fas fa-window-restore"></i><span><strong>PWA Development</strong><small>App-like web experience</small></span></a></li>
                                             <li><a href="/services/saas/" class="mega-link"><i class="fas fa-cube"></i><span><strong>SaaS Development</strong><small>Scalable cloud products</small></span></a></li>
                                         </ul>
@@ -434,7 +474,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                         </a>
                                     </div>
 
+                                    <!-- Regional & National Practice Hubs -->
+                                    <div class="col-12 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 small">
+                                            <span class="text-info fw-bold me-1">Regional Hubs:</span>
+                                            <a href="/software-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Software Bhubaneswar</a> ·
+                                            <a href="/software-company-odisha/" class="text-light text-decoration-none opacity-75">Software Odisha</a> ·
+                                            <a href="/software-company-india/" class="text-light text-decoration-none opacity-75">Software India</a> ·
+                                            <a href="/it-company-odisha/" class="text-light text-decoration-none opacity-75">IT Company Odisha</a> ·
+                                            <a href="/it-support-bhubaneswar/" class="text-light text-decoration-none opacity-75">Tech Support Bhubaneswar</a> ·
+                                            <a href="/web-development-company-bhubaneswar/" class="text-light text-decoration-none opacity-75">Web Dev Bhubaneswar</a> ·
+                                            <a href="/web-development-company-india/" class="text-light text-decoration-none opacity-75">Web Dev India</a> ·
+                                            <a href="/digital-marketing-agency-bhubaneswar/" class="text-light text-decoration-none opacity-75">Marketing Bhubaneswar</a> ·
+                                            <a href="/digital-marketing-agency-odisha/" class="text-light text-decoration-none opacity-75">Marketing Odisha</a> ·
+                                            <a href="/digital-marketing-agency-india/" class="text-light text-decoration-none opacity-75">Marketing India</a>
+                                        </div>
+                                    </div>
+
                                 </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Products & CRM Dropdown -->
+                    <li class="nav-item dropdown simple-dropdown" id="productsDropdown">
+                        <a class="nav-link-custom" href="/services/crm/" id="productsBtn">
+                            Products &amp; CRM <i class="fas fa-chevron-down chevron-icon ms-1"></i>
+                        </a>
+                        <div class="simple-menu wide-menu">
+                            <div class="simple-menu-grid">
+                                <a href="/services/crm/" class="simple-item">
+                                    <i class="fas fa-hotel"></i>
+                                    <span><strong>Travel &amp; Hotel CRM</strong><small>Itineraries, rooms &amp; fleet</small></span>
+                                </a>
+                                <a href="/services/crm/#custom-crm" class="simple-item">
+                                    <i class="fas fa-users-cog"></i>
+                                    <span><strong>Custom CRM Systems</strong><small>Real estate, education &amp; B2B</small></span>
+                                </a>
+                                <a href="/services/saas/" class="simple-item">
+                                    <i class="fas fa-cube"></i>
+                                    <span><strong>SaaS Platforms</strong><small>Multi-tenant cloud apps</small></span>
+                                </a>
+                                <a href="/services/ecommerce/" class="simple-item">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span><strong>E-Commerce Engine</strong><small>UPI, GST &amp; order tracking</small></span>
+                                </a>
+                                <a href="https://job4odisha.com/" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span><strong>Job4Odisha Portal</strong><small>Web + Android collaboration</small></span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.job4odisha.app" target="_blank" rel="noopener noreferrer" class="simple-item">
+                                    <i class="fab fa-google-play"></i>
+                                    <span><strong>Job4Odisha Android App</strong><small>Live on Google Play</small></span>
+                                </a>
+                            </div>
+                            <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between gap-2 px-2">
+                                <span class="small text-muted-light">Need a custom CRM or workflow?</span>
+                                <a href="/services/crm/" class="btn btn-cta-accent btn-sm py-1 px-2">Explore CRM</a>
                             </div>
                         </div>
                     </li>
@@ -549,7 +645,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                 <i class="fas fa-chevron-down caret ms-auto"></i>
                             </button>
                             <div class="mobile-country-dropdown" id="mobileCountryDropdown">
-                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 6370584682">🇮🇳 India (+91)</a>
+                                <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
                                 <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
                                 <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
                                 <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
@@ -564,16 +660,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
                     <div class="navbar-cta-buttons d-flex align-items-center gap-2">
                         <!-- Desktop Dynamic Call Button -->
-                        <a href="tel:+916370584682" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call us">
+                        <a href="tel:+918926256472" class="btn-call dynamic-phone-link d-none d-xl-inline-flex" title="Call +91 8926256472">
                             <i class="fas fa-phone-alt"></i>
                         </a>
 
                         <!-- Mobile Dynamic Call Button (Full width, visible on mobile) -->
-                        <a href="tel:+916370584682" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
+                        <a href="tel:+918926256472" class="btn-call-mobile dynamic-phone-link d-xl-none" title="Call Us Now">
                             <i class="fas fa-phone-alt me-2"></i>
                             <span>Call Us: </span>
-                            <span class="dynamic-phone-text ms-1">+91 6370584682</span>
+                            <span class="dynamic-phone-text ms-1">+91 8926256472</span>
                         </a>
+
+                        <button class="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to Light Mode">
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                        </button>
 
                         <button type="button" class="btn-get-quote" id="navAuditBtn" aria-label="Request Free Website Audit">
                             <i class="fas fa-search-plus me-1"></i>Free Audit
@@ -674,7 +774,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="challenge-icon">
                                 <i class="fas fa-hourglass-start"></i>
                             </div>
-                            <h6 class="fw-bold text-white">Slow Time-to-Market</h6>
+                            <h3 class="h6 fw-bold text-white">Slow Time-to-Market</h3>
                             <p>Prolonged product development cycles exhaust early-stage budgets before reaching active customers.</p>
                         </div>
                     </div>
@@ -684,7 +784,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="challenge-icon">
                                 <i class="fas fa-chart-pie"></i>
                             </div>
-                            <h6 class="fw-bold text-white">High Customer Acquisition</h6>
+                            <h3 class="h6 fw-bold text-white">High Customer Acquisition</h3>
                             <p>Untargeted search campaigns burn early capital without establishing localized conversion authority.</p>
                         </div>
                     </div>
@@ -694,7 +794,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="challenge-icon">
                                 <i class="fas fa-users-slash"></i>
                             </div>
-                            <h6 class="fw-bold text-white">UX / Product Friction</h6>
+                            <h3 class="h6 fw-bold text-white">UX / Product Friction</h3>
                             <p>Over-engineered interfaces cause high user churn and low sign-up activation metrics.</p>
                         </div>
                     </div>
@@ -720,7 +820,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="feature-icon ic-blue">
                                 <i class="fas fa-rocket"></i>
                             </div>
-                            <h5 class="fw-bold text-white">Rapid MVP Engineering</h5>
+                            <h3 class="h5 fw-bold text-white">Rapid MVP Engineering</h3>
                             <p>Custom, lean React and Flutter development optimized for rapid deployment and real user feedback loops.</p>
                         </div>
                     </div>
@@ -730,7 +830,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="feature-icon ic-green">
                                 <i class="fas fa-bullseye"></i>
                             </div>
-                            <h5 class="fw-bold text-white">Growth-Focused SEO &amp; PPC</h5>
+                            <h3 class="h5 fw-bold text-white">Growth-Focused SEO &amp; PPC</h3>
                             <p>Hyper-targeted landing pages and Google Partner Ads designed to drive high-intent sign-ups immediately.</p>
                         </div>
                     </div>
@@ -740,7 +840,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="feature-icon ic-yellow">
                                 <i class="fas fa-drafting-compass"></i>
                             </div>
-                            <h5 class="fw-bold text-white">Premium UI/UX Prototypes</h5>
+                            <h3 class="h5 fw-bold text-white">Premium UI/UX Prototypes</h3>
                             <p>Figma prototypes and micro-interactive layouts that establish instant digital trust and brand premium.</p>
                         </div>
                     </div>
@@ -781,7 +881,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="process-item">
                                 <div class="process-num">1</div>
                                 <div class="process-body">
-                                    <h6 class="fw-bold text-white">Goal Discovery &amp; Wireframing</h6>
+                                    <h3 class="h6 fw-bold text-white">Goal Discovery &amp; Wireframing</h3>
                                     <p>Define key business goals and map clean, functional UX flows within 1 week.</p>
                                 </div>
                             </div>
@@ -789,7 +889,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="process-item">
                                 <div class="process-num">2</div>
                                 <div class="process-body">
-                                    <h6 class="fw-bold text-white">Agile MVP Development</h6>
+                                    <h3 class="h6 fw-bold text-white">Agile MVP Development</h3>
                                     <p>Build the core high-conversion codebase using modern, clean standards and robust database frameworks.</p>
                                 </div>
                             </div>
@@ -797,7 +897,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="process-item">
                                 <div class="process-num">3</div>
                                 <div class="process-body">
-                                    <h6 class="fw-bold text-white">SEO &amp; Tracking Setup</h6>
+                                    <h3 class="h6 fw-bold text-white">SEO &amp; Tracking Setup</h3>
                                     <p>Integrate full GTM, Google Analytics, and FAQ schema properties before deploying to production.</p>
                                 </div>
                             </div>
@@ -805,7 +905,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <div class="process-item">
                                 <div class="process-num">4</div>
                                 <div class="process-body">
-                                    <h6 class="fw-bold text-white">Launch &amp; Scaling Funnels</h6>
+                                    <h3 class="h6 fw-bold text-white">Launch &amp; Scaling Funnels</h3>
                                     <p>Activate performance growth loops and continuously optimize conversion funnels based on real user data.</p>
                                 </div>
                             </div>
@@ -955,7 +1055,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <a href="/contact/" class="btn btn-warning btn-lg shadow px-4 py-2.5 me-md-2 mb-2 mb-md-0">
                     <i class="fas fa-calendar-alt me-2"></i>Request Free Consultation
                 </a>
-                <a href="tel:+916370584682" class="btn btn-outline-light btn-lg px-4 py-2.5 dynamic-phone-link">
+                <a href="tel:+918926256472" class="btn btn-outline-light btn-lg px-4 py-2.5 dynamic-phone-link">
                     <i class="fas fa-phone-alt me-2"></i>Call Directly
                 </a>
             </div>
@@ -982,14 +1082,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     <p class="newsletter-sub">Get weekly insights, tips & news delivered to your inbox.</p>
                 </div>
                 <div class="col-lg-7">
-                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <form class="newsletter-form" id="newsletterForm" action="/api/send-mail" method="POST" novalidate>
                         <div class="newsletter-input-wrap">
-                            <input type="email" class="newsletter-input" placeholder="Enter your email address..." aria-label="Email Address" required>
+                            <input type="email" name="email" class="newsletter-input"
+                                placeholder="Enter your email address..." aria-label="Email Address" required>
                             <button type="submit" class="newsletter-btn">
                                 Subscribe <i class="fas fa-arrow-right ms-2"></i>
                             </button>
                         </div>
-                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.</p>
+                        <p class="newsletter-note mt-2"><i class="fas fa-lock me-1"></i> No spam. Unsubscribe anytime.
+                        </p>
                     </form>
                 </div>
             </div>
@@ -1003,9 +1105,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
                 <!-- Col 1: About & Logo -->
                 <div class="col-lg-4 col-md-6">
-                    <a  href="/" class="footer-logo-wrap" aria-label="Learn more details"><img src="/images/pabitra250.webp" alt="Pabitra Technology White Logo" class="footer-logo-img" width="237" height="97" loading="eager"></a>
+                    <a href="/" class="footer-logo-wrap" aria-label="Pabitra Technology — Home">
+                        <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-dark" width="217" height="74" loading="eager">
+                        <img src="/images/pabitra-logo-light.webp" alt="Pabitra Technology"
+                            class="footer-logo-img logo-light" width="217" height="74" loading="eager" decoding="async">
+                    </a>
                     <p class="footer-about-text">
-                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing, web &amp; app development, and tech solutions that drive real business growth.
+                        Your dedicated digital partner in Bhubaneswar, Odisha. We craft innovative digital marketing,
+                        web &amp; app development, and tech solutions that drive real business growth.
                     </p>
 
                     <!-- Trust Badges -->
@@ -1026,22 +1134,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
                     <!-- Social Icons -->
                     <div class="footer-socials mt-4">
-                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook" target="_blank" aria-label="Facebook" title="Facebook">
+                        <a href="https://www.facebook.com/pabitra.technology.2025" class="footer-social-icon facebook"
+                            target="_blank" aria-label="Facebook" title="Facebook">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram" target="_blank" aria-label="Instagram" title="Instagram">
+                        <a href="https://www.instagram.com/pabitratechnology/" class="footer-social-icon instagram"
+                            target="_blank" aria-label="Instagram" title="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/company/pabitra-technology/" class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+                        <a href="https://www.linkedin.com/company/pabitra-technology/"
+                            class="footer-social-icon linkedin" target="_blank" aria-label="LinkedIn" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank" aria-label="Twitter/X" title="Twitter">
+                        <a href="https://x.com/PabitraTech2025" class="footer-social-icon twitter" target="_blank"
+                            aria-label="Twitter/X" title="Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://wa.me/916370584682" class="footer-social-icon whatsapp" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+                        <a href="https://wa.me/918926256472" class="footer-social-icon whatsapp" target="_blank"
+                            aria-label="WhatsApp" title="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube" target="_blank" aria-label="YouTube" title="YouTube">
+                        <a href="https://www.youtube.com/@PabitraTechnology" class="footer-social-icon youtube"
+                            target="_blank" aria-label="YouTube" title="YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -1051,7 +1165,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <div class="col-lg-2 col-md-6 col-6">
                     <h6 class="footer-col-title">Our Services</h6>
                     <ul class="footer-link-list">
-                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital Marketing</a></li>
+                        <li><a href="/services/digital-marketing-360/"><i class="fas fa-angle-right"></i> Digital
+                                Marketing</a></li>
                         <li><a href="/services/seo/"><i class="fas fa-angle-right"></i> SEO Services</a></li>
                         <li><a href="/services/ppc/"><i class="fas fa-angle-right"></i> PPC Advertising</a></li>
                         <li><a href="/services/smm/"><i class="fas fa-angle-right"></i> Social Media</a></li>
@@ -1060,8 +1175,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         <li><a href="/services/ecommerce/"><i class="fas fa-angle-right"></i> E-commerce</a></li>
                         <li><a href="/services/graphics-uiux/"><i class="fas fa-angle-right"></i> UI/UX Design</a></li>
                         <li><a href="/services/cloud/"><i class="fas fa-angle-right"></i> Cloud Solutions</a></li>
+                        <li><a href="/services/crm/"><i class="fas fa-angle-right"></i> Travel &amp; Custom CRM</a></li>
                         <li><a href="/services/security/"><i class="fas fa-angle-right"></i> Cyber Security</a></li>
-                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a></li>
+                        <li><a href="/services/" class="footer-view-all"><i class="fas fa-th"></i> View All Services</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -1072,7 +1189,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         <li><a href="/about/"><i class="fas fa-angle-right"></i> About Us</a></li>
                         <li><a href="/portfolio/"><i class="fas fa-angle-right"></i> Our Portfolio</a></li>
                         <li><a href="/blog/"><i class="fas fa-angle-right"></i> Blog & Insights</a></li>
-                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span class="hiring-tag">Hiring</span></a></li>
+                        <li><a href="/careers/"><i class="fas fa-angle-right"></i> Careers <span
+                                    class="hiring-tag">Hiring</span></a></li>
                         <li><a href="/contact/"><i class="fas fa-angle-right"></i> Contact Us</a></li>
                         <li><a href="/privacy/"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
                         <li><a href="/terms/"><i class="fas fa-angle-right"></i> Terms of Service</a></li>
@@ -1091,7 +1209,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             </div>
                             <div>
                                 <strong>Our Location</strong>
-                                <span>Bhubaneswar, Odisha, India — 751001</span>
+                                <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer">Ekamra Marg, near Airport, Bhimpur, Forest Park, Bhubaneswar, Odisha 751020</a>
                             </div>
                         </li>
                         <li>
@@ -1099,9 +1217,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div>
-                                <strong>Call Us Anytime</strong>
+                                <strong>Call / WhatsApp Anytime</strong>
+                                <a href="tel:+918926256472">+91 8926256472 (Primary)</a>
+                                <a href="https://wa.me/918926256472" target="_blank" rel="noopener noreferrer">WhatsApp:
+                                    +91 8926256472</a>
                                 <a href="tel:+916370584682">+91 6370584682</a>
-                                <a href="tel:+919861117158">+91 9861117158</a>
+                                <a href="tel:+919861117158">+91 98611 17158</a>
                             </div>
                         </li>
                         <li>
@@ -1126,11 +1247,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     </ul>
 
                     <!-- Map Button -->
-                    <a href="https://maps.google.com/?q=Bhubaneswar,Odisha,India" target="_blank" class="footer-map-btn mt-3">
+                    <a href="https://share.google/ysvObOT3veliX08VH" target="_blank" rel="noopener noreferrer"
+                        class="footer-map-btn mt-3">
                         <i class="fas fa-map me-2"></i> View on Google Maps
                     </a>
                 </div>
 
+            </div>
+
+            <!-- Regional & National Hubs Links -->
+            <div class="row mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-12">
+                    <p class="small text-muted mb-2"><strong class="text-light">Regional &amp; National Hubs:</strong>
+                        <a href="/software-company-bhubaneswar/" class="text-info text-decoration-none ms-2">Software
+                            Company in Bhubaneswar</a> ·
+                        <a href="/software-company-odisha/" class="text-info text-decoration-none">Software Company in
+                            Odisha</a> ·
+                        <a href="/software-company-india/" class="text-info text-decoration-none">Software Company in
+                            India</a> ·
+                        <a href="/it-company-odisha/" class="text-info text-decoration-none">IT Company in Odisha</a> ·
+                        <a href="/it-support-bhubaneswar/" class="text-info text-decoration-none">Tech Support in
+                            Bhubaneswar</a> ·
+                        <a href="/web-development-company-bhubaneswar/" class="text-info text-decoration-none">Web
+                            Development in Bhubaneswar</a> ·
+                        <a href="/web-development-company-india/" class="text-info text-decoration-none">Web Development
+                            in India</a> ·
+                        <a href="/digital-marketing-agency-bhubaneswar/" class="text-info text-decoration-none">Digital
+                            Marketing in Bhubaneswar</a> ·
+                        <a href="/digital-marketing-agency-odisha/" class="text-info text-decoration-none">Digital
+                            Marketing in Odisha</a> ·
+                        <a href="/digital-marketing-agency-india/" class="text-info text-decoration-none">Digital
+                            Marketing in India</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -1160,19 +1309,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </footer>
 
+<!-- ═══ Advanced Scroll Progress Tracker ═══ -->
+<div id="scroll-tracker" aria-hidden="true">
+    <!-- Track fill bar -->
+    <div id="scroll-fill"></div>
+    <!-- Glowing thumb dot -->
+    <div id="scroll-dot">
+        <div id="scroll-dot-inner"></div>
+    </div>
+    <!-- Live percentage label -->
+    <div id="scroll-pct">0%</div>
+</div>
 
 
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/916370584682?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
-   class="whatsapp-float" target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-tooltip">Chat with us!</span>
-</a>
-
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
+<!-- Floating Action Stack (Back to Top + WhatsApp + Call) -->
+<div class="pt-float-stack" aria-label="Quick contact actions">
+    <button class="back-to-top pt-float-btn pt-float-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <a href="https://wa.me/918926256472?text=Hello%20Pabitra%20Technology,%20I'm%20interested%20in%20your%20services."
+        class="whatsapp-float pt-float-btn pt-float-wa" target="_blank" rel="noopener noreferrer"
+        title="Chat on WhatsApp (+91 8926256472)" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+    <a href="tel:+918926256472" class="pt-float-btn pt-float-call" title="Call +91 8926256472"
+        aria-label="Call Pabitra Technology">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+    </a>
+</div>
 
 <script>
     // Auto-update copyright year
@@ -1191,7 +1356,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     // Newsletter Form
     const nlForm = document.getElementById('newsletterForm');
     if (nlForm) {
-        nlForm.addEventListener('submit', function(e) {
+        nlForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const input = this.querySelector('.newsletter-input');
             if (input && input.value) {
@@ -1202,12 +1367,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         });
     }
 </script>
-
 <!-- END_FOOTER_COMPONENT -->
     <!-- JS Libraries & Custom Unified Script -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="/JS/main.js"></script>
-    <script src="/JS/components.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="/JS/main.js" defer></script>
+    <script src="/JS/components.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="/JS/ui.js" defer></script>
+
+    <script src="/JS/motion.js" defer></script>
 </body>
 </html>

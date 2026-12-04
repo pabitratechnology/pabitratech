@@ -1,10 +1,8 @@
-@import "globals.css";
-
-/* ==========================================================================
-   SOLUTIONS / INDUSTRY PAGES — SHARED STYLESHEET
+﻿/* ==========================================================================
+   SOLUTIONS / INDUSTRY PAGES â€” SHARED STYLESHEET
    ========================================================================== */
 
-/* ── Hero ── */
+/* â”€â”€ Hero â”€â”€ */
 .solution-hero {
     min-height: 82vh;
     display: flex;
@@ -84,7 +82,7 @@
     background-clip: text;
 }
 
-/* ── Stat strip ── */
+/* â”€â”€ Stat strip â”€â”€ */
 .stat-strip {
     background: rgba(17,34,64,0.6);
     backdrop-filter: blur(14px);
@@ -111,12 +109,12 @@
     align-self: stretch;
 }
 
-/* ── Section backgrounds ── */
+/* â”€â”€ Section backgrounds â”€â”€ */
 main section.bg-light  { background-color: var(--bg-dark-secondary) !important; }
 main section.bg-white  { background-color: var(--bg-dark-primary)   !important; }
 main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; }
 
-/* ── Challenge cards ── */
+/* â”€â”€ Challenge cards â”€â”€ */
 .challenge-card {
     background: var(--bg-dark-card);
     border: 1px solid rgba(255,255,255,0.07);
@@ -141,7 +139,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
 .challenge-card h6 { color: var(--text-light); font-size: 1.05rem; margin-bottom: .5rem; }
 .challenge-card p  { color: var(--text-muted-light); font-size: .91rem; line-height: 1.65; margin: 0; }
 
-/* ── Solution feature cards ── */
+/* â”€â”€ Solution feature cards â”€â”€ */
 .feature-card {
     background: var(--bg-dark-card);
     border: 1px solid rgba(255,255,255,0.07);
@@ -189,7 +187,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
 .ic-orange { background: rgba(251,146,60,0.1);  color: #fb923c; }
 .ic-pink   { background: rgba(244,114,182,0.1); color: #f472b6; }
 
-/* ── Tech stack pill list ── */
+/* â”€â”€ Tech stack pill list â”€â”€ */
 .tech-pill {
     display: inline-block;
     background: rgba(255,255,255,0.04);
@@ -202,7 +200,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
 }
 .tech-pill:hover { background: rgba(0,196,255,0.1); border-color: #00C4FF; color: #00C4FF; }
 
-/* ── Process timeline ── */
+/* â”€â”€ Process timeline â”€â”€ */
 .process-line {
     display: flex;
     flex-direction: column;
@@ -239,7 +237,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
 .process-body h6 { color: var(--text-light); font-size: 1.05rem; margin-bottom: .4rem; }
 .process-body p  { color: var(--text-muted-light); font-size: .91rem; line-height: 1.65; margin: 0; }
 
-/* ── Industry specific CTA ── */
+/* â”€â”€ Industry specific CTA â”€â”€ */
 .industry-cta {
     background: linear-gradient(135deg, #060f1e 0%, #0A192F 50%, #0d2040 100%);
     position: relative;
@@ -264,7 +262,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
     top: -20%; left: -10%;
 }
 
-/* ── FAQ ── */
+/* â”€â”€ FAQ â”€â”€ */
 .sol-faq .accordion-item {
     background: var(--bg-dark-card) !important;
     border: 1px solid rgba(255,255,255,0.08) !important;
@@ -292,7 +290,7 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
     padding: 1.3rem 1.6rem 1.6rem;
 }
 
-/* ── Result cards ── */
+/* â”€â”€ Result cards â”€â”€ */
 .result-card {
     background: var(--bg-dark-card);
     border: 1px solid rgba(255,255,255,0.07);
@@ -315,12 +313,12 @@ main section.bg-alt    { background-color: var(--bg-dark-secondary) !important; 
 }
 .result-card p { color: var(--text-muted-light); font-size: .9rem; margin: 0; }
 
-/* ── Badges ── */
+/* â”€â”€ Badges â”€â”€ */
 .bg-primary-soft { background: rgba(0,196,255,0.1); }
 .text-primary     { color: var(--color-primary) !important; }
 .text-muted-light { color: var(--text-muted-light) !important; }
 
-/* ── Responsive ── */
+/* â”€â”€ Responsive â”€â”€ */
 @media(max-width:991.98px) {
     .solution-hero { min-height: auto; padding: 6rem 0 4rem; }
     .stat-strip    { padding: 1.4rem; }

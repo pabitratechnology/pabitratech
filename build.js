@@ -1,13 +1,11 @@
 /**
  * PABITRA TECHNOLOGY — STATIC COMPONENT BUILDER
- * 
- * This script automates the injection of header.html and footer.html
- * components directly into all HTML pages in the /html/ directory.
- * 
- * Why?
- * 1. Solves CORS browser block when opening pages locally (via file:// protocol).
- * 2. Delivers instant load times & maximum SEO performance.
- * 3. Keeps your source modular (edit components once, run script to update all pages).
+ *
+ * 1. Injects /components/header.html and /components/footer.html into /html/*.html
+ * 2. Ensures preconnects, /CSS/globals.css, /CSS/advanced.css, Lenis CDN, and /JS/ui.js (defer)
+ * 3. Writes the built HTML to the clean-URL output paths (root index.html, about/index.html, etc.)
+ *
+ * Usage: node build.js
  */
 
 const fs = require('fs');
@@ -17,7 +15,112 @@ const HTML_DIR = path.join(__dirname, 'html');
 const HEADER_PATH = path.join(__dirname, 'components', 'header.html');
 const FOOTER_PATH = path.join(__dirname, 'components', 'footer.html');
 
-// Read templates
+// Mapping from source /html/<name> to clean-URL output path
+const FILE_MAP = {
+    '404.html': '404.html',
+    'about-awards.html': 'about/awards/index.html',
+    'about-story.html': 'about/story/index.html',
+    'about-team.html': 'about/team/index.html',
+    'about-values.html': 'about/values/index.html',
+    'about.html': 'about/index.html',
+    'blog-post-ai-content-strategy.html': 'blog/ai-content-strategy/index.html',
+    'blog-post-ai-ecommerce.html': 'blog/ai-ecommerce/index.html',
+    'blog-post-cloud-migration.html': 'blog/cloud-migration/index.html',
+    'blog-post-detail-6.html': 'blog/detail-6/index.html',
+    'blog-post-digital-marketing-audit.html': 'blog/digital-marketing-audit/index.html',
+    'blog-post-edge-computing.html': 'blog/edge-computing/index.html',
+    'blog-post-google-core-update.html': 'blog/google-core-update/index.html',
+    'blog-post-local-seo.html': 'blog/local-seo/index.html',
+    'blog-post-mobile-first.html': 'blog/mobile-first/index.html',
+    'blog-post-native-vs-cross-platform.html': 'blog/native-vs-cross-platform/index.html',
+    'blog-post-pagespeed-optimization.html': 'blog/pagespeed-optimization/index.html',
+    'blog-post-pmax.html': 'blog/pmax/index.html',
+    'blog-post-social-commerce-india.html': 'blog/social-commerce-india/index.html',
+    'blog-post-video-marketing.html': 'blog/video-marketing/index.html',
+    'blog-post-web3-india.html': 'blog/web3-india/index.html',
+    'blog-post-whatsapp-marketing.html': 'blog/whatsapp-marketing/index.html',
+    'blog.html': 'blog/index.html',
+    'careers.html': 'careers/index.html',
+    'case-studies.html': 'case-studies/index.html',
+    'contact.html': 'contact/index.html',
+    'faqs.html': 'faqs/index.html',
+    'index.html': 'index.html',
+    'partners.html': 'partners/index.html',
+    'portfolio.html': 'portfolio/index.html',
+    'privacy.html': 'privacy/index.html',
+    'service-api-cms.html': 'services/api-cms/index.html',
+    'service-app-dev.html': 'services/app-dev/index.html',
+    'service-automation.html': 'services/automation/index.html',
+    'service-blockchain.html': 'services/blockchain/index.html',
+    'service-cloud.html': 'services/cloud/index.html',
+    'service-content-marketing.html': 'services/content-marketing/index.html',
+    'service-crm.html': 'services/crm/index.html',
+    'service-custom-software.html': 'services/custom-software/index.html',
+    'service-data-analytics.html': 'services/data-analytics/index.html',
+    'service-devops.html': 'services/devops/index.html',
+    'service-digital-marketing-360.html': 'services/digital-marketing-360/index.html',
+    'service-ecommerce.html': 'services/ecommerce/index.html',
+    'service-email.html': 'services/email/index.html',
+    'service-graphics-uiux.html': 'services/graphics-uiux/index.html',
+    'service-influencer-marketing.html': 'services/influencer-marketing/index.html',
+    'service-iot.html': 'services/iot/index.html',
+    'service-machine-learning.html': 'services/machine-learning/index.html',
+    'service-orm.html': 'services/orm/index.html',
+    'service-ppc.html': 'services/ppc/index.html',
+    'service-pwa.html': 'services/pwa/index.html',
+    'service-saas.html': 'services/saas/index.html',
+    'service-security.html': 'services/security/index.html',
+    'service-seo.html': 'services/seo/index.html',
+    'service-smm.html': 'services/smm/index.html',
+    'service-web-dev.html': 'services/web-dev/index.html',
+    'services.html': 'services/index.html',
+    'solution-ecommerce.html': 'solutions/ecommerce/index.html',
+    'solution-education.html': 'solutions/education/index.html',
+    'solution-enterprise.html': 'solutions/enterprise/index.html',
+    'solution-finance.html': 'solutions/finance/index.html',
+    'solution-healthcare.html': 'solutions/healthcare/index.html',
+    'solution-hospitality.html': 'solutions/hospitality/index.html',
+    'solution-manufacturing.html': 'solutions/manufacturing/index.html',
+    'solution-realestate.html': 'solutions/realestate/index.html',
+    'solution-sme.html': 'solutions/sme/index.html',
+    'solution-startups.html': 'solutions/startups/index.html',
+    'terms.html': 'terms/index.html',
+    'software-company-bhubaneswar.html': 'software-company-bhubaneswar/index.html',
+    'software-company-odisha.html': 'software-company-odisha/index.html',
+    'software-company-india.html': 'software-company-india/index.html',
+    'it-company-odisha.html': 'it-company-odisha/index.html',
+    'it-support-bhubaneswar.html': 'it-support-bhubaneswar/index.html',
+    'web-development-company-bhubaneswar.html': 'web-development-company-bhubaneswar/index.html',
+    'web-development-company-india.html': 'web-development-company-india/index.html',
+    'digital-marketing-agency-bhubaneswar.html': 'digital-marketing-agency-bhubaneswar/index.html',
+    'digital-marketing-agency-odisha.html': 'digital-marketing-agency-odisha/index.html',
+    'digital-marketing-agency-india.html': 'digital-marketing-agency-india/index.html'
+};
+
+// Auto-register all 50 SEO keyword landing pages from scripts/seo50_data.js
+try {
+    const seo50 = require('./scripts/seo50_data');
+    seo50.forEach(item => {
+        FILE_MAP[`${item.slug}.html`] = `${item.slug}/index.html`;
+    });
+} catch (e) {}
+
+// Auto-register 50 additional industry & tech-stack SEO pages from scripts/seo50_more_data.js
+try {
+    const seo50More = require('./scripts/seo50_more_data');
+    seo50More.forEach(item => {
+        FILE_MAP[`${item.slug}.html`] = `${item.slug}/index.html`;
+    });
+} catch (e) {}
+
+// Auto-register 28 full-content web, CMS & business software pages from scripts/seo28_solutions_data.js
+try {
+    const seo28 = require('./scripts/seo28_solutions_data');
+    seo28.forEach(item => {
+        FILE_MAP[`${item.slug}.html`] = `${item.slug}/index.html`;
+    });
+} catch (e) {}
+
 if (!fs.existsSync(HEADER_PATH) || !fs.existsSync(FOOTER_PATH)) {
     console.error('Error: header.html or footer.html not found in /components/ directory.');
     process.exit(1);
@@ -26,7 +129,6 @@ if (!fs.existsSync(HEADER_PATH) || !fs.existsSync(FOOTER_PATH)) {
 const headerContent = fs.readFileSync(HEADER_PATH, 'utf8');
 const footerContent = fs.readFileSync(FOOTER_PATH, 'utf8');
 
-// Define insertion templates
 const HEADER_START = '<!-- START_HEADER_COMPONENT -->';
 const HEADER_END = '<!-- END_HEADER_COMPONENT -->';
 const FOOTER_START = '<!-- START_FOOTER_COMPONENT -->';
@@ -35,99 +137,270 @@ const FOOTER_END = '<!-- END_FOOTER_COMPONENT -->';
 const headerReplacement = `${HEADER_START}\n${headerContent}\n${HEADER_END}`;
 const footerReplacement = `${FOOTER_START}\n${footerContent}\n${FOOTER_END}`;
 
-// Find all HTML files recursively in the html/ folder
-function getHtmlFiles(dir) {
-    let results = [];
-    const list = fs.readdirSync(dir);
-    list.forEach(file => {
-        const filePath = path.join(dir, file);
-        const stat = fs.statSync(filePath);
-        if (stat && stat.isDirectory()) {
-            results = results.concat(getHtmlFiles(filePath));
-        } else if (file.endsWith('.html')) {
-            results.push(filePath);
-        }
-    });
-    return results;
+const fontsCss = fs.existsSync(path.join(__dirname, 'CSS', 'fonts.css'))
+    ? fs.readFileSync(path.join(__dirname, 'CSS', 'fonts.css'), 'utf8')
+    : '';
+
+function minifyCss(css) {
+    return css
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s*([{}:;,>+~])\s*/g, '$1')
+        .replace(/;}/g, '}')
+        .trim();
 }
+
+// Build minified core.min.css from globals.css + components.css + advanced.css + landing.css
+const coreCssParts = ['globals.css', 'components.css', 'advanced.css', 'landing.css']
+    .map(f => path.join(__dirname, 'CSS', f))
+    .filter(p => fs.existsSync(p))
+    .map(p => fs.readFileSync(p, 'utf8'));
+if (coreCssParts.length > 0) {
+    fs.writeFileSync(path.join(__dirname, 'CSS', 'core.min.css'), minifyCss(coreCssParts.join('\n')), 'utf8');
+}
+const indexCssPath = path.join(__dirname, 'CSS', 'index.css');
+if (fs.existsSync(indexCssPath)) {
+    fs.writeFileSync(path.join(__dirname, 'CSS', 'index.min.css'), minifyCss(fs.readFileSync(indexCssPath, 'utf8')), 'utf8');
+}
+
+const CRITICAL_CSS = `
+${fontsCss}
+*,*::before,*::after{box-sizing:border-box;}
+html{background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;overflow-x:clip;}
+body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'Sora',system-ui,sans-serif;line-height:1.7;}
+@media(max-width:991.98px){body{padding-top:72px;}}
+`.trim();
+
+const DELAYED_ANALYTICS_SNIPPET = `<!-- Delayed Analytics (loads on interaction or 3.5s after load) -->
+<script>
+(function(){
+  if (window.__ptAnalyticsLoaded) return;
+  function loadAnalytics(){
+    if (window.__ptAnalyticsLoaded) return;
+    window.__ptAnalyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P236FM72';
+    document.head.appendChild(gtm);
+    var gtagS = document.createElement('script');
+    gtagS.async = true;
+    gtagS.src = 'https://www.googletagmanager.com/gtag/js?id=G-CBBZ137X7N';
+    document.head.appendChild(gtagS);
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CBBZ137X7N');
+  }
+  ['scroll','pointerdown','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
+  });
+  window.addEventListener('load', function(){ setTimeout(loadAnalytics, 3500); }, { once: true });
+})();
+</script>`;
+
+function makeNonBlockingLink(tag) {
+    if (/media=["']print["']/i.test(tag)) return tag;
+    return tag.replace(/>$/, ' media="print" onload="this.media=\'all\'">');
+}
+
+const PRECONNECT_HOSTS = [
+    { href: 'https://fonts.googleapis.com', crossorigin: false },
+    { href: 'https://fonts.gstatic.com', crossorigin: true },
+    { href: 'https://cdn.jsdelivr.net', crossorigin: true },
+    { href: 'https://cdnjs.cloudflare.com', crossorigin: true },
+    { href: 'https://unpkg.com', crossorigin: true }
+];
 
 if (!fs.existsSync(HTML_DIR)) {
     console.error('Error: html/ directory not found.');
     process.exit(1);
 }
 
-const htmlFiles = getHtmlFiles(HTML_DIR);
-console.log(`\n🚀 Starting static component injection for ${htmlFiles.length} pages...`);
+const htmlFiles = fs.readdirSync(HTML_DIR)
+    .filter(f => f.endsWith('.html') && f !== 'new.html')
+    .map(f => path.join(HTML_DIR, f));
 
-let updatedCount = 0;
+console.log(`\n🚀 Starting static build for ${htmlFiles.length} pages (skipping unused new.html)...`);
+
+let sourceUpdated = 0;
+let distSynced = 0;
 
 htmlFiles.forEach(filePath => {
+    const fileName = path.basename(filePath);
     let content = fs.readFileSync(filePath, 'utf8');
-    let originalContent = content;
+    const originalContent = content;
 
-    // --- Clean redundant old hardcoded headers ---
-    const oldHeaderRegex = /<header class="header-sticky[\s\S]*?<\/header>/gi;
-    if (oldHeaderRegex.test(content)) {
-        content = content.replace(oldHeaderRegex, '');
-    }
+    // 1. Clean old hardcoded headers/footers if any
+    content = content.replace(/<header class="header-sticky[\s\S]*?<\/header>/gi, '');
+    content = content.replace(/<footer class="footer-section[\s\S]*?<\/footer>/gi, '');
 
-    // --- Clean redundant old hardcoded footers ---
-    const oldFooterRegex = /<footer class="footer-section[\s\S]*?<\/footer>/gi;
-    if (oldFooterRegex.test(content)) {
-        content = content.replace(oldFooterRegex, '');
-    }
-
-    // --- Inject Header ---
-    // Match placeholder or already injected component
+    // 2. Inject Header
     const headerRegex = new RegExp(`${HEADER_START}[\\s\\S]*?${HEADER_END}`, 'g');
     const headerPlaceholder = '<div id="site-header-placeholder"></div>';
-
     if (content.includes(headerPlaceholder)) {
         content = content.replace(headerPlaceholder, headerReplacement);
     } else if (headerRegex.test(content)) {
         content = content.replace(headerRegex, headerReplacement);
-    } else {
-        // If neither exists, let's inject it right after Google Tag Manager body or at the start of <body>
-        const bodyTag = '<body>';
-        if (content.includes(bodyTag)) {
-            content = content.replace(bodyTag, `${bodyTag}\n${headerReplacement}`);
-        }
+    } else if (content.includes('<body>')) {
+        content = content.replace('<body>', `<body>\n${headerReplacement}`);
     }
 
-    // --- Inject Footer ---
+    // 3. Inject Footer
     const footerRegex = new RegExp(`${FOOTER_START}[\\s\\S]*?${FOOTER_END}`, 'g');
     const footerPlaceholder = '<div id="site-footer-placeholder"></div>';
-
     if (content.includes(footerPlaceholder)) {
         content = content.replace(footerPlaceholder, footerReplacement);
     } else if (footerRegex.test(content)) {
         content = content.replace(footerRegex, footerReplacement);
+    } else if (content.includes('</body>')) {
+        content = content.replace('</body>', `${footerReplacement}\n</body>`);
+    }
+
+    // 4. Preconnects + ensure <meta charset="UTF-8"> is strictly first in <head>
+    const missingPreconnects = PRECONNECT_HOSTS
+        .filter(h => !new RegExp(`rel=["']preconnect["'][^>]*href=["']${h.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(content))
+        .map(h => `    <link rel="preconnect" href="${h.href}"${h.crossorigin ? ' crossorigin' : ''}>`);
+    if (missingPreconnects.length > 0 && /<head>/i.test(content)) {
+        content = content.replace(/<head>/i, `<head>\n${missingPreconnects.join('\n')}`);
+    }
+    if (/<meta\s+charset=["']UTF-8["']>/i.test(content)) {
+        content = content.replace(/\s*<meta\s+charset=["']UTF-8["']>/gi, '');
+        content = content.replace(/<head>/i, '<head>\n    <meta charset="UTF-8">');
+    }
+
+    // 5. Replace Google Fonts / old preloads with single Sora variable woff2 preload + inlined fonts.css
+    content = content.replace(/\s*<link[^>]*fonts\.googleapis\.com\/css2[^>]*>\r?\n?/gi, '\n');
+    content = content.replace(/\s*<link[^>]*animate\.min\.css[^>]*>\r?\n?/gi, '\n');
+    content = content.replace(/\s*<link[^>]*href=["'][^"']*\/fonts\/(?:montserrat|roboto)[^"']*["'][^>]*>\r?\n?/gi, '\n');
+    if (!/sora-latin\.woff2/i.test(content)) {
+        content = content.replace(
+            '</head>',
+            `    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin>\n</head>`
+        );
+    }
+    if (!/id=["']pt-critical-css["']/i.test(content)) {
+        content = content.replace(
+            '</head>',
+            `    <style id="pt-critical-css">${CRITICAL_CSS}</style>\n</head>`
+        );
     } else {
-        // If neither exists, inject it before </body>
-        const bodyCloseTag = '</body>';
-        if (content.includes(bodyCloseTag)) {
-            content = content.replace(bodyCloseTag, `${footerReplacement}\n${bodyCloseTag}`);
+        content = content.replace(/<style id="pt-critical-css">[\s\S]*?<\/style>/i, `<style id="pt-critical-css">${CRITICAL_CSS}</style>`);
+    }
+
+    // 5b. Delay GTM / gtag.js until interaction or 3.5s after load
+    content = content.replace(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/gi, DELAYED_ANALYTICS_SNIPPET);
+    content = content.replace(/<!-- Google tag \(gtag\.js\) -->[\s\S]*?gtag\('config',\s*'G-CBBZ137X7N'\);\s*<\/script>/gi, '');
+
+    // 6. Replace individual globals/components/advanced/landing links with single minified /CSS/core.min.css
+    content = content.replace(/\s*<link[^>]*href=["'][^"']*CSS\/(?:globals|components|advanced|landing|core\.min)\.css["'][^>]*>\r?\n?/gi, '\n');
+    content = content.replace('</head>', '    <link rel="stylesheet" href="/CSS/core.min.css">\n</head>');
+    content = content.replace(/href=["']\/CSS\/index\.css["']/gi, 'href="/CSS/index.min.css"');
+
+    // 6b. Remove stray whatsapp-float outside footer component & normalize heading order + above-fold delays
+    const endHeaderIdx = content.indexOf(HEADER_END);
+    const startFooterIdx = content.indexOf(FOOTER_START);
+    if (endHeaderIdx !== -1 && startFooterIdx > endHeaderIdx) {
+        const beforeBody = content.slice(0, endHeaderIdx + HEADER_END.length);
+        let midBody = content.slice(endHeaderIdx + HEADER_END.length, startFooterIdx);
+        const afterBody = content.slice(startFooterIdx);
+
+        midBody = midBody.replace(/<a\b[^>]*class=["'][^"']*whatsapp-float[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, '');
+        midBody = midBody.replace(/\banimate__delay-[^\s"']+/gi, '');
+        midBody = midBody.replace(/<(h[456])\b([^>]*)>([\s\S]*?)<\/\1>/gi, (m, tag, attrs, inner) => {
+            if (/class=["'][^"']*(?:card-subtitle|client-name)[^"']*["']/i.test(attrs)) {
+                return `<p${attrs}>${inner}</p>`;
+            }
+            if (/class=["']([^"']*)["']/i.test(attrs)) {
+                const newAttrs = attrs.replace(/class=["']([^"']*)["']/i, `class="${tag} $1"`);
+                return `<h3${newAttrs}>${inner}</h3>`;
+            }
+            return `<h3 class="${tag}"${attrs}>${inner}</h3>`;
+        });
+        content = beforeBody + midBody + afterBody;
+    }
+
+    // Restore standard blocking on core layout CSS so CLS stays 0 (FontAwesome & AOS remain non-blocking)
+    content = content.replace(/<link([^>]*)(bootstrap@|\/CSS\/)([^>]*) media="print" onload="this\.media='all'">/gi, '<link$1$2$3>');
+
+    // 7. Ensure below-the-fold <img> tags have loading="lazy", decoding="async", and fallback width/height
+    let imgIndex = 0;
+    content = content.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+        imgIndex++;
+        let updated = attrs;
+        const isAboveFold = (/hero-slide-img|logo-img/i.test(updated) && imgIndex <= 3) || /fetchpriority=["']high["']/i.test(updated);
+        if (!isAboveFold && !/\bloading=/i.test(updated)) {
+            updated += ' loading="lazy"';
         }
-    }
+        if (!isAboveFold && !/\bdecoding=/i.test(updated)) {
+            updated += ' decoding="async"';
+        }
+        if (/tech-icon|tech-logo-item/i.test(updated)) {
+            if (!/\bwidth=/i.test(updated)) updated += ' width="48"';
+            if (!/\bheight=/i.test(updated)) updated += ' height="48"';
+        }
+        return `<img${updated}>`;
+    });
 
-    // --- Ensure Components CSS is linked ---
-    if (!/CSS\/components\.css/i.test(content)) {
-        content = content.replace('</head>', '    <link rel="stylesheet" href="../CSS/components.css">\n</head>');
-    }
+    // 7b. Wrap any bare inline AOS.init(...) calls in DOMContentLoaded + guard so deferred aos.js never throws ReferenceError
+    content = content.replace(
+        /<script>\s*AOS\.init\(([\s\S]*?)\);\s*<\/script>/gi,
+        '<script>document.addEventListener("DOMContentLoaded",function(){if(typeof AOS!=="undefined"){AOS.init($1);}});</script>'
+    );
 
-    // --- Ensure Components JS is loaded ---
+    // 7c. Ensure defer on external & local scripts
+    content = content.replace(/<script([^>]*)src=["']([^"']*(?:bootstrap\.bundle|aos\.js|JS\/components\.js|JS\/main\.js)[^"']*)["']([^>]*)><\/script>/gi, (m, pre, src, post) => {
+        if (/\bdefer\b/i.test(pre + post)) return m;
+        return `<script${pre}src="${src}"${post} defer></script>`;
+    });
     if (!/JS\/components\.js/i.test(content)) {
-        content = content.replace('</body>', '    <script src="../JS/components.js"></script>\n</body>');
+        content = content.replace('</body>', '    <script src="/JS/components.js"></script>\n</body>');
+    }
+    if (!/lenis@/i.test(content)) {
+        content = content.replace(
+            '</body>',
+            '    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>\n</body>'
+        );
+    }
+    // Remove static GSAP tags if present (JS/motion.js lazy-loads GSAP on desktop only)
+    content = content.replace(/\s*<script[^>]*gsap@[^>]*><\/script>\r?\n?/gi, '\n');
+    if (!/JS\/ui\.js/i.test(content)) {
+        content = content.replace(
+            '</body>',
+            '    <script src="/JS/ui.js" defer></script>\n</body>'
+        );
+    }
+    if (!/JS\/motion\.js/i.test(content)) {
+        content = content.replace(
+            '</body>',
+            '    <script src="/JS/motion.js" defer></script>\n</body>'
+        );
+    }
+    if (fileName === 'index.html' && !/JS\/three-hero\.js/i.test(content)) {
+        content = content.replace(
+            '</body>',
+            '    <script src="/JS/three-hero.js" defer></script>\n</body>'
+        );
     }
 
-    // Write file back if changes were made
+    // Write back to /html/<file>
     if (content !== originalContent) {
         fs.writeFileSync(filePath, content, 'utf8');
-        console.log(`✅ Updated: ${path.relative(__dirname, filePath)}`);
-        updatedCount++;
-    } else {
-        console.log(`ℹ️ No changes needed: ${path.relative(__dirname, filePath)}`);
+        sourceUpdated++;
+    }
+
+    // 8. Sync to clean-URL output path
+    const targetRel = FILE_MAP[fileName];
+    if (targetRel) {
+        const targetPath = path.join(__dirname, targetRel);
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        const prevTarget = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : null;
+        if (prevTarget !== content) {
+            fs.writeFileSync(targetPath, content, 'utf8');
+            distSynced++;
+        }
     }
 });
 
-console.log(`\n🎉 Completed! Successfully injected components into ${updatedCount} pages.`);
+console.log(`✅ Updated ${sourceUpdated} source files in /html/`);
+console.log(`✅ Synced ${distSynced} generated clean-URL pages.`);

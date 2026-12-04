@@ -1,0 +1,20 @@
+# Cache headers for Cloudflare Pages / Netlify
+# HTML pages: always revalidate so updates appear immediately
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Immutable static assets: cache for 1 year
+/CSS/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/JS/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable

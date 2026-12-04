@@ -1,10 +1,8 @@
-@import "globals.css";
-
-/* ==========================================================================
-   CONTACT PAGE — PREMIUM DARK GLASSMORPHIC STYLESHEET
+﻿/* ==========================================================================
+   CONTACT PAGE â€” PREMIUM DARK GLASSMORPHIC STYLESHEET
    ========================================================================== */
 
-/* ─── HERO SECTION ─── */
+/* â”€â”€â”€ HERO SECTION â”€â”€â”€ */
 .contact-hero-section {
     background-image:
         linear-gradient(160deg, rgba(4, 10, 24, 0.97) 0%, rgba(8, 20, 48, 0.93) 60%, rgba(5, 15, 35, 0.98) 100%),
@@ -21,7 +19,7 @@
     overflow: hidden;
 }
 
-/* ─── Glowing Orbs ─── */
+/* â”€â”€â”€ Glowing Orbs â”€â”€â”€ */
 .hero-orb {
     position: absolute;
     border-radius: 50%;
@@ -53,7 +51,7 @@
     100% { transform: translate(30px, 20px) scale(1.08); }
 }
 
-/* ─── Particles ─── */
+/* â”€â”€â”€ Particles â”€â”€â”€ */
 .contact-hero-particles {
     position: absolute;
     inset: 0;
@@ -90,7 +88,7 @@
     100% { bottom: 105%; opacity: 0; transform: translateX(30px) rotate(360deg); }
 }
 
-/* ─── Breadcrumb ─── */
+/* â”€â”€â”€ Breadcrumb â”€â”€â”€ */
 .contact-breadcrumb {
     list-style: none;
     display: flex;
@@ -109,7 +107,7 @@
 .contact-breadcrumb li.active { color: #00C4FF; font-weight: 600; }
 .contact-breadcrumb li i.fa-chevron-right { font-size: 0.65rem; opacity: 0.5; }
 
-/* ─── Live Hero Badge ─── */
+/* â”€â”€â”€ Live Hero Badge â”€â”€â”€ */
 .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -136,7 +134,7 @@
     50%       { box-shadow: 0 0 14px #28c864, 0 0 28px rgba(40,200,100,0.4); }
 }
 
-/* ─── Hero Headline ─── */
+/* â”€â”€â”€ Hero Headline â”€â”€â”€ */
 .contact-hero-title {
     font-size: clamp(2.6rem, 6.5vw, 4.8rem);
     font-weight: 900;
@@ -160,7 +158,7 @@
     100% { background-position: 0% 50%; }
 }
 
-/* ─── Hero Subtitle ─── */
+/* â”€â”€â”€ Hero Subtitle â”€â”€â”€ */
 .contact-hero-subtitle {
     font-size: clamp(1rem, 2vw, 1.2rem);
     color: #C8D7EE !important;
@@ -169,7 +167,7 @@
     font-weight: 400;
 }
 
-/* ─── Hero CTA Buttons ─── */
+/* â”€â”€â”€ Hero CTA Buttons â”€â”€â”€ */
 .hero-cta-primary {
     display: inline-flex;
     align-items: center;
@@ -212,7 +210,7 @@
     box-shadow: 0 10px 28px rgba(255, 193, 7, 0.2);
 }
 
-/* ─── Hero Stats Row ─── */
+/* â”€â”€â”€ Hero Stats Row â”€â”€â”€ */
 .hero-stats-row {
     display: flex;
     align-items: center;
@@ -261,7 +259,7 @@
     margin: 0 0.25rem;
 }
 
-/* ─── Wave Bottom ─── */
+/* â”€â”€â”€ Wave Bottom â”€â”€â”€ */
 .hero-wave-bottom {
     position: absolute;
     bottom: -1px;
@@ -277,7 +275,7 @@
 }
 
 
-/* ─── CONTACT INFO CARD ─── */
+/* â”€â”€â”€ CONTACT INFO CARD â”€â”€â”€ */
 .contact-info-card.card {
     background: linear-gradient(145deg, rgba(14, 28, 52, 0.85) 0%, rgba(8, 16, 34, 0.9) 100%) !important;
     border: 1px solid rgba(0, 196, 255, 0.1) !important;
@@ -298,7 +296,7 @@
     background: linear-gradient(90deg, #00C4FF 0%, #FFC107 100%);
 }
 
-/* ─── CONTACT FORM CARD ─── */
+/* â”€â”€â”€ CONTACT FORM CARD â”€â”€â”€ */
 .contact-form-card.card {
     background: linear-gradient(145deg, rgba(14, 28, 52, 0.8) 0%, rgba(6, 12, 26, 0.88) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.06) !important;
@@ -319,7 +317,7 @@
     pointer-events: none;
 }
 
-/* ─── SECTION TITLE UNDERLINE ─── */
+/* â”€â”€â”€ SECTION TITLE UNDERLINE â”€â”€â”€ */
 .contact-info-card .section-title-underline,
 .contact-form-card .section-title-underline,
 .map-section .section-title-underline {
@@ -353,7 +351,7 @@
     border-radius: 2px;
 }
 
-/* ─── INFO ITEMS (address, phone, email, hours) ─── */
+/* â”€â”€â”€ INFO ITEMS (address, phone, email, hours) â”€â”€â”€ */
 .contact-info-item {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -382,7 +380,7 @@
     color: #00C4FF !important;
 }
 
-/* ─── ICON WRAPPERS ─── */
+/* â”€â”€â”€ ICON WRAPPERS â”€â”€â”€ */
 .contact-icon-wrapper {
     width: 44px;
     height: 44px;
@@ -405,7 +403,7 @@
     box-shadow: 0 0 14px rgba(0, 196, 255, 0.35);
 }
 
-/* ─── LIVE STATUS BADGE ─── */
+/* â”€â”€â”€ LIVE STATUS BADGE â”€â”€â”€ */
 .live-status-badge {
     display: inline-flex;
     align-items: center;
@@ -441,7 +439,7 @@
     100% { transform: scale(2.4); opacity: 0; }
 }
 
-/* ─── SOCIAL ICONS ─── */
+/* â”€â”€â”€ SOCIAL ICONS â”€â”€â”€ */
 .contact-social-icons {
     display: flex;
     align-items: center;
@@ -474,7 +472,7 @@
 .social-icon-sm.bg-facebook:hover  { background: #4267b2; border-color: #4267b2; }
 .social-icon-sm.bg-instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: transparent; }
 
-/* ─── FORM INPUTS ─── */
+/* â”€â”€â”€ FORM INPUTS â”€â”€â”€ */
 .contact-form-card .form-label {
     color: #d0dff5 !important;
     font-size: 0.85rem;
@@ -554,7 +552,7 @@
     box-shadow: 0 0 0 3px rgba(0, 196, 255, 0.15) !important;
 }
 
-/* ─── SUBMIT BUTTON ─── */
+/* â”€â”€â”€ SUBMIT BUTTON â”€â”€â”€ */
 .submit-button {
     background: linear-gradient(135deg, #FFC107 0%, #ff9500 100%) !important;
     color: #0A192F !important;
@@ -575,7 +573,7 @@
     transform: translateY(0) scale(0.98);
 }
 
-/* ─── TRUST SLA MATRIX ─── */
+/* â”€â”€â”€ TRUST SLA MATRIX â”€â”€â”€ */
 .trust-matrix-card {
     background: linear-gradient(145deg, rgba(14, 28, 52, 0.7), rgba(8, 16, 34, 0.8));
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -622,7 +620,7 @@
     transform: scale(1.1) rotate(8deg);
 }
 
-/* ─── REGIONAL DELIVERY HUBS ─── */
+/* â”€â”€â”€ REGIONAL DELIVERY HUBS â”€â”€â”€ */
 .hub-card {
     background: linear-gradient(145deg, rgba(14, 28, 52, 0.75), rgba(8, 16, 34, 0.85));
     border: 1px solid rgba(255, 255, 255, 0.06);
@@ -675,7 +673,7 @@
     line-height: 1.65;
 }
 
-/* ─── MAP SECTION ─── */
+/* â”€â”€â”€ MAP SECTION â”€â”€â”€ */
 .map-section {
     background-color: var(--bg-dark-primary);
 }
@@ -694,7 +692,7 @@
     box-shadow: 0 22px 55px rgba(0, 196, 255, 0.2);
 }
 
-/* ─── GLOBAL FAQ ACCORDION ─── */
+/* â”€â”€â”€ GLOBAL FAQ ACCORDION â”€â”€â”€ */
 .custom-accordion .accordion-item {
     margin-bottom: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.05) !important;
@@ -740,7 +738,7 @@
     font-weight: 500;
 }
 
-/* ─── GLOBAL TEXT HELPERS ─── */
+/* â”€â”€â”€ GLOBAL TEXT HELPERS â”€â”€â”€ */
 .text-muted-light {
     color: #C8D7EE !important;
 }
@@ -751,7 +749,7 @@
     background-clip: text;
 }
 
-/* ─── BADGE SOFT VARIANTS ─── */
+/* â”€â”€â”€ BADGE SOFT VARIANTS â”€â”€â”€ */
 .badge.bg-primary-soft {
     background: rgba(0, 196, 255, 0.12) !important;
     color: #00C4FF !important;
@@ -771,7 +769,7 @@
     border-radius: 30px;
 }
 
-/* ─── RESPONSIVE ─── */
+/* â”€â”€â”€ RESPONSIVE â”€â”€â”€ */
 @media (max-width: 1199.98px) {
     .hero-stats-row { max-width: 620px; padding: 1.2rem 1.2rem; }
     .hero-stat-number { font-size: 1.7rem; }
