@@ -356,10 +356,11 @@ Team Cards (Unified)
     box-shadow: 0 15px 40px var(--shadow-dark);
 }
 .team-img {
-    height: 250px; /* Fixed height for consistency */
+    height: 290px; /* Portrait-friendly height for consistent framing */
     object-fit: cover;
+    object-position: center 15%;
     width: 100%;
-    filter: brightness(0.8);
+    filter: brightness(0.95);
     transition: transform 0.5s ease, filter 0.3s ease;
 }
 .team-card:hover .team-img {
