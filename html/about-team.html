@@ -648,13 +648,20 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 <!-- TEAM GRID -->
 <section class="py-5 py-lg-6" style="background:var(--dark-alt);">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <span class="eyebrow mx-auto"><span class="dot"></span>LEADERSHIP & CORE TEAM</span>
+        <div class="text-center mb-4" data-aos="fade-up">
+            <span class="eyebrow mx-auto"><span class="dot"></span>LEADERSHIP &amp; CORE TEAM</span>
             <h2 class="gtitle display-5 mt-3">People Who Drive Results</h2>
             <p class="text-secondary mt-3 mx-auto" style="max-width:540px;">The passionate individuals behind the <strong style="color:#e2e8f0;">best software company in Bhubaneswar</strong> — fuelled by skill, driven by client success.</p>
         </div>
-        <div class="row g-4">
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="teamFilterBar" role="tablist" aria-label="Filter team by department">
+            <button type="button" class="btn btn-info btn-sm rounded-pill px-3 team-filter-btn active" data-filter="all">All Team (12)</button>
+            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 team-filter-btn" data-filter="leadership">Leadership (2)</button>
+            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 team-filter-btn" data-filter="development">Development &amp; QA (4)</button>
+            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 team-filter-btn" data-filter="marketing">Digital Marketing (3)</button>
+            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 team-filter-btn" data-filter="design-hr">Design &amp; HR (3)</button>
+        </div>
+        <div class="row g-4" id="teamCardsGrid">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="leadership" data-aos="fade-up" data-aos-delay="0">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/team/pradyumn-kumar-karan.webp" alt="Pradyumn Kumar Karan – Founder & Head of IT, Pabitra Technology" width="413" height="531" style="object-fit:cover;object-position:top center;" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Founder</span></div>
                     <div class="tc-body">
@@ -665,7 +672,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="leadership" data-aos="fade-up" data-aos-delay="80">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/team/shreeshakrushana-swain.webp" alt="Shreeshakrushana Swain – Co-Founder, Digital Marketing & Core Management" width="463" height="620" style="object-fit:cover;object-position:top center;" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Co-Founder</span></div>
                     <div class="tc-body">
@@ -676,7 +683,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="marketing" data-aos="fade-up" data-aos-delay="160">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/team/devendra-senapati.webp" alt="Devendra Senapati – Team Lead, Digital Marketing" width="520" height="523" style="object-fit:cover;object-position:top center;" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Digital Marketing</span></div>
                     <div class="tc-body">
@@ -687,7 +694,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="development" data-aos="fade-up" data-aos-delay="240">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/team/jnana-ranjan-behera.webp" alt="Jnana Ranjan Behera – Team Lead, Development" width="433" height="577" style="object-fit:cover;object-position:top center;" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Development</span></div>
                     <div class="tc-body">
@@ -698,7 +705,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="marketing" data-aos="fade-up" data-aos-delay="0">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/team/santosh-kumar-sahoo.webp" alt="Santosh Kumar Sahoo – Field Marketing Officer" width="463" height="620" style="object-fit:cover;object-position:top center;" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Field Growth</span></div>
                     <div class="tc-body">
@@ -709,7 +716,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="design-hr" data-aos="fade-up" data-aos-delay="80">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/sibuna.webp" alt="Prangyadeep Sahoo – UI/UX & Graphics Designer" width="300" height="300" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Design</span></div>
                     <div class="tc-body">
@@ -720,7 +727,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="design-hr" data-aos="fade-up" data-aos-delay="160">
                 <div class="team-card h-100">
                     <div class="tc-img"><img src="/images/Priyanka.webp" alt="Ankita Panda – HR & Operations Executive" width="300" height="298" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">HR &amp; Ops</span></div>
                     <div class="tc-body">
@@ -731,18 +738,84 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="development" data-aos="fade-up" data-aos-delay="240">
                 <div class="team-card h-100">
-                    <div class="tc-img"><img src="/images/Priyanka.webp" alt="Subhashree Mohanty – Software Engineer" width="300" height="298" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Engineering</span></div>
+                    <div class="tc-img"><img src="/images/Priyanka.webp" alt="Lipsa Rout – Full-Stack Software Engineer" width="300" height="298" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Development</span></div>
                     <div class="tc-body">
-                        <h3 class="h4">Subhashree Mohanty</h3>
-                        <div class="tc-role"><i class="fas fa-laptop-code me-1"></i>Software Engineer</div>
-                        <p class="tc-bio">Builds responsive frontend interfaces, REST API integrations, and automated QA checks for client web portals.</p>
+                        <h3 class="h4">Lipsa Rout</h3>
+                        <div class="tc-role"><i class="fas fa-laptop-code me-1"></i>Full-Stack Software Engineer</div>
+                        <p class="tc-bio">Builds responsive React/Next.js interfaces, Laravel/Node REST APIs, and scalable database workflows.</p>
                         <div class="tc-socials"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a></div>
                     </div>
                 </div>
             </div>
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="development" data-aos="fade-up" data-aos-delay="0">
+                <div class="team-card h-100">
+                    <div class="tc-img"><img src="/images/hero_boy_dev.webp" alt="Biswajit Patra – Backend & API Engineer" width="300" height="300" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Development</span></div>
+                    <div class="tc-body">
+                        <h3 class="h4">Biswajit Patra</h3>
+                        <div class="tc-role"><i class="fas fa-server me-1"></i>Backend &amp; API Engineer</div>
+                        <p class="tc-bio">Engineers Razorpay/UPI payment webhooks, WhatsApp Cloud API integrations, and high-availability SQL services.</p>
+                        <div class="tc-socials"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="marketing" data-aos="fade-up" data-aos-delay="80">
+                <div class="team-card h-100">
+                    <div class="tc-img"><img src="/images/Priyanka.webp" alt="Roshni Dash – SEO & Content Strategist" width="300" height="298" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">Digital Marketing</span></div>
+                    <div class="tc-body">
+                        <h3 class="h4">Roshni Dash</h3>
+                        <div class="tc-role"><i class="fas fa-pen-nib me-1"></i>SEO &amp; Content Strategist</div>
+                        <p class="tc-bio">Drives on-page SEO, AI/GEO search optimization, schema content, and high-converting copy for client funnels.</p>
+                        <div class="tc-socials"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="development" data-aos="fade-up" data-aos-delay="160">
+                <div class="team-card h-100">
+                    <div class="tc-img"><img src="/images/pradyumn.webp" alt="Soumya Ranjan Panda – QA & Cloud Support Engineer" width="300" height="446" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">QA &amp; Cloud</span></div>
+                    <div class="tc-body">
+                        <h3 class="h4">Soumya Ranjan Panda</h3>
+                        <div class="tc-role"><i class="fas fa-shield-alt me-1"></i>QA &amp; Cloud Support Engineer</div>
+                        <p class="tc-bio">Handles Lighthouse performance audits, cross-browser QA testing, Cloudflare security, and uptime monitoring.</p>
+                        <div class="tc-socials"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 team-item" data-dept="design-hr" data-aos="fade-up" data-aos-delay="240">
+                <div class="team-card h-100">
+                    <div class="tc-img"><img src="/images/Priyanka.webp" alt="Payal Nayak – Client Success & HR Coordinator" width="300" height="298" loading="lazy" decoding="async"><div class="tc-overlay"></div><span class="tc-badge">HR &amp; Client Care</span></div>
+                    <div class="tc-body">
+                        <h3 class="h4">Payal Nayak</h3>
+                        <div class="tc-role"><i class="fas fa-headset me-1"></i>Client Success &amp; HR Coordinator</div>
+                        <p class="tc-bio">Coordinates client milestone updates, interview scheduling, and seamless support handovers across teams.</p>
+                        <div class="tc-socials"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+                    </div>
+                </div>
+            </div>
         </div>
+        <script>
+        (function(){
+            var bar = document.getElementById('teamFilterBar');
+            var grid = document.getElementById('teamCardsGrid');
+            if (!bar || !grid) return;
+            bar.addEventListener('click', function(e){
+                var btn = e.target.closest('.team-filter-btn');
+                if (!btn) return;
+                var filter = btn.getAttribute('data-filter');
+                bar.querySelectorAll('.team-filter-btn').forEach(function(b){
+                    b.classList.remove('active','btn-info');
+                    b.classList.add('btn-outline-info');
+                });
+                btn.classList.add('active','btn-info');
+                btn.classList.remove('btn-outline-info');
+                grid.querySelectorAll('.team-item').forEach(function(card){
+                    var show = (filter === 'all' || card.getAttribute('data-dept') === filter);
+                    card.style.display = show ? '' : 'none';
+                });
+            });
+        })();
+        </script>
     </div>
 </section>
 
