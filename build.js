@@ -121,6 +121,14 @@ try {
     });
 } catch (e) {}
 
+// Auto-register 15 new 2026 trend blog articles from scripts/blog15_data.js
+try {
+    const blog15 = require('./scripts/blog15_data');
+    blog15.forEach(item => {
+        FILE_MAP[`blog-post-${item.slug}.html`] = `blog/${item.slug}/index.html`;
+    });
+} catch (e) {}
+
 if (!fs.existsSync(HEADER_PATH) || !fs.existsSync(FOOTER_PATH)) {
     console.error('Error: header.html or footer.html not found in /components/ directory.');
     process.exit(1);
