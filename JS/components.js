@@ -267,14 +267,14 @@
     }
 
     window.PTSubmitForm = async function (payload) {
-        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isLocalNode = location.hostname === 'localhost' && location.port === '8080';
         const endpoints = [];
         if (window.PT_MAIL_ENDPOINT) {
             endpoints.push({ url: window.PT_MAIL_ENDPOINT, type: 'node' });
-        } else if (isLocal) {
+        } else if (isLocalNode) {
             endpoints.push({ url: '/api/send-mail', type: 'node' });
         }
-        // Static GitHub Pages fallback (no API key required; delivers to analyticspabitratech@gmail.com)
+        // Frontend-only (GitHub Pages / static hosting): zero-backend FormSubmit AJAX -> analyticspabitratech@gmail.com
         endpoints.push({ url: 'https://formsubmit.co/ajax/analyticspabitratech@gmail.com', type: 'formsubmit' });
 
         for (const ep of endpoints) {
