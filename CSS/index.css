@@ -2334,3 +2334,71 @@ a.group.hover-border-cyan:hover i.fa-chevron-right {
         font-size: clamp(1.5rem, 8vw, 2rem) !important;
     }
 }
+
+
+/* ── Light Mode Home Page Polish (overrides index.css dark panels) ─────────── */
+html[data-theme="light"] main section,
+html[data-theme="light"] .about-section,
+html[data-theme="light"] .ai-agents-section,
+html[data-theme="light"] .testimonials-section,
+html[data-theme="light"] .quote-calculator-section {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+}
+html[data-theme="light"] main section:nth-of-type(even) {
+    background: #F4F7FB !important;
+}
+html[data-theme="light"] .about-section p,
+html[data-theme="light"] .about-section li,
+html[data-theme="light"] .about-section strong,
+html[data-theme="light"] .service-card p,
+html[data-theme="light"] .ai-agent-flow-box p,
+html[data-theme="light"] .ai-agent-flow-box h3,
+html[data-theme="light"] .ai-agent-flow-box h4,
+html[data-theme="light"] .ai-agent-flow-box h5 {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .service-card p {
+    color: #334155 !important;
+}
+html[data-theme="light"] .service-card .service-icon-wrapper {
+    background: rgba(0, 119, 182, 0.1) !important;
+    border: 1px solid rgba(0, 119, 182, 0.25) !important;
+}
+html[data-theme="light"] .service-card .service-icon-wrapper i.fa-apple,
+html[data-theme="light"] .service-card .service-icon-wrapper i.fa-shopping-cart,
+html[data-theme="light"] .service-card .service-icon-wrapper i.fa-cart-shopping {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .ai-agent-flow-box,
+html[data-theme="light"] .agent-node-card,
+html[data-theme="light"] .agent-step,
+html[data-theme="light"] .testimonial-carousel-wrapper,
+html[data-theme="light"] .testimonial-card,
+html[data-theme="light"] .testimonial-slide,
+html[data-theme="light"] .floating-cert-badge {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.14) !important;
+    box-shadow: 0 12px 32px rgba(10, 25, 47, 0.08) !important;
+}
+html[data-theme="light"] .testimonial-slide p,
+html[data-theme="light"] .testimonial-slide .quote-text,
+html[data-theme="light"] .testimonial-slide .client-name {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .testimonial-slide .client-role,
+html[data-theme="light"] .testimonial-slide small {
+    color: #475569 !important;
+}
+/* Keep IDE code-editor mockup dark with readable syntax colors */
+html[data-theme="light"] .code-mockup-card,
+html[data-theme="light"] .ide-window,
+html[data-theme="light"] pre.code-block {
+    background: #0A192F !important;
+    color: #E6F0FF !important;
+}
+html[data-theme="light"] .code-mockup-card span,
+html[data-theme="light"] .ide-window span {
+    color: inherit;
+}
