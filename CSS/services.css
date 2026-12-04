@@ -820,3 +820,31 @@
     padding-bottom: 2rem !important;
   }
 }
+
+/* Light Mode Contrast Fixes for Service Pages */
+html[data-theme="light"] .why-us-card,
+html[data-theme="light"] .tech-stack-panel,
+html[data-theme="light"] .sla-parameter-card,
+html[data-theme="light"] .feature-card,
+html[data-theme="light"] .process-step {
+  background: #FFFFFF !important;
+  color: #0A192F !important;
+  border-color: rgba(10, 25, 47, 0.14) !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-button,
+html[data-theme="light"] .faq-accordion-wrap .accordion-button {
+  color: #0A192F !important;
+  background: #FFFFFF !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-button::after,
+html[data-theme="light"] .faq-accordion-wrap .accordion-button::after {
+  filter: none !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-body,
+html[data-theme="light"] .faq-accordion-wrap .accordion-body {
+  color: #334155 !important;
+}
+html[data-theme="light"] .cta-section-new h2,
+html[data-theme="light"] .cta-section-new p.lead {
+  color: #E6F0FF !important;
+}

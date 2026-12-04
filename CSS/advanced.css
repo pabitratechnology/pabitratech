@@ -224,20 +224,41 @@ html[data-theme="light"] body {
     background-color: var(--bg-dark-primary) !important;
     color: var(--text-light) !important;
 }
-html[data-theme="light"] .main-navbar {
-    background: rgba(255, 255, 255, 0.92) !important;
-    border-bottom: 1px solid rgba(10, 25, 47, 0.1) !important;
+/* Keep header & footer dark navy with crisp light text in both themes */
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .main-navbar,
+html[data-theme="light"] .ultra-top-bar,
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .footer-newsletter-bar,
+html[data-theme="light"] .cta-section-new {
+    --text-light: #E6F0FF;
+    --text-muted-light: #C8D7EE;
+    color: #E6F0FF !important;
 }
-html[data-theme="light"] .nav-link-custom {
-    color: #0A192F !important;
+html[data-theme="light"] .site-header .nav-link-custom,
+html[data-theme="light"] .site-header .text-light,
+html[data-theme="light"] .site-footer .footer-col-title,
+html[data-theme="light"] .site-footer a,
+html[data-theme="light"] .site-footer strong,
+html[data-theme="light"] .site-footer p,
+html[data-theme="light"] .footer-newsletter-bar h5,
+html[data-theme="light"] .footer-newsletter-bar p,
+html[data-theme="light"] .footer-newsletter-bar input,
+html[data-theme="light"] .cta-section-new h2,
+html[data-theme="light"] .cta-section-new p {
+    color: #E6F0FF !important;
+}
+html[data-theme="light"] .site-header .logo-dark,
+html[data-theme="light"] .site-footer .logo-dark {
+    display: block !important;
+}
+html[data-theme="light"] .site-header .logo-light,
+html[data-theme="light"] .site-footer .logo-light {
+    display: none !important;
 }
 html[data-theme="light"] .nav-link-custom:hover,
 html[data-theme="light"] .nav-link-custom.active {
-    color: var(--color-primary) !important;
-}
-html[data-theme="light"] .ultra-top-bar {
-    background: #0A192F;
-    color: #E6F0FF;
+    color: #00C4FF !important;
 }
 html[data-theme="light"] section.bg-dark,
 html[data-theme="light"] .services-section,
@@ -734,10 +755,46 @@ main a:not(.btn):not(.lp-link-chip):not(.nav-link-custom):not(.mega-link):not(.s
 html[data-theme="light"] .pt-card,
 html[data-theme="light"] .lp-card,
 html[data-theme="light"] .pt-work-card,
-html[data-theme="light"] .glass-card {
-    background: var(--glass-bg) !important;
-    color: var(--text-light) !important;
-    border-color: var(--glass-border) !important;
+html[data-theme="light"] .glass-card,
+html[data-theme="light"] .why-us-card,
+html[data-theme="light"] .tech-stack-panel,
+html[data-theme="light"] .sla-parameter-card,
+html[data-theme="light"] .feature-card,
+html[data-theme="light"] .process-step,
+html[data-theme="light"] .card.bg-dark-card {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.14) !important;
+    box-shadow: 0 10px 28px rgba(10, 25, 47, 0.08) !important;
+}
+html[data-theme="light"] .why-us-card *,
+html[data-theme="light"] .tech-stack-panel h3,
+html[data-theme="light"] .sla-parameter-card span:not(.sla-value-pill),
+html[data-theme="light"] .feature-card h5,
+html[data-theme="light"] .feature-card p {
+    color: #0A192F !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-item,
+html[data-theme="light"] .faq-accordion-wrap .accordion-item,
+html[data-theme="light"] .lp-faq .accordion-item {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(10, 25, 47, 0.12) !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-button,
+html[data-theme="light"] .faq-accordion-wrap .accordion-button,
+html[data-theme="light"] .lp-faq .accordion-button {
+    color: #0A192F !important;
+    background: #FFFFFF !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-button::after,
+html[data-theme="light"] .faq-accordion-wrap .accordion-button::after,
+html[data-theme="light"] .lp-faq .accordion-button::after {
+    filter: none !important;
+}
+html[data-theme="light"] #faqAccordion .accordion-body,
+html[data-theme="light"] .faq-accordion-wrap .accordion-body,
+html[data-theme="light"] .lp-faq .accordion-body {
+    color: #334155 !important;
 }
 html[data-theme="light"] .text-light,
 html[data-theme="light"] .text-white {
