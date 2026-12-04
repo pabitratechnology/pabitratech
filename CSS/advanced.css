@@ -219,53 +219,87 @@ body::after {
     outline-offset: 2px;
 }
 
-/* Light-mode overrides for existing dark utility sections & navbar */
-html[data-theme="light"] body {
-    background-color: var(--bg-dark-primary) !important;
-    color: var(--text-light) !important;
+/* Full Light Mode: Light backgrounds, dark crisp text, clean glass cards */
+html[data-theme="light"] {
+    --dark: #F4F7FB;
+    --dark-alt: #FFFFFF;
 }
-/* Keep header & footer dark navy with crisp light text in both themes */
-html[data-theme="light"] .site-header,
-html[data-theme="light"] .main-navbar,
+html[data-theme="light"] body {
+    background-color: #F4F7FB !important;
+    color: #0A192F !important;
+}
 html[data-theme="light"] .ultra-top-bar,
-html[data-theme="light"] .site-footer,
-html[data-theme="light"] .footer-newsletter-bar,
-html[data-theme="light"] .cta-section-new {
-    --text-light: #E6F0FF;
-    --text-muted-light: #C8D7EE;
-    color: #E6F0FF !important;
+html[data-theme="light"] .top-bar {
+    background: #E8F0FA !important;
+    color: #0A192F !important;
+    border-bottom: 1px solid rgba(10, 25, 47, 0.08) !important;
+}
+html[data-theme="light"] .ultra-top-bar a,
+html[data-theme="light"] .ultra-top-bar span,
+html[data-theme="light"] .country-btn {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .site-header .main-navbar,
+html[data-theme="light"] .site-header.scrolled .main-navbar,
+html[data-theme="light"] .main-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom: 1px solid rgba(10, 25, 47, 0.1) !important;
+    box-shadow: 0 6px 24px rgba(10, 25, 47, 0.06) !important;
 }
 html[data-theme="light"] .site-header .nav-link-custom,
-html[data-theme="light"] .site-header .text-light,
-html[data-theme="light"] .site-footer .footer-col-title,
-html[data-theme="light"] .site-footer a,
-html[data-theme="light"] .site-footer strong,
-html[data-theme="light"] .site-footer p,
-html[data-theme="light"] .footer-newsletter-bar h5,
-html[data-theme="light"] .footer-newsletter-bar p,
-html[data-theme="light"] .footer-newsletter-bar input,
-html[data-theme="light"] .cta-section-new h2,
-html[data-theme="light"] .cta-section-new p {
-    color: #E6F0FF !important;
+html[data-theme="light"] .site-header .btn-call,
+html[data-theme="light"] .site-header .btn-get-quote {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .site-header .hamburger-btn .ham-bar {
+    background: #0A192F !important;
 }
 html[data-theme="light"] .site-header .logo-dark,
 html[data-theme="light"] .site-footer .logo-dark {
-    display: block !important;
+    display: none !important;
 }
 html[data-theme="light"] .site-header .logo-light,
 html[data-theme="light"] .site-footer .logo-light {
-    display: none !important;
+    display: block !important;
 }
 html[data-theme="light"] .nav-link-custom:hover,
 html[data-theme="light"] .nav-link-custom.active {
-    color: #00C4FF !important;
+    color: #0077B6 !important;
+}
+html[data-theme="light"] .mega-menu-panel,
+html[data-theme="light"] .simple-menu,
+html[data-theme="light"] .country-dropdown,
+html[data-theme="light"] .navbar-collapse {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.12) !important;
+    box-shadow: 0 18px 40px rgba(10, 25, 47, 0.12) !important;
+}
+html[data-theme="light"] .mega-menu-panel a,
+html[data-theme="light"] .mega-menu-panel strong,
+html[data-theme="light"] .mega-menu-panel h6,
+html[data-theme="light"] .simple-menu a,
+html[data-theme="light"] .simple-menu strong,
+html[data-theme="light"] .country-dropdown a {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .mega-menu-panel small,
+html[data-theme="light"] .simple-menu small {
+    color: #475569 !important;
 }
 html[data-theme="light"] section.bg-dark,
 html[data-theme="light"] .services-section,
 html[data-theme="light"] .stats-section,
-html[data-theme="light"] .tech-stack-section {
-    background-color: var(--bg-dark-secondary) !important;
-    color: var(--text-light) !important;
+html[data-theme="light"] .tech-stack-section,
+html[data-theme="light"] .lp-section {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+}
+html[data-theme="light"] .lp-section-alt,
+html[data-theme="light"] .bg-dark-primary-alt,
+html[data-theme="light"] .bg-light-alt {
+    background: #F4F7FB !important;
+    color: #0A192F !important;
 }
 html[data-theme="light"] h1,
 html[data-theme="light"] h2,
@@ -273,19 +307,69 @@ html[data-theme="light"] h3,
 html[data-theme="light"] h4,
 html[data-theme="light"] h5,
 html[data-theme="light"] h6 {
-    color: var(--text-light);
+    color: #0A192F;
 }
 html[data-theme="light"] .text-white-50,
-html[data-theme="light"] .text-muted {
-    color: var(--text-muted-light) !important;
+html[data-theme="light"] .text-muted,
+html[data-theme="light"] .text-secondary {
+    color: #475569 !important;
 }
-/* Keep hero readable in light mode since hero uses a dark photo overlay */
 html[data-theme="light"] .hero-section,
+html[data-theme="light"] .cta-section-new {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EBF3FF 55%, #F1F5F9 100%) !important;
+    color: #0A192F !important;
+}
+html[data-theme="light"] .hero-section::before,
+html[data-theme="light"] .hero-section .hero-overlay {
+    background: rgba(248, 250, 252, 0.86) !important;
+}
 html[data-theme="light"] .hero-section h1,
 html[data-theme="light"] .hero-section h2,
 html[data-theme="light"] .hero-section p,
-html[data-theme="light"] .hero-section .lead {
-    color: #E6F0FF !important;
+html[data-theme="light"] .hero-section .lead,
+html[data-theme="light"] .cta-section-new h2,
+html[data-theme="light"] .cta-section-new p {
+    color: #0A192F !important;
+    text-shadow: none !important;
+}
+html[data-theme="light"] .btn-outline-light {
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.28) !important;
+}
+html[data-theme="light"] .btn-outline-light:hover {
+    background: #0A192F !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="light"] .footer-newsletter-strip {
+    background: #E8F0FA !important;
+    color: #0A192F !important;
+    border-top: 1px solid rgba(10, 25, 47, 0.08);
+}
+html[data-theme="light"] .footer-newsletter-strip h5,
+html[data-theme="light"] .footer-newsletter-strip p {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .footer-newsletter-strip .newsletter-input {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.16) !important;
+}
+html[data-theme="light"] .site-footer {
+    background: #F1F5F9 !important;
+    color: #334155 !important;
+    border-top: 1px solid rgba(10, 25, 47, 0.1) !important;
+}
+html[data-theme="light"] .site-footer .footer-col-title,
+html[data-theme="light"] .site-footer strong {
+    color: #0A192F !important;
+}
+html[data-theme="light"] .site-footer a,
+html[data-theme="light"] .site-footer p,
+html[data-theme="light"] .site-footer span {
+    color: #334155 !important;
+}
+html[data-theme="light"] .site-footer a:hover {
+    color: #0077B6 !important;
 }
 
 /* ── 6. Lenis Smooth Scroll Base Rules ───────────────────────────────────── */
@@ -806,17 +890,40 @@ html[data-theme="light"] .about-hero-section,
 html[data-theme="light"] .blog-hero-section,
 html[data-theme="light"] .careers-hero-section,
 html[data-theme="light"] .portfolio-hero-section,
-html[data-theme="light"] .service-detail-hero {
-    background-color: #0A192F !important;
-    color: #E6F0FF !important;
+html[data-theme="light"] .service-detail-hero,
+html[data-theme="light"] .services-hero-section {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EBF3FF 55%, #F1F5F9 100%) !important;
+    color: #0A192F !important;
 }
 html[data-theme="light"] .pt-page-hero h1,
 html[data-theme="light"] .lp-hero h1,
+html[data-theme="light"] .about-hero-section h1,
+html[data-theme="light"] .blog-hero-section h1,
+html[data-theme="light"] .careers-hero-section h1,
+html[data-theme="light"] .portfolio-hero-section h1,
 html[data-theme="light"] .service-detail-hero h1,
+html[data-theme="light"] .services-hero-section h1 {
+    color: #0A192F !important;
+}
 html[data-theme="light"] .pt-page-hero p,
 html[data-theme="light"] .lp-hero p,
-html[data-theme="light"] .service-detail-hero p {
-    color: #E6F0FF !important;
+html[data-theme="light"] .about-hero-section p,
+html[data-theme="light"] .blog-hero-section p,
+html[data-theme="light"] .careers-hero-section p,
+html[data-theme="light"] .portfolio-hero-section p,
+html[data-theme="light"] .service-detail-hero p,
+html[data-theme="light"] .services-hero-section p {
+    color: #334155 !important;
+}
+html[data-theme="light"] .team-card,
+html[data-theme="light"] .blog-post-card,
+html[data-theme="light"] .hub-card,
+html[data-theme="light"] .culture-card,
+html[data-theme="light"] .service-card {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.12) !important;
+    box-shadow: 0 10px 28px rgba(10, 25, 47, 0.07) !important;
 }
 .stat-sub, .tech-desc {
     color: var(--text-muted-light) !important;
