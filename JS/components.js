@@ -22,7 +22,7 @@
     // ── 2. Active Navigation Highlight ───────────────────────────────────────
     function initActiveLinks() {
         const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-        
+
         document.querySelectorAll('.nav-link-custom').forEach(link => {
             const href = (link.getAttribute('href') || '').split('/').pop();
             if (href === currentFile) {
@@ -134,10 +134,10 @@
                 if (window.innerWidth < 1200) {
                     const parent = this.closest('.nav-item');
                     const isOpen = parent.classList.contains('open');
-                    
+
                     // Close other open ones
                     document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
-                    
+
                     if (!isOpen) {
                         e.preventDefault();
                         parent.classList.add('open');
@@ -204,7 +204,7 @@
                     this.classList.add('was-validated');
                     messagesEl.innerHTML = `<div class="alert alert-warning small p-2" role="alert">Please complete all required fields before submitting.</div>`;
                     messagesEl.setAttribute('aria-live', 'polite');
-                    try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+                    try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { }
                     return;
                 }
 
@@ -225,23 +225,31 @@
                 messagesEl.removeAttribute('role');
 
                 const result = await window.PTSubmitForm(payload);
-                window.PTRenderFormSummary(messagesEl, payload, result);
+                window.PTRenderFormSummary(messagesEl, payload, result, { isModal: true });
                 messagesEl.setAttribute('aria-live', 'polite');
-                try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+                try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { }
 
                 if (result.ok) {
                     this.reset();
                     this.classList.remove('was-validated');
+                    this.querySelectorAll('.audit-form-group, .audit-submit-btn, .audit-disclaimer').forEach(el => {
+                        el.style.display = 'none';
+                    });
+                    const resetHandler = () => {
+                        this.querySelectorAll('.audit-form-group, .audit-submit-btn, .audit-disclaimer').forEach(el => {
+                            el.style.display = '';
+                        });
+                        messagesEl.innerHTML = '';
+                    };
+                    const againBtn = messagesEl.querySelector('.pt-again-btn');
+                    if (againBtn) againBtn.addEventListener('click', resetHandler);
+                    const doneBtn = messagesEl.querySelector('.pt-done-btn');
+                    if (doneBtn) doneBtn.addEventListener('click', () => { closeAudit(); setTimeout(resetHandler, 300); });
                 }
                 if (btn) {
-                    btn.innerHTML = result.ok
-                        ? '<i class="fas fa-check me-2" aria-hidden="true"></i>Submitted'
-                        : origHtml;
+                    btn.innerHTML = origHtml;
                     btn.disabled = false;
                     btn.removeAttribute('aria-disabled');
-                    if (result.ok) {
-                        setTimeout(() => { btn.innerHTML = origHtml; }, 3500);
-                    }
                 }
             });
         }
@@ -304,14 +312,15 @@
         return { ok: false, via: 'offline' };
     };
 
-    window.PTRenderFormSummary = function (container, payload, result) {
+    window.PTRenderFormSummary = function (container, payload, result, opts) {
         if (!container) return;
-        const ignored = new Set(['formType', 'access_key', '_gotcha']);
-        const rows = Object.entries(payload)
+        const isModal = !!(opts && opts.isModal);
+        const ignored = new Set(['formType', 'access_key', '_gotcha', 'subject', 'from_name', 'pageUrl']);
+        const itemsHtml = Object.entries(payload)
             .filter(([k, v]) => !ignored.has(k) && v !== undefined && String(v).trim() !== '')
             .map(([k, v]) => {
                 const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-                return `<tr><th style="text-align:left;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.12);color:#00C4FF;font-weight:600;width:34%;vertical-align:top;">${escHtml(label)}</th><td style="padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.12);word-break:break-word;">${escHtml(v)}</td></tr>`;
+                return `<div class="d-flex justify-content-between align-items-baseline gap-3 py-1 border-bottom" style="border-color:rgba(255,255,255,0.08)!important;"><span class="small" style="color:#8fb3d9;white-space:nowrap;">${escHtml(label)}</span><span class="small text-end text-light" style="overflow-wrap:anywhere;">${escHtml(v)}</span></div>`;
             })
             .join('');
 
@@ -319,36 +328,22 @@
         const waUrl = `https://wa.me/918926256472?text=${encodeURIComponent(plain)}`;
         const mailtoUrl = `mailto:analyticspabitratech@gmail.com?subject=${encodeURIComponent('[Pabitra Tech] ' + (payload.formType || 'Inquiry'))}&body=${encodeURIComponent(plain)}`;
 
-        const badge = result.ok
-            ? `<div class="d-flex align-items-center gap-2 text-success fw-semibold mb-2"><i class="fas fa-check-circle"></i><span>Submitted! Sent to analyticspabitratech@gmail.com</span></div>`
-            : `<div class="d-flex align-items-center gap-2 text-warning fw-semibold mb-2"><i class="fas fa-info-circle"></i><span>Your details are ready below — send instantly via WhatsApp or Email:</span></div>`;
+        const headerHtml = result.ok
+            ? `<div class="text-center mb-3"><div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:46px;height:46px;background:rgba(37,211,102,0.16);color:#25d366;font-size:1.3rem;"><i class="fas fa-check"></i></div><h5 class="h6 fw-bold text-light mb-1">Request Sent Successfully!</h5><p class="small mb-0" style="color:#9ec5fe;">We will get back to you within 24 hours.</p></div>`
+            : `<div class="text-center mb-3"><div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:46px;height:46px;background:rgba(255,193,7,0.16);color:#ffc107;font-size:1.3rem;"><i class="fas fa-paper-plane"></i></div><h5 class="h6 fw-bold text-light mb-1">Ready to Send</h5><p class="small mb-0" style="color:#9ec5fe;">Tap below to send your details instantly via WhatsApp or Email.</p></div>`;
 
         container.innerHTML = `
-            <div class="p-3 rounded-3 border" style="background:rgba(10,25,47,0.92);border-color:rgba(0,196,255,0.35)!important;color:#E6F0FF;">
-                ${badge}
-                <div class="table-responsive">
-                    <table class="w-100 small" style="border-collapse:collapse;">${rows}</table>
-                </div>
-                <div class="d-flex flex-wrap gap-2 mt-3">
+            <div class="p-3 rounded-3 border" style="background:rgba(12,30,56,0.95);border-color:rgba(0,196,255,0.28)!important;color:#E6F0FF;">
+                ${headerHtml}
+                <div class="mb-3 px-2 py-1 rounded-2" style="background:rgba(255,255,255,0.03);">${itemsHtml}</div>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
                     <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">
-                        <i class="fab fa-whatsapp me-1"></i>Send on WhatsApp (+91 8926256472)
+                        <i class="fab fa-whatsapp me-1"></i>WhatsApp (+91 8926256472)
                     </a>
-                    ${!result.ok ? `<a href="${mailtoUrl}" class="btn btn-info btn-sm"><i class="fas fa-envelope me-1"></i>Open Email App</a>` : ''}
-                    <button type="button" class="btn btn-outline-light btn-sm pt-copy-lead-btn">
-                        <i class="fas fa-copy me-1"></i>Copy Details
-                    </button>
+                    ${!result.ok ? `<a href="${mailtoUrl}" class="btn btn-info btn-sm"><i class="fas fa-envelope me-1"></i>Email Us</a>` : ''}
+                    ${isModal ? '<button type="button" class="btn btn-outline-light btn-sm pt-again-btn">Send Another</button><button type="button" class="btn btn-outline-info btn-sm pt-done-btn">Close</button>' : ''}
                 </div>
             </div>`;
-
-        const copyBtn = container.querySelector('.pt-copy-lead-btn');
-        if (copyBtn && navigator.clipboard) {
-            copyBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(plain).then(() => {
-                    copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
-                    setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy me-1"></i>Copy Details'; }, 2000);
-                });
-            });
-        }
     };
 
     // ── 6. Back to Top Button ────────────────────────────────────────────────
@@ -360,11 +355,11 @@
             bttBtn.classList.toggle('visible', window.scrollY > 400);
         };
         window.addEventListener('scroll', onScroll, { passive: true });
-        
+
         bttBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-        
+
         onScroll(); // Run immediately
     }
 
