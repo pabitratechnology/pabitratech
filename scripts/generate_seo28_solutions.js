@@ -30,7 +30,7 @@ function render(item) {
   const url = `https://pabitratechnology.com/${item.slug}/`;
   const title = `${item.kw} | Pabitra Technology`;
   const desc = `${item.kw}: ${item.lead}`.slice(0, 160);
-  const mobHero = item.hero.replace(/\.webp$/i, '-mob.webp');
+  const mobHero = item.hero.replace(/\.webp$/i, '-lp-mobile.webp');
 
   const allFaqs = [
     ...item.faqs,

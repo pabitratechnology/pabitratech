@@ -18,7 +18,7 @@ function esc(s) {
 
 function render(post, idx) {
   const url = `https://pabitratechnology.com/blog/${post.slug}/`;
-  const mobImg = post.img.replace(/\.webp$/i, '-mob.webp');
+  const mobImg = post.img.replace(/\.webp$/i, '-lp-mobile.webp');
   const nextPost = posts[(idx + 1) % posts.length];
   const prevPost = posts[(idx - 1 + posts.length) % posts.length];
 
