@@ -947,14 +947,14 @@ html[data-theme="light"] .service-card {
 
 /* ── 11. Universal Light Mode Coverage Across ALL 206 Pages ───────────────── */
 html[data-theme="light"] main,
-html[data-theme="light"] main > section {
+html[data-theme="light"] section {
     background: #FFFFFF !important;
     color: #0A192F !important;
 }
-html[data-theme="light"] main > section:nth-of-type(even) {
+html[data-theme="light"] section:nth-of-type(even) {
     background: #F4F7FB !important;
 }
-html[data-theme="light"] main > section:first-of-type,
+html[data-theme="light"] section:first-of-type,
 html[data-theme="light"] .cta-section,
 html[data-theme="light"] .cta-section-new,
 html[data-theme="light"] .global-reach-section,
@@ -964,113 +964,137 @@ html[data-theme="light"] .global-presence-section {
 }
 html[data-theme="light"] .global-reach-section::before,
 html[data-theme="light"] .cta-section-new::before {
-    opacity: 0.25 !important;
+    opacity: 0.2 !important;
 }
-html[data-theme="light"] main .card,
-html[data-theme="light"] main .pt-card,
-html[data-theme="light"] main .lp-card,
-html[data-theme="light"] main .glass-card,
-html[data-theme="light"] main .team-card,
-html[data-theme="light"] main .blog-post-card,
-html[data-theme="light"] main .hub-card,
-html[data-theme="light"] main .culture-card,
-html[data-theme="light"] main .service-card,
-html[data-theme="light"] main .solution-card,
-html[data-theme="light"] main .portfolio-card,
-html[data-theme="light"] main .case-study-card,
-html[data-theme="light"] main .career-card,
-html[data-theme="light"] main .contact-card,
-html[data-theme="light"] main .contact-info-card,
-html[data-theme="light"] main .partner-card,
-html[data-theme="light"] main .value-card,
-html[data-theme="light"] main .award-card,
-html[data-theme="light"] main .timeline-card,
-html[data-theme="light"] main .stat-card,
-html[data-theme="light"] main .pricing-card,
-html[data-theme="light"] main .why-us-card,
-html[data-theme="light"] main .tech-stack-panel,
-html[data-theme="light"] main .sla-parameter-card,
-html[data-theme="light"] main .feature-card,
-html[data-theme="light"] main .process-step,
-html[data-theme="light"] main .bg-dark-card,
-html[data-theme="light"] main .bg-dark-soft,
-html[data-theme="light"] main .bg-dark,
+html[data-theme="light"] .card,
+html[data-theme="light"] .pt-card,
+html[data-theme="light"] .lp-card,
+html[data-theme="light"] .glass-card,
+html[data-theme="light"] .team-card,
+html[data-theme="light"] .blog-post-card,
+html[data-theme="light"] .hub-card,
+html[data-theme="light"] .culture-card,
+html[data-theme="light"] .service-card,
+html[data-theme="light"] .solution-card,
+html[data-theme="light"] .portfolio-card,
+html[data-theme="light"] .case-study-card,
+html[data-theme="light"] .career-card,
+html[data-theme="light"] .job-card,
+html[data-theme="light"] .perk-card,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] .contact-info-card,
+html[data-theme="light"] .contact-form-card,
+html[data-theme="light"] .partner-card,
+html[data-theme="light"] .value-card,
+html[data-theme="light"] .award-card,
+html[data-theme="light"] .timeline-card,
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .stat-box,
+html[data-theme="light"] .bento-stat-card,
+html[data-theme="light"] .pricing-card,
+html[data-theme="light"] .why-us-card,
+html[data-theme="light"] .tech-stack-panel,
+html[data-theme="light"] .sla-parameter-card,
+html[data-theme="light"] .feature-card,
+html[data-theme="light"] .process-step,
+html[data-theme="light"] .live-estimate-box,
+html[data-theme="light"] .quote-calculator-card,
+html[data-theme="light"] .estimator-card,
+html[data-theme="light"] .bg-dark-card,
+html[data-theme="light"] .bg-dark-soft,
+html[data-theme="light"] .bg-dark,
 html[data-theme="light"] .audit-modal-box {
     background: #FFFFFF !important;
     color: #0A192F !important;
     border-color: rgba(10, 25, 47, 0.12) !important;
     box-shadow: 0 10px 28px rgba(10, 25, 47, 0.07) !important;
 }
-html[data-theme="light"] main h1,
-html[data-theme="light"] main h2,
-html[data-theme="light"] main h3,
-html[data-theme="light"] main h4,
-html[data-theme="light"] main h5,
-html[data-theme="light"] main h6,
-html[data-theme="light"] main .card-title,
-html[data-theme="light"] main strong,
-html[data-theme="light"] main .text-light,
-html[data-theme="light"] main .text-white,
+html[data-theme="light"] .live-price-text,
+html[data-theme="light"] #livePriceDisplay {
+    color: #0077B6 !important;
+    text-shadow: none !important;
+}
+html[data-theme="light"] section h1,
+html[data-theme="light"] section h2,
+html[data-theme="light"] section h3,
+html[data-theme="light"] section h4,
+html[data-theme="light"] section h5,
+html[data-theme="light"] section h6,
+html[data-theme="light"] section .card-title,
+html[data-theme="light"] section strong,
+html[data-theme="light"] section .text-light,
+html[data-theme="light"] section .text-white,
 html[data-theme="light"] .audit-modal-box h4,
 html[data-theme="light"] .audit-modal-box label {
     color: #0A192F !important;
 }
-html[data-theme="light"] main p,
-html[data-theme="light"] main li,
-html[data-theme="light"] main .text-muted-light,
-html[data-theme="light"] main .text-secondary,
-html[data-theme="light"] main .text-muted,
-html[data-theme="light"] main .text-white-50,
+html[data-theme="light"] section p,
+html[data-theme="light"] section li,
+html[data-theme="light"] section .text-muted-light,
+html[data-theme="light"] section .text-secondary,
+html[data-theme="light"] section .text-muted,
+html[data-theme="light"] section .text-white-50,
 html[data-theme="light"] .audit-modal-box p {
     color: #334155 !important;
 }
-html[data-theme="light"] main .accordion-item,
-html[data-theme="light"] main .accordion-button {
+html[data-theme="light"] section .accordion-item,
+html[data-theme="light"] section .accordion-button {
     background: #FFFFFF !important;
     color: #0A192F !important;
     border-color: rgba(10, 25, 47, 0.12) !important;
 }
-html[data-theme="light"] main .accordion-button::after {
+html[data-theme="light"] section .accordion-button::after {
     filter: none !important;
 }
-html[data-theme="light"] main .accordion-body {
+html[data-theme="light"] section .accordion-body {
     background: #F8FAFC !important;
     color: #334155 !important;
 }
-html[data-theme="light"] main .form-control,
-html[data-theme="light"] main .form-select,
-html[data-theme="light"] main input:not([type="checkbox"]):not([type="radio"]),
-html[data-theme="light"] main textarea,
-html[data-theme="light"] main select,
+html[data-theme="light"] section .form-control,
+html[data-theme="light"] section .form-select,
+html[data-theme="light"] section input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] section textarea,
+html[data-theme="light"] section select,
 html[data-theme="light"] .audit-modal-box input,
 html[data-theme="light"] .audit-modal-box select {
     background: #FFFFFF !important;
     color: #0A192F !important;
     border: 1px solid rgba(10, 25, 47, 0.2) !important;
 }
-html[data-theme="light"] main input::placeholder,
-html[data-theme="light"] main textarea::placeholder {
+html[data-theme="light"] section input::placeholder,
+html[data-theme="light"] section textarea::placeholder {
     color: #64748B !important;
 }
-html[data-theme="light"] main .table {
+html[data-theme="light"] section .table {
     color: #0A192F !important;
     --bs-table-bg: #FFFFFF;
     --bs-table-color: #0A192F;
     --bs-table-border-color: rgba(10, 25, 47, 0.12);
 }
-html[data-theme="light"] main .lp-tech-pill,
-html[data-theme="light"] main .pt-badge,
-html[data-theme="light"] main .badge.bg-primary-soft,
-html[data-theme="light"] main .eyebrow {
+html[data-theme="light"] section .lp-tech-pill,
+html[data-theme="light"] section .pt-badge,
+html[data-theme="light"] section .badge.bg-primary-soft,
+html[data-theme="light"] section .eyebrow {
     background: rgba(0, 119, 182, 0.1) !important;
     color: #005A8D !important;
     border-color: rgba(0, 119, 182, 0.25) !important;
 }
-html[data-theme="light"] main .btn-outline-info {
+html[data-theme="light"] section .btn-outline-info {
     color: #0077B6 !important;
     border-color: #0077B6 !important;
 }
-html[data-theme="light"] main .btn-outline-info:hover {
+html[data-theme="light"] section .btn-outline-info:hover {
     background: #0077B6 !important;
     color: #FFFFFF !important;
+}
+/* Keep IDE code-editor mockup dark with readable syntax colors */
+html[data-theme="light"] .code-mockup-card,
+html[data-theme="light"] .ide-window,
+html[data-theme="light"] pre.code-block {
+    background: #0A192F !important;
+    color: #E6F0FF !important;
+}
+html[data-theme="light"] .code-mockup-card *,
+html[data-theme="light"] .ide-window * {
+    color: inherit;
 }
