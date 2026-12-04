@@ -1098,3 +1098,37 @@ html[data-theme="light"] .code-mockup-card *,
 html[data-theme="light"] .ide-window * {
     color: inherit;
 }
+
+/* Light Mode Gradient Text, Stat Pills, Breadcrumbs & Visual Cards */
+html[data-theme="light"] .hero-title,
+html[data-theme="light"] .gtitle,
+html[data-theme="light"] .text-primary-gradient,
+html[data-theme="light"] .pt-gradient-text,
+html[data-theme="light"] .hero-stat-pill .val {
+    background: linear-gradient(135deg, #0A192F 0%, #0077B6 65%, #6C5CE7 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] .hero-stat-pill,
+html[data-theme="light"] .story-visual-card,
+html[data-theme="light"] [class*="-visual-card"],
+html[data-theme="light"] .orbit-center,
+html[data-theme="light"] .pt-breadcrumb,
+html[data-theme="light"] .breadcrumb-pill {
+    background: #FFFFFF !important;
+    color: #0A192F !important;
+    border-color: rgba(10, 25, 47, 0.12) !important;
+    box-shadow: 0 10px 28px rgba(10, 25, 47, 0.08) !important;
+}
+html[data-theme="light"] .hero-stat-pill .label,
+html[data-theme="light"] nav[aria-label="breadcrumb"] a,
+html[data-theme="light"] nav[aria-label="Breadcrumb"] a,
+html[data-theme="light"] .pt-breadcrumb a {
+    color: #334155 !important;
+}
+html[data-theme="light"] nav[aria-label="breadcrumb"] .active,
+html[data-theme="light"] nav[aria-label="Breadcrumb"] [aria-current="page"] {
+    color: #0077B6 !important;
+    font-weight: 600;
+}
