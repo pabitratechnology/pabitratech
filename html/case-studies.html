@@ -9,7 +9,7 @@
     <title>Case Studies: Real Growth & Traffic Success | Pabitra Technology</title>
     <meta name="description" content="Detailed analysis of our successful website launches, organic traffic growth, custom ERP systems, and massive ROI delivered to our enterprise partners.">
     <meta name="keywords" content="business case studies, web development success, SEO traffic growth, custom ERP implementation, conversion rate optimization study">
-    <link rel="canonical" href="https://pabitratechnology.com/case-studies.html">
+    <link rel="canonical" href="https://pabitratechnology.com/case-studies/">
 <!-- === ADVANCED SEO METADATA === -->
     
     
@@ -913,7 +913,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-cubes"></i> Node.js, React, AWS</span>
-                                <a  href="contact.html?inquiry=Case_Study_LMS" class="case-btn" aria-label="Navigate to contact page">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_LMS" class="case-btn" aria-label="Inquire about LMS Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -941,7 +941,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-bullseye"></i> Google Ads, Local SEO</span>
-                                <a  href="contact.html?inquiry=Case_Study_SEO" class="case-btn" aria-label="Read more about our SEO services">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_SEO" class="case-btn" aria-label="Inquire about SEO Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -969,7 +969,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-shield-alt"></i> Microservices, AWS</span>
-                                <a  href="contact.html?inquiry=Case_Study_FinTech" class="case-btn" aria-label="Navigate to contact page">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_FinTech" class="case-btn" aria-label="Inquire about FinTech Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -997,7 +997,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-shopping-cart"></i> Next.js, Shopify API</span>
-                                <a  href="contact.html?inquiry=Case_Study_Ecommerce" class="case-btn" aria-label="Navigate to contact page">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_Ecommerce" class="case-btn" aria-label="Inquire about E-Commerce Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1025,7 +1025,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-hospital"></i> Angular, Firebase</span>
-                                <a  href="contact.html?inquiry=Case_Study_Healthcare" class="case-btn" aria-label="Navigate to contact page">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_Healthcare" class="case-btn" aria-label="Inquire about Healthcare Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1053,7 +1053,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                             </div>
                             <div class="case-footer">
                                 <span class="case-tech"><i class="fas fa-hotel"></i> JavaScript, PHP, MySQL</span>
-                                <a  href="contact.html?inquiry=Case_Study_Hospitality" class="case-btn" aria-label="Navigate to contact page">Read More <i class="fas fa-arrow-right"></i></a>
+                                <a href="/contact/?inquiry=Case_Study_Hospitality" class="case-btn" aria-label="Inquire about Hospitality Case Study">Read More <i class="fas fa-arrow-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1389,36 +1389,34 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
 <!-- Filter Logic JS -->
-<script>document.addEventListener("DOMContentLoaded",function(){if(typeof AOS!=="undefined"){AOS.init({
-        duration: 800,
-        once: true
-    });
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 800, once: true });
+    }
+    const filters = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.case-item');
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const filters = document.querySelectorAll('.filter-btn');
-        const items = document.querySelectorAll('.case-item');
+    filters.forEach(filter => {
+        filter.addEventListener('click', function() {
+            filters.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
 
-        filters.forEach(filter => {
-            filter.addEventListener('click', function() {
-                // Active Class change
-                filters.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-
-                const selected = this.getAttribute('data-filter');
-
-                items.forEach(item => {
-                    const categories = item.getAttribute('data-category');
-                    if (selected === 'all' || categories.includes(selected)) {
-                        item.style.display = 'block';
-                        setTimeout(() => item.style.opacity = '1', 50);
-                    } else {
-                        item.style.opacity = '0';
-                        setTimeout(() => item.style.display = 'none', 300);
-                    }
-                });
+            const selected = this.getAttribute('data-filter');
+            items.forEach(item => {
+                const categories = item.getAttribute('data-category') || '';
+                if (selected === 'all' || categories.includes(selected)) {
+                    item.style.display = '';
+                    item.style.opacity = '1';
+                } else {
+                    item.style.display = 'none';
+                    item.style.opacity = '0';
+                }
             });
         });
-    });}});</script>
+    });
+});
+</script>
 
     <script src="/JS/components.js?v=20261204b" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
