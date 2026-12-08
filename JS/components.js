@@ -296,11 +296,27 @@
                     }
                     : payload;
 
-                const res = await fetch(ep.url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(bodyObj)
-                });
+                let fetchOpts;
+                if (ep.type === 'formsubmit') {
+                    // Use FormData without Content-Type: application/json to avoid CORS OPTIONS preflight
+                    const fd = new FormData();
+                    Object.entries(bodyObj).forEach(([k, v]) => {
+                        if (v !== undefined && v !== null) fd.append(k, String(v));
+                    });
+                    fetchOpts = {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: fd
+                    };
+                } else {
+                    fetchOpts = {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(bodyObj)
+                    };
+                }
+
+                const res = await fetch(ep.url, fetchOpts);
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && (data.ok || data.success === 'true' || data.success === true || ep.type === 'formsubmit')) {
                     return { ok: true, via: ep.type, data };
