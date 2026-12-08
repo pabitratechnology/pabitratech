@@ -1456,5 +1456,238 @@ module.exports = [
       ['What time zones do you overlap with?', 'Standard IST hours with flexible overlap for UK, Europe, Middle East, and US morning standups.'],
       ['Is there an NDA and IP assignment agreement?', 'Yes—all work produced is covered under strict NDA and 100% client IP ownership.']
     ]
+  },
+  // ================= C. 8 BHUBANESWAR HIGH-INTENT SEARCH KEYWORD PAGES =================
+  {
+    slug: 'mobile-app-development-company-in-bhubaneswar',
+    kw: 'Mobile App Development Company in Bhubaneswar',
+    secondaryKw: 'mobile app developers Bhubaneswar, Android iOS app company Bhubaneswar, Flutter app development Odisha, React Native Bhubaneswar',
+    cat: 'Mobile Engineering',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/app.webp',
+    parentHub: '/services/app-dev/',
+    related: ['/services/app-dev/', '/android-app-development-bhubaneswar/', '/website-development-company-in-bhubaneswar/', '/software-development-company-in-bhubaneswar/'],
+    lead: 'High-performance Android, iOS, and cross-platform Flutter & React Native mobile applications engineered in Bhubaneswar with Razorpay/UPI, offline sync, and Play Store / App Store launch.',
+    problems: [
+      ['Slow Hybrid Wrappers That Lag on Budget Android Phones', 'We build native-grade Flutter and Kotlin/Swift apps tested on real mid-range Indian Android devices.'],
+      ['Apps Failing Play Store or App Store Review', 'We handle store policy compliance, privacy disclosures, crash-free release builds, and production signing keys.'],
+      ['Disconnected Mobile & Web Dashboards', 'Your mobile app shares real-time APIs and role-based admin controls with your web portal and CRM.']
+    ],
+    deliverables: [
+      ['Android & iOS App Engineering', 'Clean Flutter, React Native, or native builds with 60fps navigation and push notifications.'],
+      ['UPI, Razorpay & WhatsApp Integration', 'Seamless checkout flows, OTP login, order tracking, and automated WhatsApp alerts.'],
+      ['Real-Time Admin & Analytics Panel', 'Web control center to manage users, bookings, inventory, and push campaigns.'],
+      ['Play Store & App Store Publishing', 'Complete store listing optimization, release management, and post-launch SLA support.']
+    ],
+    stack: ['Flutter', 'React Native', 'Kotlin / Swift', 'Node.js / Laravel', 'PostgreSQL / Firebase', 'Razorpay / UPI'],
+    faqs: [
+      ['Have you shipped live mobile apps from Bhubaneswar?', 'Yes—our team built and delivered the Job4Odisha web platform and Google Play Android app alongside custom client booking and utility apps.'],
+      ['How long does a mobile app MVP take to build?', 'A focused Android/iOS MVP typically ships in 5 to 8 weeks with weekly staging APK builds for your review.'],
+      ['Do we get full source code and Play Store console ownership?', 'Yes. All source repositories, signing keystores, and store developer accounts belong 100% to your company.']
+    ]
+  },
+  {
+    slug: 'website-development-company-in-bhubaneswar',
+    kw: 'Website Development Company in Bhubaneswar',
+    secondaryKw: 'web development company in Bhubaneswar, website makers Bhubaneswar, custom website development Odisha, responsive web development',
+    cat: 'Web Engineering',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/web.webp',
+    parentHub: '/services/web-dev/',
+    related: ['/services/web-dev/', '/best-web-design-company-in-bhubaneswar/', '/seo-company-in-bhubaneswar/', '/ecommerce-website-development-bhubaneswar/'],
+    lead: 'Fast, SEO-ready, and conversion-focused business websites, portals, and web applications built in Bhubaneswar for startups, MSMEs, and regional enterprises.',
+    problems: [
+      ['Slow Template Websites That Lose Mobile Visitors', 'Bloated page builders hurt Google rankings and bounce mobile traffic; we engineer lightweight, fast-loading code.'],
+      ['Websites Without Lead Tracking or WhatsApp Conversion', 'Every build includes clear CTAs, schema markup, GA4 event tracking, and instant inquiry routing.'],
+      ['Zero Ongoing Maintenance After Launch', 'We provide clean documentation, automated backups, SSL security, and responsive Bhubaneswar support.']
+    ],
+    deliverables: [
+      ['Custom Responsive Web Architecture', 'Mobile-first UI tested across desktop, tablet, and smartphone viewports.'],
+      ['Core Web Vitals & Technical SEO Setup', 'Clean semantic HTML, WebP media, canonical tags, XML sitemaps, and JSON-LD schema.'],
+      ['CMS, E-Commerce & Booking Modules', 'WordPress, headless Next.js, or custom admin panels tailored to your content workflow.'],
+      ['Security Hardening & Speed Optimization', 'Cloudflare CDN, HTTPS/HSTS, form spam protection, and automated backups.']
+    ],
+    stack: ['HTML5 / CSS3', 'Next.js / React', 'WordPress', 'Node.js / PHP', 'Cloudflare CDN', 'Schema JSON-LD'],
+    faqs: [
+      ['How much does website development cost in Bhubaneswar?', 'Business starter websites start from ₹15,000, while custom CMS, booking, and e-commerce builds are scoped clearly by module.'],
+      ['Will my website be SEO-friendly from day one?', 'Yes—clean URL structure, meta tags, Schema markup, fast Core Web Vitals, and Google Search Console setup are built in.'],
+      ['Can you redesign an existing slow website without losing Google rankings?', 'Yes. We preserve URL slugs or map 301 redirects carefully so existing organic rankings are protected.']
+    ]
+  },
+  {
+    slug: 'software-development-company-in-bhubaneswar',
+    kw: 'Software Development Company in Bhubaneswar',
+    secondaryKw: 'custom software development Bhubaneswar, ERP CRM software company Bhubaneswar, SaaS development Odisha',
+    cat: 'Software Engineering',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/software_lifecycle.webp',
+    parentHub: '/services/custom-software/',
+    related: ['/services/custom-software/', '/services/crm/', '/it-company-in-bhubaneswar/', '/mobile-app-development-company-in-bhubaneswar/'],
+    lead: 'End-to-end custom software, multi-branch ERP, Travel & Hotel CRM, billing automation, and scalable SaaS platforms engineered by our Bhubaneswar software team.',
+    problems: [
+      ['Teams Stuck Running Operations on Scattered Spreadsheets', 'Manual Excel files cause duplicate entries, missed follow-ups, and zero real-time visibility for management.'],
+      ['Off-the-Shelf Software With Expensive Per-User Fees', 'Generic SaaS tools force awkward workarounds and charge per seat as your staff grows.'],
+      ['Unreliable Legacy Desktop Tools', 'We modernize outdated local software into secure, role-based cloud web applications accessible anywhere.']
+    ],
+    deliverables: [
+      ['Custom ERP, CRM & Operations Portals', 'Role-based dashboards for sales, inventory, GST billing, HR, and branch approvals.'],
+      ['API, Payment & WhatsApp Automation', 'Razorpay, UPI, Tally/Excel exports, and automated WhatsApp Business notifications.'],
+      ['Multi-Tenant SaaS Architecture', 'Clean database isolation, subscription billing, and automated CI/CD deployments.'],
+      ['Data Migration & Staff Training', 'Safe import of historical records plus hands-on onboarding for your Bhubaneswar and Odisha teams.']
+    ],
+    stack: ['TypeScript', 'React / Next.js', 'Node.js / Python', 'Laravel / PHP', 'PostgreSQL / MySQL', 'AWS / Docker'],
+    faqs: [
+      ['What types of custom software have you built?', 'We have built our proprietary Travel Agency & Hotel CRM suite, regional platforms like Job4Odisha, custom ERPs, and B2B billing portals.'],
+      ['Can we start with a focused Phase 1 module and expand later?', 'Yes. Most clients launch core lead/billing workflows in 4–6 weeks and add reporting or mobile modules in Phase 2.'],
+      ['Do you provide SLA support after software deployment?', 'Yes, we offer flexible monthly maintenance retainers covering cloud monitoring, backups, and feature updates.']
+    ]
+  },
+  {
+    slug: 'best-web-design-company-in-bhubaneswar',
+    kw: 'Best Web Design Company in Bhubaneswar',
+    secondaryKw: 'web design agency Bhubaneswar, UI UX web designers Bhubaneswar, creative website design Odisha',
+    cat: 'UI/UX & Web Design',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/uiux.webp',
+    parentHub: '/services/graphics-uiux/',
+    related: ['/services/graphics-uiux/', '/website-development-company-in-bhubaneswar/', '/unique-web-design-bhubaneswar/', '/digital-marketing-company-in-bhubaneswar/'],
+    lead: 'Modern, brand-aligned UI/UX and responsive web design in Bhubaneswar crafted to build instant credibility, guide user attention, and convert visitors into qualified leads.',
+    problems: [
+      ['Generic Cookie-Cutter Layouts That Look Like Competitors', 'Template websites make strong brands look ordinary and fail to communicate real service quality.'],
+      ['Cluttered Pages With Confusing Mobile Navigation', 'Visitors leave within seconds if typography, contrast, and CTAs are hard to read on phones.'],
+      ['Pretty Mockups That Break During Frontend Implementation', 'Our designers and frontend engineers work together so every pixel translates cleanly to live code.']
+    ],
+    deliverables: [
+      ['Custom Brand UI & Design System', 'Consistent typography, color contrast, reusable components, and accessible dark/light layouts.'],
+      ['Conversion-Focused Landing Pages', 'Clear visual hierarchy, trust badges, interactive calculators, and friction-free inquiry forms.'],
+      ['Mobile-First Interactive Prototypes', 'Responsive layouts tested across 360px mobile to 1440px+ desktop screens.'],
+      ['Production HTML/CSS/React Handoff', 'Clean, fast-loading frontend code without heavy bloated libraries.']
+    ],
+    stack: ['Figma', 'Bootstrap 5 / Tailwind', 'CSS3 Grid & Flex', 'GSAP Motion', 'Next.js / React', 'WCAG Accessibility'],
+    faqs: [
+      ['What makes a web design convert better for local businesses?', 'Fast load speed, clear above-the-fold value proposition, authentic local trust proof, and one-tap WhatsApp or call CTAs.'],
+      ['Can you refresh our existing website design without rebuilding everything?', 'Yes—we can modernize the UI, fix mobile responsiveness, and improve Core Web Vitals on your current domain.'],
+      ['Do you design custom graphics and brand visuals too?', 'Yes, our UI/UX team creates custom hero visuals, icons, product cards, and social/ad creatives.']
+    ]
+  },
+  {
+    slug: 'digital-marketing-company-in-bhubaneswar',
+    kw: 'Digital Marketing Company in Bhubaneswar',
+    secondaryKw: 'digital marketing agency Bhubaneswar, performance marketing Bhubaneswar, social media marketing Odisha, Google Ads Bhubaneswar',
+    cat: 'Digital Growth',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/360.webp',
+    parentHub: '/services/digital-marketing-360/',
+    related: ['/services/digital-marketing-360/', '/seo-company-in-bhubaneswar/', '/best-web-design-company-in-bhubaneswar/', '/digital-marketing-agency-bhubaneswar/'],
+    lead: 'ROI-driven digital marketing in Bhubaneswar combining technical SEO, Google Ads & PMax, Meta lead funnels, and conversion optimization for measurable revenue growth.',
+    problems: [
+      ['Ad Budgets Burned on Unqualified Clicks', 'Broad targeting without negative keywords or conversion tracking wastes monthly ad spend.'],
+      ['Vanity Likes Without Real Sales Inquiries', 'Social posts that lack landing-page funnels and WhatsApp follow-up fail to generate pipeline.'],
+      ['Opaque Monthly Agency Reports', 'You get live GA4, call/WhatsApp, and cost-per-lead attribution instead of vanity impressions.']
+    ],
+    deliverables: [
+      ['Google Search, Local & PMax Campaigns', 'High-intent search campaigns structured around real buyer keywords and landing pages.'],
+      ['Meta (Facebook & Instagram) Lead Funnels', 'Creative testing, instant lead forms, and retargeting synced with CRM or WhatsApp.'],
+      ['Full-Funnel SEO & Content Growth', 'Local Google Business Profile dominance plus authority service pages and blog content.'],
+      ['GA4, GTM & Conversion Attribution', 'Server-clean tracking for form submissions, WhatsApp clicks, and phone calls.']
+    ],
+    stack: ['Google Ads', 'Meta Ads Manager', 'GA4 & GTM', 'Google Search Console', 'Looker Studio', 'WhatsApp Funnels'],
+    faqs: [
+      ['Do we pay ad spend directly to Google and Meta?', 'Yes. Your ad accounts stay under your ownership and billing, while we manage strategy, creatives, and optimization.'],
+      ['How fast can digital marketing generate leads in Bhubaneswar?', 'Google and Meta search/lead campaigns typically start generating inquiries within the first 7–14 days, while SEO compounds over 3–6 months.'],
+      ['Do you build dedicated landing pages for ad campaigns?', 'Yes—conversion-optimized landing pages are critical to lowering cost-per-lead and improving Quality Score.']
+    ]
+  },
+  {
+    slug: 'companies-in-bhubaneswar',
+    kw: 'IT & Software Companies in Bhubaneswar',
+    secondaryKw: 'companies in Bhubaneswar, top IT companies in Bhubaneswar, software companies in Odisha, Bhubaneswar technology partner',
+    cat: 'Bhubaneswar Tech Ecosystem',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/innovate_future.webp',
+    parentHub: '/it-company-bhubaneswar/',
+    related: ['/it-company-in-bhubaneswar/', '/software-development-company-in-bhubaneswar/', '/website-development-company-in-bhubaneswar/', '/digital-marketing-company-in-bhubaneswar/'],
+    lead: 'Among trusted technology companies in Bhubaneswar, Pabitra Technology delivers full-stack web engineering, custom CRM/ERP software, mobile apps, cloud security, and growth marketing.',
+    problems: [
+      ['Choosing Between Large Outsourcing Giants and Unreliable Freelancers', 'Enterprises ignore small-to-mid-size timelines, while solo freelancers disappear mid-project.'],
+      ['Split Vendors for Website, Software, and Marketing', 'Coordinating separate agencies for code, hosting, and SEO creates finger-pointing and delays.'],
+      ['Lack of Transparent Pricing & Local Accountability', 'Businesses in Bhubaneswar need a dedicated local engineering team with clear milestones and SLAs.']
+    ],
+    deliverables: [
+      ['Full-Stack Web & App Engineering', 'Responsive websites, e-commerce stores, and Android/iOS mobile applications built in-house.'],
+      ['Proprietary CRM & Custom Business Software', 'Travel Agency & Hotel CRM, custom ERPs, and automated billing/WhatsApp portals.'],
+      ['Cloud Hosting, DevOps & Cyber Security', 'AWS/VPS optimization, Cloudflare WAF hardening, and 99.9% uptime monitoring.'],
+      ['SEO & Performance Marketing Under One Roof', 'Technical SEO, local search rankings, and Google/Meta lead generation for Odisha and pan-India brands.']
+    ],
+    stack: ['React / Next.js', 'Node.js / Laravel', 'Flutter', 'AWS / Cloudflare', 'PostgreSQL', 'Technical SEO'],
+    faqs: [
+      ['Where is Pabitra Technology located in Bhubaneswar?', 'Our office is located at Ekamra Marg, near Airport, Bhimpur, Forest Park, Bhubaneswar, Odisha 751020.'],
+      ['Why work with a Bhubaneswar-based IT company?', 'You get metro-grade engineering quality, face-to-face project reviews in Bhubaneswar, and cost-effective milestone pricing.'],
+      ['Do you serve clients outside Bhubaneswar as well?', 'Yes—while headquartered in Bhubaneswar, we serve clients across Odisha, India, and international markets.']
+    ]
+  },
+  {
+    slug: 'seo-company-in-bhubaneswar',
+    kw: 'SEO Company in Bhubaneswar',
+    secondaryKw: 'SEO services in Bhubaneswar, local SEO agency Bhubaneswar, Google ranking company Odisha, technical SEO Bhubaneswar',
+    cat: 'Search & SEO',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/seo.webp',
+    parentHub: '/services/seo/',
+    related: ['/services/seo/', '/local-seo-company-bhubaneswar/', '/digital-marketing-company-in-bhubaneswar/', '/website-development-company-in-bhubaneswar/'],
+    lead: 'Data-backed local SEO, technical Core Web Vitals optimization, Schema JSON-LD architecture, and AI/GEO search visibility from our Bhubaneswar SEO team.',
+    problems: [
+      ['Websites Invisible on Page 1 for High-Intent Local Searches', 'Missing service pages, weak internal links, and duplicate titles keep potential buyers from finding you.'],
+      ['Technical Errors & Slow Pages Blocking Google Indexing', 'Broken canonicals, 404 assets, and render-blocking scripts waste crawl budget and hurt rankings.'],
+      ['Outdated Keyword-Stuffing Tactics', 'Modern Google and AI search engines reward clear topical authority, structured Schema, and real user experience.']
+    ],
+    deliverables: [
+      ['Technical SEO & Core Web Vitals Audit', 'Fix crawl errors, sitemaps, canonicals, mobile speed, and structured data across every page.'],
+      ['Local Bhubaneswar & Google Maps SEO', 'Google Business Profile optimization, local citations, and city/service landing page architecture.'],
+      ['High-Intent Content & Schema JSON-LD', 'Service, FAQ, and Organization schema plus authoritative articles built for Google & AI Overviews.'],
+      ['Transparent Monthly Ranking & Lead Reports', 'Track real keyword movements, organic clicks, and inquiries in Google Search Console and GA4.']
+    ],
+    stack: ['Google Search Console', 'GA4', 'Schema JSON-LD', 'Screaming Frog / Lighthouse', 'Core Web Vitals', 'Local GBP'],
+    faqs: [
+      ['How long does SEO take to show results in Bhubaneswar?', 'Technical fixes and local Google Business Profile gains often appear within 3–6 weeks, while competitive organic keywords compound over 3–6 months.'],
+      ['Do you fix website code directly for technical SEO?', 'Yes—unlike non-technical SEO agencies, our developers directly optimize HTML, speed, sitemaps, and JSON-LD schema.'],
+      ['Can you optimize for AI search (Google AI Overviews & ChatGPT)?', 'Yes, we structure entities, FAQs, and clear factual copy for both traditional search and Generative Engine Optimization (GEO).']
+    ]
+  },
+  {
+    slug: 'it-company-in-bhubaneswar',
+    kw: 'IT Company in Bhubaneswar',
+    secondaryKw: 'best IT company in Bhubaneswar, IT services Bhubaneswar, managed IT support Odisha, software & web company Bhubaneswar',
+    cat: 'IT & Digital Engineering',
+    region: 'Bhubaneswar, Odisha',
+    local: true,
+    hero: '/images/industry_matrix.webp',
+    parentHub: '/it-company-bhubaneswar/',
+    related: ['/it-company-bhubaneswar/', '/companies-in-bhubaneswar/', '/software-development-company-in-bhubaneswar/', '/website-development-company-in-bhubaneswar/'],
+    lead: 'ISO-aligned IT company in Bhubaneswar providing end-to-end software development, web & mobile engineering, cloud infrastructure, cybersecurity, and digital growth.',
+    problems: [
+      ['Fragmented IT Vendors Slowing Down Business Launches', 'Managing separate contractors for hosting, website, CRM, and digital marketing wastes leadership time.'],
+      ['Security Vulnerabilities & Unplanned Downtime', 'Unpatched sites, expired SSLs, and missing backups put customer trust and revenue at risk.'],
+      ['Systems That Cannot Scale With New Branches', 'Businesses growing across Odisha need reliable cloud software and unified data pipelines.']
+    ],
+    deliverables: [
+      ['Custom Web, Mobile & Software Delivery', 'Full-lifecycle architecture, UI/UX, backend APIs, Android apps, and QA testing.'],
+      ['Cloud Migration & 24/7 Uptime Care', 'AWS/VPS tuning, Cloudflare edge security, SSL automation, and daily encrypted backups.'],
+      ['Travel, Hotel & Custom B2B CRM Solutions', 'Dedicated CRM platforms with WhatsApp, GST invoicing, and automated lead capture.'],
+      ['Integrated SEO & Digital Growth', 'Search visibility, Google Ads, and conversion optimization built into your digital stack.']
+    ],
+    stack: ['React / Next.js', 'Node.js / Python', 'Flutter', 'AWS / Linux', 'Cloudflare WAF', 'GA4 & Technical SEO'],
+    faqs: [
+      ['What services does Pabitra Technology offer as an IT company in Bhubaneswar?', 'We provide custom software, website & mobile app development, Travel/Hotel & custom CRM, cloud DevOps, cybersecurity, and 360° digital marketing.'],
+      ['Can we meet your team in person in Bhubaneswar?', 'Yes—visit us at Forest Park, Bhubaneswar or schedule a discovery call via +91 8926256472.'],
+      ['Do you provide ongoing AMC and technical support?', 'Yes, we offer structured monthly AMC retainers covering security patching, backups, performance tuning, and priority support.']
+    ]
   }
 ];
