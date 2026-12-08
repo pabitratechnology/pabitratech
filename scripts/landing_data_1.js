@@ -42,7 +42,7 @@ module.exports = [
       { name: 'Startups & SaaS Founders', href: '/solutions/startups/', desc: 'Rapid MVPs built for early user validation.' }
     ],
     projects: [
-      { title: 'Job4Odisha (Web + Android App Collaboration)', client: 'Job4Odisha — Odisha Employment Platform', result: 'Live web portal & Google Play Android app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/software_lifecycle.webp' },
+      { title: 'Job4Odisha (Web + Android App)', client: 'Job4Odisha — Odisha Employment Platform', result: 'Live web portal & Google Play Android app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/software_lifecycle.webp' },
       { title: 'Travel Agency & Hotel CRM Platform', client: 'Pabitra Technology — Proprietary Travel & Hotel CRM', result: 'Itinerary builder, room tariff & cab dispatch', link: '/services/crm/', img: '/images/e-com.webp' },
       { title: 'Pabitra Fixer Service Platform', client: 'Pabitra Fixer — Online Services Portal', result: 'Live service booking & operations web app', link: 'https://pabitrafixer.online/', img: '/images/learn.webp' }
     ],
@@ -111,7 +111,7 @@ module.exports = [
       { name: 'SMEs & Distributors', href: '/solutions/sme/', desc: 'Dealer order portals and GST-ready invoicing.' }
     ],
     projects: [
-      { title: 'Job4Odisha — Odisha Job Portal & App', client: 'Job4Odisha Collaboration Project', result: 'Live web platform + Google Play Android app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/industry_matrix.webp' },
+      { title: 'Job4Odisha — Odisha Job Portal & App', client: 'Job4Odisha — Built by Pabitra Technology', result: 'Live web platform + Google Play Android app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/industry_matrix.webp' },
       { title: 'Odisha Travel & Hotel CRM Suite', client: 'Pabitra Technology — Travel & Hospitality CRM', result: 'Unified itinerary, hotel booking & fleet CRM', link: '/services/crm/', img: '/images/e-com.webp' },
       { title: 'KBSVM Education Digital Portal', client: 'KBSVM Education — Odisha Institute', result: 'Live educational web presence & marketing', link: 'https://kbsvmeducation.in/', img: '/images/learn.webp' }
     ],
@@ -179,7 +179,7 @@ module.exports = [
       { name: 'Enterprise Systems', href: '/solutions/enterprise/', desc: 'Legacy modernization and internal tooling.' }
     ],
     projects: [
-      { title: 'Job4Odisha Web & Mobile App Collaboration', client: 'Job4Odisha — Recruitment Platform', result: 'Live web application & Android Play Store app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/software_lifecycle.webp' },
+      { title: 'Job4Odisha Web & Mobile App', client: 'Job4Odisha — Recruitment Platform', result: 'Live web application & Android Play Store app', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/software_lifecycle.webp' },
       { title: 'Travel & Hotel CRM + Custom CRM Builds', client: 'Pabitra Technology — CRM Suite', result: 'Travel, hotel, real estate & B2B CRM systems', link: '/services/crm/', img: '/images/ai_agents_workflow.webp' },
       { title: 'Coolnut India & Growbet Partners', client: 'Coolnut India / Growbet Partners', result: 'Live D2C & partner web platforms', link: 'https://coolnutindia.com/', img: '/images/e-commerce.webp' }
     ],

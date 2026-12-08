@@ -667,7 +667,7 @@ module.exports = [
     ],
     stack: ['Next.js / React', 'Node.js / PostgreSQL', 'Elasticsearch / Full-Text', 'Google Jobs Schema', 'AWS S3'],
     faqs: [
-      ['Have you built live job portals before?', 'Yes—our team collaborated on Job4Odisha (job4odisha.com), including its web portal and Google Play Android app.'],
+      ['Have you built live job portals before?', 'Yes—our team built and delivered Job4Odisha (job4odisha.com), including its web portal and Google Play Android app.'],
       ['Will job listings appear in Google Search "Jobs" boxes?', 'Yes. We implement complete `JobPosting` JSON-LD schema and clean canonical URLs for every active job.'],
       ['Can employers pay for featured job slots or resume database access?', 'Yes, credit-based or subscription employer plans can be integrated with Razorpay.']
     ]

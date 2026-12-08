@@ -1,11 +1,11 @@
 {
-  "flagshipCollaboration": {
+  "flagshipPlatform": {
     "name": "Job4Odisha",
-    "type": "Web Platform & Android Mobile App Collaboration",
+    "type": "Web Platform & Android Mobile Application",
     "webUrl": "https://job4odisha.com/",
     "playStoreUrl": "https://play.google.com/store/apps/details?id=com.job4odisha.app",
-    "summary": "Regional employment portal and Android mobile application connecting job seekers and employers across Odisha.",
-    "tags": ["Web Platform", "Android App", "Collaboration"]
+    "summary": "Regional employment portal and Android mobile application built by Pabitra Technology, connecting job seekers and employers across Odisha.",
+    "tags": ["Web Platform", "Android App", "Job Portal"]
   },
   "clients": [
     { "name": "The Royal Journey", "url": "https://www.theroyaljourney.in/", "category": "Travel & Tourism", "services": ["Web Development", "Digital Marketing"] },
@@ -17,7 +17,6 @@
     { "name": "Odisha Cabs", "url": "https://www.odishacabs.com/", "category": "Cab & Fleet", "services": ["Web Development", "Digital Marketing"] },
     { "name": "Bhubaneswar Cab", "url": "https://bhubaneswarcab.com/", "category": "Cab & Fleet", "services": ["Web Development", "Local SEO"] },
     { "name": "Urbania Tempo Travels", "url": "https://urbaniatempotravels.com/", "category": "Cab & Fleet", "services": ["Web Development", "Booking Funnel"] },
-    { "name": "OmegaOne", "url": "https://www.omegaone.co.in/", "category": "Corporate", "services": ["Web Development", "Digital Presence"] },
     { "name": "KBSVM Education", "url": "https://kbsvmeducation.in/", "category": "Education", "services": ["Web Development", "Digital Marketing"] },
     { "name": "MK Poultry", "url": "https://www.mkpoultry.in/", "category": "Agri & Business", "services": ["Web Development", "Digital Marketing"] },
     { "name": "Pabitra Fixer", "url": "https://pabitrafixer.online/", "category": "Services Platform", "services": ["Web Development", "Product Engineering"] },

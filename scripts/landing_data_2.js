@@ -43,7 +43,7 @@ module.exports = [
     projects: [
       { title: 'The Royal Journey & Odisha Holiday Planners', client: 'Travel & Tourism Clients — Bhubaneswar', result: 'Custom travel websites & inquiry funnels', link: 'https://www.theroyaljourney.in/', img: '/images/port.webp' },
       { title: 'Bhubaneswar Cab & Odisha Cabs', client: 'Mobility & Fleet Clients — Bhubaneswar', result: 'High-speed cab booking & local SEO websites', link: 'https://bhubaneswarcab.com/', img: '/images/e-com.webp' },
-      { title: 'OmegaOne & MK Poultry', client: 'Corporate & Agri Clients — Odisha', result: 'Responsive corporate & business websites', link: 'https://www.omegaone.co.in/', img: '/images/web.webp' }
+      { title: 'MK Poultry & KBSVM Education', client: 'Agri & Education Clients — Odisha', result: 'Responsive business & institutional websites', link: 'https://www.mkpoultry.in/', img: '/images/web.webp' }
     ],
     pricing: [
       { tier: 'Business Starter Website', price: 'Starting from ₹15,000', desc: '5–7 responsive pages, mobile-first layout, WhatsApp/contact integration, and basic SEO.' },
@@ -315,7 +315,7 @@ module.exports = [
     projects: [
       { title: 'Our Dream Trip & The Royal Journey', client: 'Indian Travel & Holiday Brands', result: 'Search & social lead generation funnels', link: 'https://www.ourdreamtrip.com/', img: '/images/seo.webp' },
       { title: 'Coolnut India', client: 'Coolnut India — D2C Consumer Brand', result: 'Digital storefront & brand marketing', link: 'https://coolnutindia.com/', img: '/images/ppc.webp' },
-      { title: 'Job4Odisha Web & App Launch', client: 'Job4Odisha — Collaboration Project', result: 'Portal & Google Play app growth', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/360.webp' }
+      { title: 'Job4Odisha Web & App Launch', client: 'Job4Odisha — Regional Employment Platform', result: 'Portal & Google Play app growth', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/360.webp' }
     ],
     pricing: [
       { tier: 'National Technical & Content SEO', price: 'Starting from ₹20,000 / mo', desc: 'Technical fixes, Schema, keyword architecture, content production, and monthly reporting.' },
