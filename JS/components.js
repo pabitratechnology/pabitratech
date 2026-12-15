@@ -318,7 +318,7 @@
 
                 const res = await fetch(ep.url, fetchOpts);
                 const data = await res.json().catch(() => ({}));
-                if (res.ok && (data.ok || data.success === 'true' || data.success === true || ep.type === 'formsubmit')) {
+                if (res.ok && (data.ok || data.success === 'true' || data.success === true)) {
                     return { ok: true, via: ep.type, data };
                 }
             } catch (err) {
