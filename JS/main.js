@@ -454,5 +454,56 @@ document.addEventListener('DOMContentLoaded', function() {
             }, { passive: true });
         }
     }
+
+    // 10. Interactive OUR SERVICES Stacked Card Deck
+    const deckTabs = document.querySelectorAll('#ptServicesDeckNav .pt-deck-tab');
+    const deckCards = document.querySelectorAll('#ptServicesDeckStage .pt-deck-card');
+    if (deckTabs.length && deckCards.length) {
+        let activeIdx = 0;
+        let deckTimer = null;
+
+        function setActiveDeck(idx) {
+            activeIdx = ((idx % deckCards.length) + deckCards.length) % deckCards.length;
+            deckTabs.forEach((tab, i) => {
+                const isAct = i === activeIdx;
+                tab.classList.toggle('active', isAct);
+                tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            });
+            deckCards.forEach((card, i) => {
+                card.classList.remove('is-active', 'is-pos-1', 'is-pos-2', 'is-pos-3', 'is-pos-4', 'is-pos-5');
+                const rel = (i - activeIdx + deckCards.length) % deckCards.length;
+                if (rel === 0) card.classList.add('is-active');
+                else card.classList.add(`is-pos-${rel}`);
+            });
+        }
+
+        function startDeckAuto() {
+            stopDeckAuto();
+            deckTimer = setInterval(() => setActiveDeck(activeIdx + 1), 4000);
+        }
+        function stopDeckAuto() {
+            if (deckTimer) {
+                clearInterval(deckTimer);
+                deckTimer = null;
+            }
+        }
+
+        deckTabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => { setActiveDeck(i); startDeckAuto(); });
+            tab.addEventListener('mouseenter', () => { setActiveDeck(i); stopDeckAuto(); });
+            tab.addEventListener('mouseleave', startDeckAuto);
+        });
+        deckCards.forEach((card, i) => {
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('a')) {
+                    setActiveDeck(i);
+                    startDeckAuto();
+                }
+            });
+        });
+
+        setActiveDeck(0);
+        startDeckAuto();
+    }
 });
 

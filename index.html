@@ -1530,6 +1530,94 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         <section id="services" class="services-section py-5"
             style="background: #050b14; position: relative; border-top: 1px solid rgba(0, 196, 255, 0.1); border-bottom: 1px solid rgba(0, 196, 255, 0.1);">
             <div class="container">
+                <!-- Interactive Stacked Card Deck Showcase -->
+                <div class="pt-services-deck-box mb-5" data-aos="fade-up">
+                    <div class="row align-items-center g-4 g-lg-5">
+                        <div class="col-lg-5">
+                            <div class="pt-outline-heading" aria-hidden="true">OUR<br>SERVICES</div>
+                            <h2 class="visually-hidden">Our Services</h2>
+                            <div class="pt-deck-nav" id="ptServicesDeckNav" role="tablist" aria-label="Featured Services">
+                                <button type="button" class="pt-deck-tab active" data-deck-idx="0" role="tab" aria-selected="true">
+                                    <span>Digital Marketing</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="pt-deck-tab" data-deck-idx="1" role="tab" aria-selected="false">
+                                    <span>PPC &amp; Google Ads</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="pt-deck-tab" data-deck-idx="2" role="tab" aria-selected="false">
+                                    <span>Social Media Optimization</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="pt-deck-tab" data-deck-idx="3" role="tab" aria-selected="false">
+                                    <span>Website Development</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="pt-deck-tab" data-deck-idx="4" role="tab" aria-selected="false">
+                                    <span>Mobile App Development</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="pt-deck-tab" data-deck-idx="5" role="tab" aria-selected="false">
+                                    <span>Custom CRM &amp; Software</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="pt-deck-stage" id="ptServicesDeckStage">
+                                <div class="pt-deck-card is-active" data-deck-idx="0" style="--deck-accent: #00C4FF;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">
+                                        <i class="fas fa-bullhorn" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Digital Marketing</h3>
+                                    <p>Full-funnel SEO, AI/GEO search visibility, and high-converting digital growth campaigns tailored for measurable leads.</p>
+                                    <a href="/services/digital-marketing-360/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="pt-deck-card" data-deck-idx="1" style="--deck-accent: #f97316;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                                        <i class="fas fa-bullseye" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>PPC &amp; Google Ads</h3>
+                                    <p>ROI-focused Google Search, PMax, and Meta ad funnels engineered with conversion tracking to lower cost-per-lead.</p>
+                                    <a href="/services/ppc/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="pt-deck-card" data-deck-idx="2" style="--deck-accent: #22c55e;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #22c55e, #0d9488);">
+                                        <i class="fas fa-share-alt" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Social Media Optimization</h3>
+                                    <p>Consistent brand storytelling, reels, and audience engagement systems that turn followers into qualified inquiries.</p>
+                                    <a href="/services/smm/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="pt-deck-card" data-deck-idx="3" style="--deck-accent: #3b82f6;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                                        <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Website Development</h3>
+                                    <p>Ultra-fast, SEO-ready websites in Next.js, React, WordPress, and custom HTML engineered for 95+ Core Web Vitals.</p>
+                                    <a href="/services/web-dev/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="pt-deck-card" data-deck-idx="4" style="--deck-accent: #a855f7;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #a855f7, #7e22ce);">
+                                        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Mobile App Development</h3>
+                                    <p>Native-grade Android, iOS, and Flutter apps with UPI/Razorpay checkout, push alerts, and Play Store release support.</p>
+                                    <a href="/services/app-dev/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="pt-deck-card" data-deck-idx="5" style="--deck-accent: #ec4899;">
+                                    <div class="pt-deck-visual" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+                                        <i class="fas fa-cogs" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Custom CRM &amp; Software</h3>
+                                    <p>Proprietary Travel &amp; Hotel CRM, multi-branch ERPs, and automated WhatsApp &amp; GST billing workflows built for scale.</p>
+                                    <a href="/services/crm/" class="pt-deck-link">Explore Service <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="section-header text-center mb-5" data-aos="fade-up">
                     <span class="badge bg-primary-soft mb-3"
                         style="border: 1px solid rgba(0, 196, 255, 0.3); color: #00C4FF;">Our Core Spectrum</span>
@@ -1778,53 +1866,64 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
             </div>
         </section>
         <!-- Why Choose Us -->
-        <section id="why-choose-us" class="why-choose-us-section bg-dark">
-            <div class="container">
-                <div class="section-header" data-aos="fade-up">
-                    <span class="badge bg-primary-soft mb-3">Our Advantage</span>
-                    <h2 class="display-6 fw-bold text-primary-gradient">Why Partner With Pabitra Technology?</h2>
-                    <p class="lead">We go beyond providing services; we build enduring partnerships grounded in trust,
-                        innovation, and mutual success.</p>
-                </div>
-                <div class="row g-4 g-lg-5 text-center">
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
-                        <div class="why-feature-item h-100">
-                            <div class="icon-wrapper">
-                                <i class="fas fa-chart-pie"></i>
-                            </div>
-                            <h3 class="h5 fw-bold mb-2">Data-Driven Results</h3>
-                            <p class="small text-muted-light">We leverage analytics to craft strategies that deliver
-                                measurable ROI and continuous improvement.</p>
+        <section id="why-choose-us" class="why-choose-us-section pt-why-timeline-section">
+            <div class="pt-why-ambient" aria-hidden="true">
+                <span class="pt-why-orb"></span>
+                <span class="pt-why-flake" style="top:16%;left:22%;">&#10052;</span>
+                <span class="pt-why-flake" style="top:38%;left:8%;animation-delay:0.8s;">&#10022;</span>
+                <span class="pt-why-flake" style="top:64%;left:44%;animation-delay:1.5s;">&#10052;</span>
+                <span class="pt-why-flake" style="top:22%;right:14%;animation-delay:1.1s;">&#10022;</span>
+                <span class="pt-why-flake" style="bottom:18%;right:24%;animation-delay:2.1s;">&#10052;</span>
+            </div>
+            <div class="container position-relative" style="z-index: 2;">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5" data-aos="fade-right">
+                        <div class="pt-why-eyebrow"><span aria-hidden="true">&#10022;</span> Why Choose Us</div>
+                        <h2 class="pt-why-headline">Crafting <span>unique digital</span> experiences that elevate your brand</h2>
+                        <div class="pt-why-actions-row">
+                            <a href="/about/story/" class="pt-why-know-btn">
+                                Know More <i class="fas fa-external-link-alt ms-2" aria-hidden="true"></i>
+                            </a>
+                            <a href="/about/" class="pt-spin-badge" aria-label="Learn more about Pabitra Technology">
+                                <svg viewBox="0 0 120 120" class="pt-spin-svg" aria-hidden="true">
+                                    <defs>
+                                        <path id="ptSpinCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                                    </defs>
+                                    <text fill="#e2e8f0" font-size="10.2" font-weight="700" letter-spacing="3.2">
+                                        <textPath href="#ptSpinCirclePath">LEARN MORE • LEARN MORE • LEARN MORE •</textPath>
+                                    </text>
+                                </svg>
+                                <span class="pt-spin-center"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                            </a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="why-feature-item h-100">
-                            <div class="icon-wrapper">
-                                <i class="fas fa-users-cog"></i>
+
+                    <div class="col-lg-7" data-aos="fade-left">
+                        <div class="pt-timeline-list">
+                            <div class="pt-timeline-item">
+                                <span class="pt-timeline-dot" aria-hidden="true"></span>
+                                <div class="pt-timeline-hex"><i class="fas fa-cogs" aria-hidden="true"></i></div>
+                                <div class="pt-timeline-body">
+                                    <h3>Our Services</h3>
+                                    <p>Pabitra Technology delivers full-stack web engineering, custom CRM/ERP software, mobile apps, and ROI-focused digital marketing under one roof.</p>
+                                </div>
                             </div>
-                            <h3 class="h5 fw-bold mb-2">Expert & Passionate Team</h3>
-                            <p class="small text-muted-light">Our highly skilled professionals are deeply committed to
-                                the success and impact of your project.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="why-feature-item h-100">
-                            <div class="icon-wrapper">
-                                <i class="fas fa-map-marked-alt"></i>
+                            <div class="pt-timeline-item">
+                                <span class="pt-timeline-dot" aria-hidden="true"></span>
+                                <div class="pt-timeline-hex"><i class="fas fa-award" aria-hidden="true"></i></div>
+                                <div class="pt-timeline-body">
+                                    <h3>Our Achievement</h3>
+                                    <p>150+ websites, platforms, and growth campaigns shipped with 95+ Core Web Vitals, ISO-aligned quality workflows, and sustained organic rankings.</p>
+                                </div>
                             </div>
-                            <h3 class="h5 fw-bold mb-2">Local Insight, Global Standards</h3>
-                            <p class="small text-muted-light">We blend deep understanding of the Bhubaneswar market with
-                                world-class execution and quality.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-                        <div class="why-feature-item h-100">
-                            <div class="icon-wrapper">
-                                <i class="fas fa-comments"></i>
+                            <div class="pt-timeline-item">
+                                <span class="pt-timeline-dot" aria-hidden="true"></span>
+                                <div class="pt-timeline-hex"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+                                <div class="pt-timeline-body">
+                                    <h3>Creativity &amp; Innovation</h3>
+                                    <p>We pair custom UI/UX craft with modern AI/GEO search optimization, WhatsApp automation, and clean code ownership for long-term scale.</p>
+                                </div>
                             </div>
-                            <h3 class="h5 fw-bold mb-2">Transparent Communication</h3>
-                            <p class="small text-muted-light">Expect clear, consistent updates and a truly collaborative
-                                approach at every stage of our partnership.</p>
                         </div>
                     </div>
                 </div>
@@ -2862,61 +2961,69 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
             </div>
         </section>
 
-        <!-- Section 4: Domain Verticals & Industry Matrix -->
-        <section id="industry-matrix" class="industry-matrix-section bg-light py-5">
-            <div class="container">
-                <div class="section-header text-center mb-5" data-aos="fade-up">
-                    <span class="badge bg-primary-soft mb-3">Sectors We Empower</span>
-                    <h2 class="display-6 fw-bold text-primary-gradient">Tailor-Made Solutions By Industry</h2>
-                    <p class="lead">We engineer specific software architectures matching target domain compliance
-                        metrics for high-growth verticals.</p>
-                </div>
-                <div class="row g-4 justify-content-center">
-
-                    <!-- Vertical 1 -->
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
-                        <div class="vertical-matrix-card h-100">
-                            <div class="h4 text-primary mb-3"><i class="fas fa-shopping-bag"></i></div>
-                            <h3 class="h5 fw-bold mb-2 text-white">E-commerce & Retail</h3>
-                            <p class="small text-muted-light mb-3">Custom multi-vendor portals built on robust
-                                React/Node layers to double consumer checkout conversion ratios.</p>
-                            <span class="badge bg-primary-soft text-primary">Avg 2.8x Sales</span>
+        <!-- Section 4: Domain Verticals & Industries We Serve -->
+        <section id="industry-matrix" class="pt-industries-section py-5">
+            <div class="container position-relative" style="z-index: 2;">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5" data-aos="fade-right">
+                        <h2 class="pt-industries-title">Industries We Serve</h2>
+                        <p class="pt-industries-copy">
+                            Choosing us means partnering with an experienced engineering &amp; growth team dedicated to scaling your business online. We deliver custom software, high-speed websites, and data-driven campaigns built for measurable results.
+                        </p>
+                        <a href="/contact/" class="pt-industries-cta">
+                            CONTACT NOW <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="col-lg-7" data-aos="fade-left">
+                        <div class="pt-industries-pyramid">
+                            <div class="pt-ind-row">
+                                <a href="/solutions/hospitality/" class="pt-ind-pill" style="--float-delay: 0s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #0ea5e9, #0369a1);"><i class="fas fa-plane-departure" aria-hidden="true"></i></span>
+                                    <span>Travel &amp; Tourism</span>
+                                </a>
+                            </div>
+                            <div class="pt-ind-row">
+                                <a href="/solutions/realestate/" class="pt-ind-pill" style="--float-delay: 0.3s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #f59e0b, #b45309);"><i class="fas fa-building" aria-hidden="true"></i></span>
+                                    <span>Real Estate</span>
+                                </a>
+                                <a href="/solutions/healthcare/" class="pt-ind-pill" style="--float-delay: 0.6s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #10b981, #047857);"><i class="fas fa-heartbeat" aria-hidden="true"></i></span>
+                                    <span>Healthcare &amp; Clinics</span>
+                                </a>
+                            </div>
+                            <div class="pt-ind-row">
+                                <a href="/solutions/education/" class="pt-ind-pill" style="--float-delay: 0.9s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #8b5cf6, #5b21b6);"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                                    <span>Education &amp; EdTech</span>
+                                </a>
+                                <a href="/solutions/ecommerce/" class="pt-ind-pill" style="--float-delay: 1.2s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #ec4899, #9d174d);"><i class="fas fa-shopping-bag" aria-hidden="true"></i></span>
+                                    <span>E-Commerce &amp; D2C</span>
+                                </a>
+                                <a href="/solutions/finance/" class="pt-ind-pill" style="--float-delay: 1.5s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);"><i class="fas fa-wallet" aria-hidden="true"></i></span>
+                                    <span>FinTech &amp; Finance</span>
+                                </a>
+                            </div>
+                            <div class="pt-ind-row">
+                                <a href="/solutions/manufacturing/" class="pt-ind-pill" style="--float-delay: 1.8s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #f97316, #c2410c);"><i class="fas fa-industry" aria-hidden="true"></i></span>
+                                    <span>Manufacturing</span>
+                                </a>
+                                <a href="/solutions/sme/" class="pt-ind-pill" style="--float-delay: 2.1s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #14b8a6, #0f766e);"><i class="fas fa-store" aria-hidden="true"></i></span>
+                                    <span>SMEs &amp; Local Brands</span>
+                                </a>
+                            </div>
+                            <div class="pt-ind-row">
+                                <a href="/solutions/startups/" class="pt-ind-pill" style="--float-delay: 2.4s;">
+                                    <span class="pt-ind-avatar" style="background: linear-gradient(135deg, #6366f1, #3730a3);"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+                                    <span>Startups &amp; SaaS</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Vertical 2 -->
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="vertical-matrix-card h-100">
-                            <div class="h4 text-warning mb-3"><i class="fas fa-hospital-user"></i></div>
-                            <h3 class="h5 fw-bold mb-2 text-white">Healthcare & Hospital</h3>
-                            <p class="small text-muted-light mb-3">Secure, encrypted hospital record systems, automated
-                                appointment schedulers, and local HIPAA compliance audits.</p>
-                            <span class="badge bg-primary-soft text-warning">ISO 27001 Ready</span>
-                        </div>
-                    </div>
-
-                    <!-- Vertical 3 -->
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="vertical-matrix-card h-100">
-                            <div class="h4 text-info mb-3"><i class="fas fa-home"></i></div>
-                            <h3 class="h5 fw-bold mb-2 text-white">Real Estate Systems</h3>
-                            <p class="small text-muted-light mb-3">Dynamic mapping layers, automatic property leads
-                                routers, and localized virtual walkthrough portals.</p>
-                            <span class="badge bg-primary-soft text-info">Geo-Targeted</span>
-                        </div>
-                    </div>
-
-                    <!-- Vertical 4 -->
-                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-                        <div class="vertical-matrix-card h-100">
-                            <div class="h4 text-success mb-3"><i class="fas fa-wallet"></i></div>
-                            <h3 class="h5 fw-bold mb-2 text-white">FinTech & Payments</h3>
-                            <p class="small text-muted-light mb-3">Secure payment gateway setups, automatic invoices
-                                reconciliation, and highly robust PCI-DSS auditing.</p>
-                            <span class="badge bg-primary-soft text-success">Zero Leak Guarantee</span>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
@@ -4607,7 +4714,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
     <!-- Component Loader + Main Script -->
     <script src="/JS/components.js?v=20261226" defer></script>
-    <script src="/JS/main.js?v=20261204b" defer></script>
+    <script src="/JS/main.js?v=20261226" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="/JS/ui.js" defer></script>
 
