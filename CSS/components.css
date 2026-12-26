@@ -1452,22 +1452,22 @@ html[data-theme="light"] .logo-light { display: block; }
     width: 360px;
     z-index: 1020;
     pointer-events: none;
-    animation: ptTopSleighFly 28s linear infinite;
+    animation: ptTopSleighFly 44s linear infinite;
     filter: drop-shadow(0 0 18px rgba(245, 203, 105, 0.55)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
 }
 .pt-santa-sky-runner .pt-santa-sleigh-svg {
     width: 100%;
     height: auto;
-    animation: ptTopSleighBob 2.2s ease-in-out infinite;
+    animation: ptTopSleighBob 2.6s ease-in-out infinite;
 }
 @keyframes ptTopSleighFly {
-    0% { transform: translateX(140px) scaleX(1); opacity: 0; }
-    4% { opacity: 1; }
-    46% { transform: translateX(calc(-100vw - 380px)) scaleX(1); opacity: 1; }
-    49% { transform: translateX(calc(-100vw - 380px)) scaleX(-1); opacity: 0; }
-    52% { transform: translateX(calc(-100vw - 380px)) scaleX(-1); opacity: 1; }
-    96% { transform: translateX(140px) scaleX(-1); opacity: 1; }
-    100% { transform: translateX(140px) scaleX(1); opacity: 0; }
+    0%   { transform: translate3d(160px, 0, 0) scaleX(1); opacity: 0; filter: drop-shadow(0 0 16px rgba(245, 203, 105, 0.55)); }
+    4%   { opacity: 1; }
+    46%  { transform: translate3d(calc(-100vw - 400px), 10px, 0) scaleX(1); opacity: 1; filter: drop-shadow(0 0 16px rgba(245, 203, 105, 0.55)); }
+    49%  { transform: translate3d(calc(-100vw - 400px), 26px, 0) scaleX(-1); opacity: 0; }
+    53%  { transform: translate3d(calc(-100vw - 400px), 26px, 0) scaleX(-1); opacity: 1; filter: drop-shadow(0 0 22px rgba(0, 196, 255, 0.7)) hue-rotate(-14deg); }
+    96%  { transform: translate3d(160px, 14px, 0) scaleX(-1); opacity: 1; filter: drop-shadow(0 0 22px rgba(0, 196, 255, 0.7)) hue-rotate(-14deg); }
+    100% { transform: translate3d(160px, 0, 0) scaleX(1); opacity: 0; }
 }
 @keyframes ptTopSleighBob {
     0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -2147,30 +2147,101 @@ html[data-theme="light"] .pt-logo-orbit {
     95% { transform: rotate(4deg) scale(1.02); }
 }
 
-/* Decorative Animated X-Mas Tree */
+/* Decorative Animated X-Mas Tree with Blinking Lichu Fairy Lights */
 .pt-xmas-tree-corner {
     position: fixed;
     left: 16px;
     bottom: 86px;
-    width: 78px;
+    width: 84px;
     z-index: 1025;
     pointer-events: none;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.25));
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.28));
 }
 .pt-xmas-tree-svg { width: 100%; height: auto; display: block; }
-.pt-tree-star { animation: ptStarGlow 2.2s ease-in-out infinite; transform-origin: 60px 14px; }
-.pt-ornament { animation: ptOrnamentTwinkle 1.8s ease-in-out infinite; }
-.pt-ornament.o2 { animation-delay: 0.45s; }
-.pt-ornament.o3 { animation-delay: 0.9s; }
-.pt-ornament.o4 { animation-delay: 1.35s; }
+.pt-tree-star { animation: ptStarGlow 2s ease-in-out infinite; transform-origin: 65px 14px; }
+.pt-lichu { animation: ptLichuBlink 1.2s ease-in-out infinite; }
+.pt-lichu.l2 { animation-delay: 0.3s; }
+.pt-lichu.l3 { animation-delay: 0.6s; }
+.pt-lichu.l4 { animation-delay: 0.9s; }
 @keyframes ptStarGlow {
-    0%, 100% { opacity: 0.85; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.12); }
+    0%, 100% { opacity: 0.85; transform: scale(0.95); filter: drop-shadow(0 0 3px #fde047); }
+    50% { opacity: 1; transform: scale(1.16); filter: drop-shadow(0 0 10px #fde047); }
 }
-@keyframes ptOrnamentTwinkle {
-    0%, 100% { opacity: 0.45; }
-    50% { opacity: 1; }
+@keyframes ptLichuBlink {
+    0%, 100% { opacity: 0.22; filter: none; }
+    45%, 55% { opacity: 1; filter: drop-shadow(0 0 6px currentColor) brightness(1.35); }
 }
 @media (max-width: 767.98px) {
-    .pt-xmas-tree-corner { left: 10px; bottom: 72px; width: 56px; }
+    .pt-xmas-tree-corner { left: 10px; bottom: 72px; width: 60px; }
+}
+
+/* Interactive Falling Gift Drops & Opened Offer Cards */
+.pt-gift-drop-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1035;
+    overflow: hidden;
+}
+.pt-dropped-gift {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 0;
+    padding: 4px;
+    transition: transform 0.2s ease;
+}
+.pt-dropped-gift:hover { transform: scale(1.12); }
+.pt-dropped-gift-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e11d48, #f59e0b);
+    border: 1.5px solid #fde68a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.45), 0 0 14px rgba(253, 224, 71, 0.4);
+}
+.pt-dropped-gift-hint {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #fde68a;
+    background: rgba(6, 16, 34, 0.9);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.pt-gift-offer-card {
+    position: fixed;
+    right: 84px;
+    bottom: 92px;
+    width: min(300px, calc(100vw - 24px));
+    background: linear-gradient(155deg, rgba(11, 27, 54, 0.98), rgba(6, 16, 34, 0.99));
+    border: 1.5px solid rgba(253, 224, 71, 0.55);
+    border-top: 3px solid #f5cb69;
+    border-radius: 18px;
+    padding: 16px;
+    color: #ffffff;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 203, 105, 0.18);
+    pointer-events: auto;
+    z-index: 1045;
+    animation: ptGiftCardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ptGiftCardPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 767.98px) {
+    .pt-gift-offer-card { right: 12px; bottom: 84px; }
 }

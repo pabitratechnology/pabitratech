@@ -683,6 +683,75 @@
         };
 
         const sleighEl = document.querySelector('.pt-santa-sky-runner');
+        const giftLayer = document.getElementById('ptGiftDropLayer');
+        const giftOffers = [
+            { badge: '30% OFF', title: 'New Year Web & SEO Bundle', desc: 'Get 30% OFF custom websites, WordPress, or local SEO packages.', code: 'NY2027-WEB30' },
+            { badge: 'FREE AUDIT', title: 'Free Website & Speed Audit', desc: 'Complete Core Web Vitals, SEO & security audit delivered in 24h.', code: 'NY2027-AUDIT' },
+            { badge: '25% OFF', title: 'Travel & Hotel CRM Suite', desc: '25% OFF setup for tour operators, itinerary builder & WhatsApp API.', code: 'NY2027-CRM25' },
+            { badge: '20% OFF', title: 'Mobile App & AI Chatbot', desc: '20% OFF Flutter/Android apps or 24/7 WhatsApp AI lead agents.', code: 'NY2027-APP20' }
+        ];
+        let offerIdx = 0;
+
+        function showOpenedGiftOffer(offer, cx, cy) {
+            if (!giftLayer) return;
+            if (typeof window.PTCelebrateBurst === 'function') {
+                window.PTCelebrateBurst(cx, cy);
+            }
+            const existing = giftLayer.querySelector('.pt-gift-offer-card');
+            if (existing) existing.remove();
+
+            const card = document.createElement('div');
+            card.className = 'pt-gift-offer-card';
+            card.innerHTML =
+                '<div class="d-flex align-items-center justify-content-between gap-2 mb-2">' +
+                    '<span class="badge rounded-pill" style="background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;font-weight:800;">🎁 ' + offer.badge + '</span>' +
+                    '<button type="button" class="btn-close btn-close-white btn-sm" aria-label="Close offer"></button>' +
+                '</div>' +
+                '<h4 class="h6 fw-bold text-white mb-1">' + offer.title + '</h4>' +
+                '<p class="small text-muted-light mb-2">' + offer.desc + '</p>' +
+                '<div class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top border-secondary border-opacity-25">' +
+                    '<code class="small text-warning fw-bold">' + offer.code + '</code>' +
+                    '<a href="/contact/?offer=' + encodeURIComponent(offer.code) + '" class="btn btn-cta-accent btn-sm px-3">Claim Offer →</a>' +
+                '</div>';
+            card.querySelector('.btn-close').addEventListener('click', function () { card.remove(); });
+            giftLayer.appendChild(card);
+        }
+
+        function spawnClickableGift(x, y) {
+            if (!giftLayer || giftLayer.querySelectorAll('.pt-dropped-gift').length >= 3) return;
+            const offer = giftOffers[offerIdx % giftOffers.length];
+            offerIdx++;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pt-dropped-gift';
+            btn.setAttribute('aria-label', 'Open Santa Gift: ' + offer.title);
+            btn.innerHTML = '<span class="pt-dropped-gift-box"><i class="fas fa-gift"></i></span><span class="pt-dropped-gift-hint">' + offer.badge + ' · Tap!</span>';
+            let gx = x;
+            let gy = y;
+            let sway = Math.random() * Math.PI * 2;
+            btn.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+            btn.addEventListener('click', function () {
+                const r = btn.getBoundingClientRect();
+                btn.remove();
+                showOpenedGiftOffer(offer, r.left + r.width / 2, r.top + r.height / 2);
+            });
+            giftLayer.appendChild(btn);
+
+            function fallStep() {
+                if (!btn.isConnected) return;
+                sway += 0.04;
+                gy += 1.05;
+                gx += Math.sin(sway) * 0.65;
+                btn.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+                if (gy > h - 60) {
+                    btn.remove();
+                    return;
+                }
+                requestAnimationFrame(fallStep);
+            }
+            requestAnimationFrame(fallStep);
+        }
+
         let prevSleighX = null;
         let lastGiftDrop = 0;
 
@@ -694,45 +763,33 @@
             }
             ctx.clearRect(0, 0, w, h);
 
-            // Track Santa sleigh to emit trailing stardust sparkles & falling gift boxes
+            // Track Santa sleigh to emit trailing stardust sparkles & clickable gift drops
             if (sleighEl) {
                 const sr = sleighEl.getBoundingClientRect();
                 if (sr.width > 0 && sr.right > 0 && sr.left < w) {
                     const movingRight = prevSleighX !== null && sr.left > prevSleighX;
                     prevSleighX = sr.left;
-                    const trailX = movingRight ? sr.left + 26 : sr.right - 26;
+                    const trailX = movingRight ? sr.left + 28 : sr.right - 28;
                     const trailY = sr.top + sr.height * 0.55;
 
                     // Trailing sparkles after Santa
                     for (let s = 0; s < 2; s++) {
                         sparkles.push({
-                            x: trailX + (Math.random() - 0.5) * 18,
-                            y: trailY + (Math.random() - 0.5) * 16,
-                            vx: (movingRight ? -1 : 1) * (0.6 + Math.random() * 1.4),
+                            x: trailX + (Math.random() - 0.5) * 20,
+                            y: trailY + (Math.random() - 0.5) * 18,
+                            vx: (movingRight ? -1 : 1) * (0.55 + Math.random() * 1.35),
                             vy: (Math.random() - 0.5) * 0.9,
-                            r: 1.5 + Math.random() * 2.5,
+                            r: 1.6 + Math.random() * 2.6,
                             color: Math.random() > 0.35 ? '#fde047' : '#7dd3fc',
                             life: 1,
-                            decay: 0.022 + Math.random() * 0.018
+                            decay: 0.02 + Math.random() * 0.016
                         });
                     }
 
-                    // Drop wrapped gift boxes periodically from Santa's sleigh
-                    if (now - lastGiftDrop > (w < 768 ? 2600 : 1800) && fallingGifts.length < 7) {
+                    // Drop clickable wrapped gift boxes with offers from Santa's sleigh
+                    if (now - lastGiftDrop > (w < 768 ? 5500 : 4200)) {
                         lastGiftDrop = now;
-                        const gc = giftColors[Math.floor(Math.random() * giftColors.length)];
-                        fallingGifts.push({
-                            x: sr.left + sr.width * 0.45,
-                            y: sr.top + sr.height * 0.7,
-                            vy: 1.35 + Math.random() * 0.85,
-                            sway: Math.random() * Math.PI * 2,
-                            rot: (Math.random() - 0.5) * 0.3,
-                            vrot: (Math.random() - 0.5) * 0.025,
-                            size: w < 768 ? 14 : 18,
-                            box: gc.box,
-                            ribbon: gc.ribbon,
-                            alpha: 0.95
-                        });
+                        spawnClickableGift(sr.left + sr.width * 0.45, sr.top + sr.height * 0.72);
                     }
                 } else {
                     prevSleighX = null;

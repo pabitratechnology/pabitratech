@@ -979,38 +979,49 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 
 </footer>
 
-<!-- Real Full-Screen New Year Snowfall, Falling Gifts & Sparkle Canvas -->
+<!-- Real Full-Screen New Year Snowfall & Sparkle Canvas -->
 <canvas id="ptSnowCanvas" aria-hidden="true"></canvas>
+<!-- Interactive Falling Gift Drops & Offer Reveal Layer -->
+<div id="ptGiftDropLayer" class="pt-gift-drop-layer" aria-live="polite"></div>
 
-<!-- Decorative Animated X-Mas Tree -->
+<!-- Decorative Animated X-Mas Tree with Blinking Lichu Fairy Lights -->
 <div class="pt-xmas-tree-corner" aria-hidden="true">
-    <svg class="pt-xmas-tree-svg" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="60" cy="142" rx="38" ry="6" fill="rgba(0, 196, 255, 0.18)"/>
-        <rect x="53" y="118" width="14" height="22" rx="3" fill="#78350f"/>
+    <svg class="pt-xmas-tree-svg" viewBox="0 0 130 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="65" cy="150" rx="42" ry="7" fill="rgba(0, 196, 255, 0.22)"/>
+        <rect x="57" y="124" width="16" height="24" rx="3" fill="#78350f"/>
         <!-- Tree Tiers -->
-        <polygon points="60,48 16,122 104,122" fill="#065f46" stroke="#10b981" stroke-width="1.2"/>
-        <polygon points="60,30 24,92 96,92" fill="#047857" stroke="#34d399" stroke-width="1.2"/>
-        <polygon points="60,14 34,62 86,62" fill="#059669" stroke="#6ee7b7" stroke-width="1.2"/>
-        <!-- Gold Garland -->
-        <path d="M40 52 Q60 62 80 52" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
-        <path d="M29 82 Q60 95 91 82" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
-        <path d="M21 112 Q60 126 99 112" stroke="#fde68a" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85"/>
+        <polygon points="65,50 15,128 115,128" fill="#065f46" stroke="#10b981" stroke-width="1.3"/>
+        <polygon points="65,30 24,96 106,96" fill="#047857" stroke="#34d399" stroke-width="1.3"/>
+        <polygon points="65,14 35,64 95,64" fill="#059669" stroke="#6ee7b7" stroke-width="1.3"/>
+        <!-- Lichu Fairy Light Wires -->
+        <path d="M44 50 Q65 62 86 50" stroke="rgba(253,230,138,0.55)" stroke-width="1.2" fill="none"/>
+        <path d="M33 78 Q65 93 97 78" stroke="rgba(253,230,138,0.55)" stroke-width="1.2" fill="none"/>
+        <path d="M22 108 Q65 125 108 108" stroke="rgba(253,230,138,0.55)" stroke-width="1.3" fill="none"/>
         <!-- Star Topper -->
-        <polygon class="pt-tree-star" points="60,2 63.5,10 72,10.5 65.5,16 67.5,24 60,19.5 52.5,24 54.5,16 48,10.5 56.5,10" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>
-        <!-- Twinkling Ornaments -->
-        <circle class="pt-ornament o1" cx="52" cy="46" r="3.2" fill="#ef4444"/>
-        <circle class="pt-ornament o2" cx="69" cy="49" r="3.2" fill="#00C4FF"/>
-        <circle class="pt-ornament o3" cx="42" cy="76" r="3.6" fill="#facc15"/>
-        <circle class="pt-ornament o4" cx="62" cy="72" r="3.4" fill="#ff4da6"/>
-        <circle class="pt-ornament o1" cx="79" cy="78" r="3.5" fill="#00C4FF"/>
-        <circle class="pt-ornament o2" cx="34" cy="106" r="3.8" fill="#ef4444"/>
-        <circle class="pt-ornament o3" cx="58" cy="102" r="3.8" fill="#fde047"/>
-        <circle class="pt-ornament o4" cx="85" cy="107" r="3.8" fill="#38bdf8"/>
+        <polygon class="pt-tree-star" points="65,2 68.5,10.5 77.5,11 70.5,16.5 72.5,25 65,20.5 57.5,25 59.5,16.5 52.5,11 61.5,10.5" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>
+        <!-- Blinking Lichu Fairy Lights (Staggered Chase) -->
+        <circle class="pt-lichu l1" cx="49" cy="48" r="3.2" fill="#ff3b6b"/>
+        <circle class="pt-lichu l2" cx="65" cy="54" r="3.2" fill="#00C4FF"/>
+        <circle class="pt-lichu l3" cx="81" cy="48" r="3.2" fill="#fde047"/>
+        <circle class="pt-lichu l4" cx="38" cy="76" r="3.5" fill="#22c55e"/>
+        <circle class="pt-lichu l1" cx="52" cy="83" r="3.5" fill="#fde047"/>
+        <circle class="pt-lichu l2" cx="66" cy="85" r="3.5" fill="#ff4da6"/>
+        <circle class="pt-lichu l3" cx="80" cy="83" r="3.5" fill="#00C4FF"/>
+        <circle class="pt-lichu l4" cx="93" cy="76" r="3.5" fill="#ef4444"/>
+        <circle class="pt-lichu l1" cx="27" cy="107" r="3.8" fill="#00C4FF"/>
+        <circle class="pt-lichu l2" cx="42" cy="114" r="3.8" fill="#fde047"/>
+        <circle class="pt-lichu l3" cx="57" cy="118" r="3.8" fill="#ff3b6b"/>
+        <circle class="pt-lichu l4" cx="73" cy="118" r="3.8" fill="#22c55e"/>
+        <circle class="pt-lichu l1" cx="88" cy="114" r="3.8" fill="#ff4da6"/>
+        <circle class="pt-lichu l2" cx="103" cy="107" r="3.8" fill="#fde047"/>
+        <circle class="pt-lichu l3" cx="65" cy="36" r="3" fill="#fde047"/>
+        <circle class="pt-lichu l4" cx="58" cy="65" r="3" fill="#38bdf8"/>
+        <circle class="pt-lichu l1" cx="74" cy="65" r="3" fill="#f43f5e"/>
         <!-- Mini Gifts under Tree -->
-        <rect x="24" y="128" width="16" height="13" rx="2" fill="#e11d48" stroke="#fde68a" stroke-width="1"/>
-        <line x1="32" y1="128" x2="32" y2="141" stroke="#fde68a" stroke-width="1.6"/>
-        <rect x="78" y="126" width="18" height="15" rx="2" fill="#0284c7" stroke="#fde047" stroke-width="1"/>
-        <line x1="87" y1="126" x2="87" y2="141" stroke="#fde047" stroke-width="1.6"/>
+        <rect x="26" y="134" width="18" height="14" rx="2" fill="#e11d48" stroke="#fde68a" stroke-width="1.1"/>
+        <line x1="35" y1="134" x2="35" y2="148" stroke="#fde68a" stroke-width="1.8"/>
+        <rect x="86" y="132" width="20" height="16" rx="2" fill="#0284c7" stroke="#fde047" stroke-width="1.1"/>
+        <line x1="96" y1="132" x2="96" y2="148" stroke="#fde047" stroke-width="1.8"/>
     </svg>
 </div>
 
@@ -1226,7 +1237,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 </script>
 <!-- END_FOOTER_COMPONENT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
-    <script src="/JS/components.js?v=20261226g" defer></script>
+    <script src="/JS/components.js?v=20261226h" defer></script>
     <script src="/JS/main.js?v=20261226b" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="/JS/ui.js" defer></script>
