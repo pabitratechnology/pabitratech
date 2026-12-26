@@ -2026,9 +2026,56 @@ html[data-theme="light"] .pt-logo-orbit {
 @media (prefers-reduced-motion: reduce) {
     .brand-logo::after,
     .pt-logo-orbit,
-    .pt-logo-stage::before { animation: none !important; }
+    .pt-logo-stage::before,
+    .pt-float-gift { animation: none !important; }
     .brand-logo .logo-img,
     .pt-logo-stage,
     .glass-card,
     .lp-card { transition: none !important; }
+}
+
+/* ================================================================
+   NEW YEAR 2027 REAL SNOWFALL CANVAS & FLOATING GIFT BOX
+   ================================================================ */
+#ptSnowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1030;
+}
+.pt-float-gift {
+    position: relative;
+    background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(254, 240, 138, 0.72) !important;
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.42), 0 0 18px rgba(245, 158, 11, 0.32) !important;
+    animation: ptGiftWiggle 3.6s ease-in-out infinite;
+}
+.pt-float-gift:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 12px 28px rgba(225, 29, 72, 0.58), 0 0 24px rgba(253, 224, 71, 0.5) !important;
+}
+.pt-gift-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: #0A192F;
+    color: #fde68a;
+    border: 1px solid rgba(253, 230, 138, 0.75);
+    font-size: 0.56rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+}
+@keyframes ptGiftWiggle {
+    0%, 72%, 100% { transform: rotate(0deg) scale(1); }
+    78% { transform: rotate(-10deg) scale(1.07); }
+    84% { transform: rotate(10deg) scale(1.09); }
+    90% { transform: rotate(-6deg) scale(1.05); }
+    95% { transform: rotate(4deg) scale(1.02); }
 }

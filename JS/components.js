@@ -547,6 +547,7 @@
         const closeBtn = document.getElementById('ptFestiveClose');
         const dismissBtn = document.getElementById('ptFestiveDismissBtn');
         const claimBtn = document.getElementById('ptFestiveClaimBtn');
+        const giftBtn = document.getElementById('ptGiftBtn');
 
         function closeFestive() {
             overlay.classList.remove('active');
@@ -559,6 +560,16 @@
             overlay.classList.add('active');
             overlay.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+        }
+
+        if (giftBtn) {
+            giftBtn.addEventListener('click', function () {
+                const rect = giftBtn.getBoundingClientRect();
+                if (typeof window.PTCelebrateBurst === 'function') {
+                    window.PTCelebrateBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }
+                openFestive();
+            });
         }
 
         if (closeBtn) closeBtn.addEventListener('click', closeFestive);
@@ -604,6 +615,129 @@
         }
     }
 
+    // ── 10. Real Full-Screen Snowfall & New Year Gift Confetti ──────────────
+    function initNewYearEffects() {
+        const canvas = document.getElementById('ptSnowCanvas');
+        if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        const flakeCount = w < 768 ? 26 : 52;
+        const flakes = [];
+        for (let i = 0; i < flakeCount; i++) {
+            const depth = Math.random();
+            flakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 1.2 + depth * 2.8,
+                vy: 0.45 + depth * 1.15,
+                vx: (Math.random() - 0.5) * 0.45,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.008 + Math.random() * 0.015,
+                alpha: 0.28 + depth * 0.55,
+                crystal: depth > 0.72
+            });
+        }
+
+        const confetti = [];
+        const palette = ['#00C4FF', '#f5cb69', '#ff4da6', '#22c55e', '#ffffff', '#ef4444'];
+        window.PTCelebrateBurst = function (originX, originY) {
+            const ox = typeof originX === 'number' ? originX : w * 0.5;
+            const oy = typeof originY === 'number' ? originY : h * 0.5;
+            for (let i = 0; i < 42; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.5 + Math.random() * 6.5;
+                confetti.push({
+                    x: ox,
+                    y: oy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.2,
+                    size: 3 + Math.random() * 4,
+                    color: palette[i % palette.length],
+                    life: 1,
+                    decay: 0.014 + Math.random() * 0.012
+                });
+            }
+        };
+
+        let rafId = null;
+        function tick() {
+            if (document.hidden) {
+                rafId = requestAnimationFrame(tick);
+                return;
+            }
+            ctx.clearRect(0, 0, w, h);
+
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.sway += f.swaySpeed;
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(f.sway) * 0.42;
+
+                if (f.y > h + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * w;
+                }
+                if (f.x > w + 10) f.x = -10;
+                else if (f.x < -10) f.x = w + 10;
+
+                ctx.save();
+                ctx.globalAlpha = f.alpha;
+                ctx.fillStyle = '#e6f4ff';
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (f.crystal) {
+                    ctx.strokeStyle = 'rgba(224, 242, 254, 0.75)';
+                    ctx.lineWidth = 0.8;
+                    const arm = f.r * 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(f.x - arm, f.y);
+                    ctx.lineTo(f.x + arm, f.y);
+                    ctx.moveTo(f.x, f.y - arm);
+                    ctx.lineTo(f.x, f.y + arm);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.vy += 0.14;
+                c.x += c.vx;
+                c.y += c.vy;
+                c.life -= c.decay;
+                if (c.life <= 0) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, c.life);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(c.x, c.y, c.size, c.size * 0.65);
+                ctx.restore();
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+    }
+
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -616,6 +750,7 @@
         initInlineInquiryForms();
         initQuickChatWidget();
         initFestiveModal();
+        initNewYearEffects();
     }
 
     if (document.readyState === 'loading') {
