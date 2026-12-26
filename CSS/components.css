@@ -1886,26 +1886,87 @@ html[data-theme="light"] .logo-light { display: block; }
 .brand-logo {
     position: relative;
     overflow: visible;
+    padding: 8px 0 !important;
+}
+.pt-logo-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px 4px 6px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(0, 196, 255, 0.16);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.pt-logo-stage::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -60%;
+    width: 45%;
+    height: 160%;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+    transform: skewX(-22deg);
+    pointer-events: none;
+    z-index: 2;
+    animation: ptLogoSweep 5.5s ease-in-out infinite;
+}
+.pt-logo-orbit {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(0, 196, 255, 0.48);
+    border-top-color: #f5cb69;
+    pointer-events: none;
+    z-index: 0;
+    animation: ptLogoOrbit 9s linear infinite;
 }
 .brand-logo::after {
     content: '';
     position: absolute;
     inset: 4px -6px;
-    border-radius: 14px;
-    background: radial-gradient(circle at 30% 50%, rgba(0, 196, 255, 0.24), rgba(245, 203, 105, 0.12) 55%, transparent 75%);
+    border-radius: 16px;
+    background: radial-gradient(circle at 26% 50%, rgba(0, 196, 255, 0.28), rgba(245, 203, 105, 0.14) 55%, transparent 75%);
     opacity: 0.45;
     z-index: -1;
     pointer-events: none;
     animation: ptLogoAura 4.5s ease-in-out infinite;
 }
 .brand-logo .logo-img {
+    position: relative;
+    z-index: 1;
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
-    filter: drop-shadow(0 4px 12px rgba(0, 196, 255, 0.18));
+    filter: drop-shadow(0 4px 12px rgba(0, 196, 255, 0.22));
     will-change: transform;
 }
+.brand-logo:hover .pt-logo-stage {
+    transform: translateY(-1px) scale(1.025);
+    border-color: rgba(0, 196, 255, 0.52);
+    background: rgba(0, 196, 255, 0.08);
+    box-shadow: 0 10px 28px rgba(0, 196, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
 .brand-logo:hover .logo-img {
-    transform: translateY(-1px) scale(1.05);
-    filter: drop-shadow(0 6px 18px rgba(0, 196, 255, 0.42));
+    transform: scale(1.03);
+    filter: drop-shadow(0 6px 20px rgba(0, 196, 255, 0.45));
+}
+.brand-logo:hover .pt-logo-orbit {
+    animation-duration: 3.5s;
+    border-color: rgba(245, 203, 105, 0.72);
+}
+html[data-theme="light"] .pt-logo-stage {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 119, 182, 0.2);
+    box-shadow: 0 6px 18px rgba(10, 25, 47, 0.08);
+}
+html[data-theme="light"] .pt-logo-orbit {
+    border-color: rgba(0, 119, 182, 0.35);
+    border-top-color: #c78a00;
 }
 .footer-brand-logo {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
@@ -1917,6 +1978,15 @@ html[data-theme="light"] .logo-light { display: block; }
 @keyframes ptLogoAura {
     0%, 100% { opacity: 0.35; transform: scale(0.98); }
     50% { opacity: 0.78; transform: scale(1.04); }
+}
+@keyframes ptLogoOrbit {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes ptLogoSweep {
+    0%, 62% { transform: translateX(0) skewX(-22deg); opacity: 0; }
+    70% { opacity: 1; }
+    88%, 100% { transform: translateX(460%) skewX(-22deg); opacity: 0; }
 }
 
 /* Global Interactive Card & CTA Polish across all pages */
@@ -1942,7 +2012,9 @@ html[data-theme="light"] .logo-light { display: block; }
     transform: translateY(-2px);
 }
 @media (max-width: 767.98px) {
-    .brand-logo .logo-img { height: 38px; }
+    .pt-logo-stage { padding: 3px 8px 3px 4px; border-radius: 11px; }
+    .pt-logo-orbit { width: 34px; height: 34px; margin-top: -17px; left: 4px; }
+    .brand-logo .logo-img { height: 36px; width: auto; }
     .glass-card:hover,
     .lp-card:hover { transform: translateY(-3px); }
     .lp-hero,
@@ -1952,8 +2024,11 @@ html[data-theme="light"] .logo-light { display: block; }
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .brand-logo::after { animation: none !important; }
+    .brand-logo::after,
+    .pt-logo-orbit,
+    .pt-logo-stage::before { animation: none !important; }
     .brand-logo .logo-img,
+    .pt-logo-stage,
     .glass-card,
     .lp-card { transition: none !important; }
 }
