@@ -4343,3 +4343,79 @@ html[data-theme="light"] .hero-trust-pill {
         gap: 10px !important;
     }
 }
+
+/* ── 13. 12 Elite IT & Digital Services Grid (#services) ────────────────── */
+.pt-elite-svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(12, 29, 58, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 196, 255, 0.2);
+    border-top: 3px solid var(--svc-accent, #00C4FF);
+    border-radius: 18px;
+    padding: 22px 18px 18px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+.pt-elite-svc-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--svc-accent, #00C4FF);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 196, 255, 0.14);
+}
+.pt-elite-svc-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    margin: 0 auto 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: var(--svc-accent, #00C4FF);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pt-elite-svc-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+.pt-elite-svc-card p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0 0 14px;
+}
+.pt-elite-svc-link {
+    margin-top: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--svc-accent, #f5cb69);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+.pt-elite-svc-hubs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.pt-elite-svc-hubs a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    background: rgba(0, 196, 255, 0.08);
+    border: 1px solid rgba(0, 196, 255, 0.24);
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.pt-elite-svc-hubs a:hover {
+    background: #00C4FF;
+    color: #051326;
+}
