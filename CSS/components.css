@@ -1444,15 +1444,7 @@ html[data-theme="light"] .logo-light { display: block; }
     }
 }
 
-/* Global Snowfall Canvas & Floating Festive Accents */
-.pt-snow-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999;
-}
+/* Floating Festive Accents */
 .pt-float-wa::after {
     content: '🎄';
     position: absolute;

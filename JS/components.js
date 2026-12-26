@@ -489,90 +489,6 @@
         }
     }
 
-    // ── 9. Realistic Full-Screen Canvas Snowfall Effect ──────────────────────
-    function initSnowfall() {
-        const canvas = document.getElementById('ptSnowCanvas');
-        if (!canvas || !canvas.getContext) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const ctx = canvas.getContext('2d');
-        let w = 0, h = 0;
-        const count = window.innerWidth < 768 ? 42 : 76;
-        const flakes = [];
-
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        for (let i = 0; i < count; i++) {
-            const isCrystal = i % 3 === 0;
-            flakes.push({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: isCrystal ? (4 + Math.random() * 4.5) : (1.4 + Math.random() * 3.0),
-                vy: 0.65 + Math.random() * 1.25,
-                vx: (Math.random() - 0.5) * 0.55,
-                alpha: isCrystal ? (0.45 + Math.random() * 0.4) : (0.3 + Math.random() * 0.55),
-                sway: Math.random() * Math.PI * 2,
-                rot: Math.random() * Math.PI * 2,
-                vRot: (Math.random() - 0.5) * 0.025,
-                crystal: isCrystal
-            });
-        }
-
-        function drawCrystal(x, y, r, rot, alpha) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(rot);
-            ctx.strokeStyle = `rgba(224, 242, 254, ${alpha})`;
-            ctx.lineWidth = 1.15;
-            ctx.lineCap = 'round';
-            for (let a = 0; a < 6; a++) {
-                ctx.rotate(Math.PI / 3);
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(0, -r);
-                ctx.moveTo(0, -r * 0.55);
-                ctx.lineTo(-r * 0.28, -r * 0.78);
-                ctx.moveTo(0, -r * 0.55);
-                ctx.lineTo(r * 0.28, -r * 0.78);
-                ctx.stroke();
-            }
-            ctx.restore();
-        }
-
-        function tick() {
-            ctx.clearRect(0, 0, w, h);
-            for (let i = 0; i < flakes.length; i++) {
-                const f = flakes[i];
-                f.sway += 0.016;
-                f.rot += f.vRot;
-                f.y += f.vy;
-                f.x += f.vx + Math.sin(f.sway) * 0.42;
-                if (f.y > h + 12) { f.y = -12; f.x = Math.random() * w; }
-                if (f.x > w + 12) f.x = -12;
-                if (f.x < -12) f.x = w + 12;
-
-                if (f.crystal) {
-                    drawCrystal(f.x, f.y, f.r, f.rot, f.alpha);
-                } else {
-                    const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.4);
-                    grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
-                    grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI * 2);
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                }
-            }
-            requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-    }
-
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -583,7 +499,6 @@
         initBackToTop();
         initNewsletterForm();
         initFestiveModal();
-        initSnowfall();
     }
 
     if (document.readyState === 'loading') {

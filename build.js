@@ -304,7 +304,7 @@ htmlFiles.forEach(filePath => {
     content = content.replace(/\s*<link[^>]*href=["'][^"']*CSS\/(?:globals|components|advanced|landing|core\.min)\.css["'][^>]*>\r?\n?/gi, '\n');
     content = content.replace('</head>', '    <link rel="stylesheet" href="/CSS/core.min.css">\n</head>');
     content = content.replace(/href=["']\/CSS\/index\.css["']/gi, 'href="/CSS/index.min.css"');
-    content = content.replace(/src=["']\/JS\/components\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/components.js?v=20261226b"');
+    content = content.replace(/src=["']\/JS\/components\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/components.js?v=20261226c"');
     content = content.replace(/src=["']\/JS\/main\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/main.js?v=20261226"');
 
     // 6b. Remove stray whatsapp-float outside footer component & normalize heading order + above-fold delays

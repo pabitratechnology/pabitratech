@@ -2842,21 +2842,24 @@ html[data-theme="light"] .hero-trust-pill {
 .pt-industries-cta {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     padding: 14px 28px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #00C4FF, #0284c7);
-    color: #061224;
-    font-size: 0.88rem;
+    background: linear-gradient(135deg, #00C4FF 0%, #0ea5e9 100%) !important;
+    color: #051326 !important;
+    border: 1px solid rgba(125, 211, 252, 0.85) !important;
+    font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    text-decoration: none;
-    box-shadow: 0 12px 28px rgba(0, 196, 255, 0.28);
+    text-decoration: none !important;
+    box-shadow: 0 12px 28px rgba(0, 196, 255, 0.34);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .pt-industries-cta:hover {
-    color: #061224;
+    background: linear-gradient(135deg, #38bdf8 0%, #00C4FF 100%) !important;
+    color: #051326 !important;
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(0, 196, 255, 0.42);
+    box-shadow: 0 16px 34px rgba(0, 196, 255, 0.5);
 }
 .pt-industries-pyramid {
     display: flex;
