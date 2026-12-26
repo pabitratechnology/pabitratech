@@ -2754,13 +2754,13 @@ html[data-theme="light"] .hero-trust-pill {
 }
 .pt-timeline-item {
     position: relative;
-    padding-bottom: 32px;
+    padding-bottom: 22px;
 }
 .pt-timeline-item:last-child { padding-bottom: 0; }
 .pt-timeline-dot {
     position: absolute;
     left: -34px;
-    top: 18px;
+    top: 26px;
     width: 16px;
     height: 16px;
     border-radius: 50%;
@@ -2775,34 +2775,101 @@ html[data-theme="light"] .hero-trust-pill {
     border-radius: 50%;
     background: #ffffff;
 }
+.pt-why-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.pt-why-metric-card {
+    background: rgba(15, 36, 70, 0.72);
+    border: 1px solid rgba(0, 196, 255, 0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.pt-why-metric-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 196, 255, 0.55);
+}
+.pt-why-metric-card strong {
+    display: block;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #00C4FF;
+    line-height: 1.1;
+}
+.pt-why-metric-card span {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+.pt-timeline-card {
+    background: rgba(12, 29, 58, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 196, 255, 0.2);
+    border-radius: 18px;
+    padding: 20px 22px;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.pt-timeline-card:hover {
+    transform: translateX(6px);
+    border-color: rgba(0, 196, 255, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(0, 196, 255, 0.12);
+}
+.pt-timeline-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
 .pt-timeline-hex {
-    width: 56px;
-    height: 56px;
+    width: 50px;
+    height: 50px;
     border-radius: 14px;
     background: linear-gradient(135deg, #22d3ee, #0284c7);
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.35rem;
-    margin-bottom: 12px;
-    box-shadow: 0 12px 26px rgba(14, 165, 233, 0.3);
-    transition: transform 0.25s ease;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 10px 22px rgba(14, 165, 233, 0.3);
 }
-.pt-timeline-item:hover .pt-timeline-hex {
-    transform: translateY(-3px) scale(1.05);
-}
-.pt-timeline-body h3 {
-    font-size: 1.3rem;
+.pt-timeline-num {
+    display: block;
+    font-size: 0.68rem;
     font-weight: 700;
-    color: #0ea5e9;
-    margin: 0 0 6px;
+    letter-spacing: 0.12em;
+    color: #94a3b8;
+    margin-bottom: 2px;
 }
-.pt-timeline-body p {
-    font-size: 0.92rem;
+.pt-timeline-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin: 0;
+}
+.pt-timeline-card p {
+    font-size: 0.9rem;
     line-height: 1.6;
     color: #cbd5e1;
-    margin: 0;
+    margin: 0 0 12px;
+}
+.pt-timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pt-timeline-tags span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    background: rgba(0, 196, 255, 0.1);
+    border: 1px solid rgba(0, 196, 255, 0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
 }
 
 /* ── 3. Full-Screen Industries We Serve Pyramid Pill Grid ───────────────── */
