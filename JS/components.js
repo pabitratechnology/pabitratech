@@ -424,6 +424,71 @@
         });
     }
 
+    // ── 8. Festive Special Offer Popup Modal ────────────────────────────────
+    function initFestiveModal() {
+        const overlay = document.getElementById('ptFestiveOverlay');
+        if (!overlay) return;
+
+        const closeBtn = document.getElementById('ptFestiveClose');
+        const dismissBtn = document.getElementById('ptFestiveDismissBtn');
+        const claimBtn = document.getElementById('ptFestiveClaimBtn');
+
+        function closeFestive() {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            try { sessionStorage.setItem('pt_festive_dismissed', '1'); } catch (e) { }
+        }
+
+        function openFestive() {
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeFestive);
+        if (dismissBtn) dismissBtn.addEventListener('click', closeFestive);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeFestive();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('active')) closeFestive();
+        });
+
+        if (claimBtn) {
+            claimBtn.addEventListener('click', function () {
+                closeFestive();
+                const auditOverlay = document.getElementById('auditModalOverlay');
+                const auditForm = document.getElementById('auditForm');
+                if (auditForm) {
+                    let offerInput = auditForm.querySelector('input[name="offer"]');
+                    if (!offerInput) {
+                        offerInput = document.createElement('input');
+                        offerInput.type = 'hidden';
+                        offerInput.name = 'offer';
+                        auditForm.appendChild(offerInput);
+                    }
+                    offerInput.value = 'Festive Special 30% OFF';
+                }
+                if (auditOverlay) {
+                    auditOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    window.location.href = '/contact/?offer=festive30';
+                }
+            });
+        }
+
+        let alreadyDismissed = false;
+        try { alreadyDismissed = sessionStorage.getItem('pt_festive_dismissed') === '1'; } catch (e) { }
+        if (!alreadyDismissed) {
+            setTimeout(() => {
+                const auditOpen = document.getElementById('auditModalOverlay')?.classList.contains('active');
+                if (!auditOpen) openFestive();
+            }, 2200);
+        }
+    }
+
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -433,6 +498,7 @@
         initAuditModal();
         initBackToTop();
         initNewsletterForm();
+        initFestiveModal();
     }
 
     if (document.readyState === 'loading') {
