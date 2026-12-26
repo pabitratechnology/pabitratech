@@ -2486,23 +2486,35 @@ html[data-theme="light"] .hero-trust-pill {
     box-shadow: 0 6px 18px rgba(10, 25, 47, 0.08);
 }
 
-/* ── 1. Interactive OUR SERVICES Stacked Card Deck ──────────────────────── */
-.pt-services-deck-box {
-    background: #ffffff;
-    color: #0f172a;
-    border-radius: 24px;
-    padding: 44px 40px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+/* ── 1. Full-Screen Dark-Glass OUR SERVICES Stacked Card Deck ────────────── */
+.pt-services-deck-section {
+    position: relative;
+    min-height: 86vh;
+    display: flex;
+    align-items: center;
+    padding: 72px 0;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(0, 196, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 18% 80%, rgba(168, 85, 247, 0.1), transparent 48%),
+        linear-gradient(135deg, #050d1a 0%, #0a192f 55%, #061224 100%);
+    border-top: 1px solid rgba(0, 196, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 196, 255, 0.14);
     overflow: hidden;
 }
+.pt-services-deck-box {
+    background: transparent;
+    color: #e6f0ff;
+    padding: 8px 0;
+}
 .pt-outline-heading {
-    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-size: clamp(2.8rem, 5.4vw, 4.2rem);
     font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: 0.03em;
+    line-height: 0.96;
+    letter-spacing: 0.04em;
     color: transparent;
-    -webkit-text-stroke: 1.5px #1e293b;
-    margin-bottom: 24px;
+    -webkit-text-stroke: 1.5px rgba(0, 196, 255, 0.72);
+    text-shadow: 0 0 30px rgba(0, 196, 255, 0.14);
+    margin-bottom: 26px;
     user-select: none;
 }
 .pt-deck-nav {
@@ -2517,12 +2529,12 @@ html[data-theme="light"] .hero-trust-pill {
     text-align: left;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     border-left: 3px solid transparent;
-    padding: 13px 14px;
-    font-size: 1.02rem;
+    padding: 14px 16px;
+    font-size: 1.04rem;
     font-weight: 600;
-    color: #334155;
+    color: #cbd5e1;
     cursor: pointer;
     transition: all 0.25s ease;
 }
@@ -2533,10 +2545,10 @@ html[data-theme="light"] .hero-trust-pill {
 }
 .pt-deck-tab:hover,
 .pt-deck-tab.active {
-    color: #0284c7;
+    color: #00C4FF;
     font-weight: 700;
-    border-left-color: #0284c7;
-    background: linear-gradient(90deg, rgba(2, 132, 199, 0.06), transparent);
+    border-left-color: #00C4FF;
+    background: linear-gradient(90deg, rgba(0, 196, 255, 0.1), transparent);
 }
 .pt-deck-tab.active i,
 .pt-deck-tab:hover i {
@@ -2545,7 +2557,7 @@ html[data-theme="light"] .hero-trust-pill {
 }
 .pt-deck-stage {
     position: relative;
-    min-height: 390px;
+    min-height: 410px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2554,13 +2566,15 @@ html[data-theme="light"] .hero-trust-pill {
 .pt-deck-card {
     position: absolute;
     width: 100%;
-    max-width: 340px;
-    background: #ffffff;
-    border: 5px solid var(--deck-accent, #00C4FF);
+    max-width: 356px;
+    background: rgba(12, 29, 58, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2.5px solid var(--deck-accent, #00C4FF);
     border-radius: 22px;
-    padding: 20px 20px 24px;
+    padding: 20px 20px 26px;
     text-align: center;
-    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 196, 255, 0.14);
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
     cursor: pointer;
     will-change: transform;
@@ -2569,7 +2583,7 @@ html[data-theme="light"] .hero-trust-pill {
     z-index: 10;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     opacity: 1;
-    box-shadow: 0 28px 65px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 196, 255, 0.25);
 }
 .pt-deck-card.is-pos-1 { z-index: 7; transform: translate3d(26px, 8px, 0) rotate(7deg) scale(0.95); opacity: 0.96; }
 .pt-deck-card.is-pos-2 { z-index: 6; transform: translate3d(-26px, 10px, 0) rotate(-7deg) scale(0.94); opacity: 0.94; }
@@ -2588,23 +2602,23 @@ html[data-theme="light"] .hero-trust-pill {
     box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.16);
 }
 .pt-deck-card h3 {
-    font-size: 1.25rem;
+    font-size: 1.28rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0 0 8px;
 }
 .pt-deck-card p {
-    font-size: 0.86rem;
-    line-height: 1.55;
-    color: #475569;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    color: #bfd1ea;
     margin: 0 0 14px;
 }
 .pt-deck-link {
     display: inline-flex;
     align-items: center;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
-    color: #0284c7;
+    color: #38bdf8;
     text-decoration: none;
 }
 .pt-deck-link:hover { text-decoration: underline; }
@@ -2791,28 +2805,37 @@ html[data-theme="light"] .hero-trust-pill {
     margin: 0;
 }
 
-/* ── 3. Industries We Serve Pyramid Pill Grid ───────────────────────────── */
+/* ── 3. Full-Screen Industries We Serve Pyramid Pill Grid ───────────────── */
 .pt-industries-section {
     position: relative;
-    padding: 84px 0 !important;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    padding: 88px 0 !important;
     background:
-        linear-gradient(135deg, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
-        linear-gradient(45deg, rgba(226, 232, 240, 0.35) 1px, transparent 1px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    background-size: 64px 64px, 64px 64px, 100% 100%;
-    color: #0f172a;
+        linear-gradient(135deg, rgba(0, 196, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(0, 196, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 72% 48%, rgba(0, 196, 255, 0.12), transparent 55%),
+        linear-gradient(180deg, #061224 0%, #0a192f 100%);
+    background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+    border-top: 1px solid rgba(0, 196, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 196, 255, 0.14);
+    color: #e6f0ff;
     overflow: hidden;
 }
 .pt-industries-title {
-    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-size: clamp(2.1rem, 3.8vw, 2.9rem);
     font-weight: 800;
-    color: #0f172a;
+    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 16px;
 }
 .pt-industries-copy {
     font-size: 1rem;
-    line-height: 1.7;
-    color: #475569;
+    line-height: 1.72;
+    color: #bfd1ea;
     margin-bottom: 28px;
     max-width: 44ch;
 }
@@ -2821,19 +2844,19 @@ html[data-theme="light"] .hero-trust-pill {
     align-items: center;
     padding: 14px 28px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #064e8c, #033362);
-    color: #ffffff;
+    background: linear-gradient(135deg, #00C4FF, #0284c7);
+    color: #061224;
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-decoration: none;
-    box-shadow: 0 12px 26px rgba(3, 51, 98, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 196, 255, 0.28);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .pt-industries-cta:hover {
-    color: #ffffff;
+    color: #061224;
     transform: translateY(-2px);
-    box-shadow: 0 16px 32px rgba(3, 51, 98, 0.34);
+    box-shadow: 0 16px 34px rgba(0, 196, 255, 0.42);
 }
 .pt-industries-pyramid {
     display: flex;
@@ -2851,23 +2874,26 @@ html[data-theme="light"] .hero-trust-pill {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 6px 20px 6px 6px;
+    padding: 7px 20px 7px 7px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #eff6ff 0%, #93c5fd 100%);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    color: #0f172a;
+    background: rgba(15, 36, 70, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 196, 255, 0.32);
+    color: #e6f0ff;
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     animation: ptIndFloat 4.8s ease-in-out infinite;
     animation-delay: var(--float-delay, 0s);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .pt-ind-pill:hover {
-    color: #033362;
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 16px 28px rgba(3, 51, 98, 0.16);
+    color: #ffffff;
+    border-color: #00C4FF;
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 30px rgba(0, 196, 255, 0.25);
 }
 .pt-ind-avatar {
     width: 38px;
