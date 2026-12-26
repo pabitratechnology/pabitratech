@@ -412,8 +412,8 @@
 }
 .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
 
-/* Body padding for fixed single-row navbar (~74px) */
-body { padding-top: 74px; }
+/* Body padding for fixed header (top-bar ~40px + navbar ~70px) */
+body { padding-top: 110px; }
 @media (max-width: 991.98px) { body { padding-top: 72px; } }
 
 /* ===== RESPONSIVE ===== */
@@ -1447,7 +1447,7 @@ html[data-theme="light"] .logo-light { display: block; }
 /* Floating Festive Accents & Top Santa Sky Runner (below fixed navbar) */
 .pt-santa-sky-runner {
     position: fixed;
-    top: 78px;
+    top: 116px;
     right: 0;
     width: 280px;
     z-index: 1020;

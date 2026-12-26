@@ -202,6 +202,83 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 
 <header class="site-header" id="siteHeader">
 
+    <!-- ====== ULTRA TOP BAR ====== -->
+    <div class="ultra-top-bar" id="ultraTopBar">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center justify-content-between top-bar-inner">
+
+                <!-- LEFT: Contact details -->
+                <div class="top-bar-left d-flex align-items-center gap-3">
+                    <a href="tel:+918926256472" class="tbl-item dynamic-phone-link">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="dynamic-phone-text">+91 8926256472</span>
+                    </a>
+                    <span class="tbl-sep d-none d-md-inline">|</span>
+                    <a href="mailto:infopabitratechnology@gmail.com" class="tbl-item d-none d-md-flex">
+                        <i class="fas fa-envelope"></i>
+                        <span>infopabitratechnology@gmail.com</span>
+                    </a>
+                    <span class="tbl-sep d-none d-lg-inline">|</span>
+                    <span class="tbl-item d-none d-lg-flex">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bhubaneswar, Odisha, India</span>
+                    </span>
+
+                </div>
+
+                <!-- RIGHT: Social + Country + Audit CTA -->
+                <div class="top-bar-right d-flex align-items-center gap-2">
+
+                    <!-- Social Icons -->
+                    <div class="tb-socials d-none d-sm-flex align-items-center gap-1">
+                        <a href="https://www.facebook.com/pabitra.technology.2025" class="tb-social facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/pabitratechnology/" class="tb-social instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/pabitra-technology/" class="tb-social linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/PabitraTech2025" class="tb-social twitter" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/918926256472" class="tb-social tb-wa" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+                    <span class="tbl-sep d-none d-sm-inline">|</span>
+
+                    <!-- Country Selector -->
+                    <div class="country-selector" id="countrySel">
+                        <button class="country-btn" id="countryBtn" type="button" aria-label="Select Country">
+                            <span class="flag-icon">🇮🇳</span>
+                            <span class="country-code d-none d-md-inline">IN</span>
+                            <i class="fas fa-chevron-down caret ms-1"></i>
+                        </button>
+                        <div class="country-dropdown" id="countryDropdown">
+                            <a href="#" class="country-opt active" data-flag="🇮🇳" data-code="IN" data-phone="+91" data-fullphone="+91 8926256472">🇮🇳 India (+91)</a>
+                            <a href="#" class="country-opt" data-flag="🇺🇸" data-code="US" data-phone="+1" data-fullphone="+1 (650) 489-6370">🇺🇸 United States (+1)</a>
+                            <a href="#" class="country-opt" data-flag="🇬🇧" data-code="GB" data-phone="+44" data-fullphone="+44 20 7946 0192">🇬🇧 United Kingdom (+44)</a>
+                            <a href="#" class="country-opt" data-flag="🇦🇪" data-code="AE" data-phone="+971" data-fullphone="+971 4 312 9000">🇦🇪 UAE (+971)</a>
+                            <a href="#" class="country-opt" data-flag="🇦🇺" data-code="AU" data-phone="+61" data-fullphone="+61 2 9382 1111">🇦🇺 Australia (+61)</a>
+                            <a href="#" class="country-opt" data-flag="🇸🇬" data-code="SG" data-phone="+65" data-fullphone="+65 6789 0123">🇸🇬 Singapore (+65)</a>
+                            <a href="#" class="country-opt" data-flag="🇨🇦" data-code="CA" data-phone="+1" data-fullphone="+1 (416) 555-0199">🇨🇦 Canada (+1)</a>
+                            <a href="#" class="country-opt" data-flag="🇩🇪" data-code="DE" data-phone="+49" data-fullphone="+49 30 8973 8921">🇩🇪 Germany (+49)</a>
+                            <a href="#" class="country-opt" data-flag="🇸🇦" data-code="SA" data-phone="+966" data-fullphone="+966 11 405 8920">🇸🇦 Saudi Arabia (+966)</a>
+                            <div class="country-dd-footer">
+                                <a href="/locations/" class="country-dd-loc-link">
+                                    <i class="fas fa-globe-asia"></i>
+                                    <span>View All Global Locations</span>
+                                    <i class="fas fa-arrow-right ms-auto"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Free Audit CTA -->
+                    <button class="tb-audit-btn" id="openAuditModal" type="button" aria-label="Request Free Website Audit">
+                        <i class="fas fa-search-plus me-1"></i>
+                        <span class="d-none d-lg-inline">Free Website Audit</span>
+                        <span class="d-inline d-lg-none">Audit</span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ====== MAIN NAVBAR ====== -->
     <nav class="main-navbar navbar navbar-expand-xl" id="mainNavbar">
         <div class="container-xl">
@@ -464,18 +541,6 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     <!-- Portfolio -->
                     <li class="nav-item">
                         <a class="nav-link-custom" href="/portfolio/">Portfolio</a>
-                    </li>
-
-                    <!-- Blog -->
-                    <li class="nav-item">
-                        <a class="nav-link-custom" href="/blog/">Blog</a>
-                    </li>
-
-                    <!-- Careers -->
-                    <li class="nav-item">
-                        <a class="nav-link-custom" href="/careers/">
-                            Careers <span class="hiring-badge">Hiring</span>
-                        </a>
                     </li>
 
                     <!-- More Pages -->
