@@ -508,6 +508,38 @@ htmlFiles.forEach(filePath => {
             /<meta[^>]*property=["']og:url["'][^>]*>/gi,
             `<meta property="og:url" content="${cleanUrl}">`
         );
+
+        // 7f. Ensure complete Open Graph, Twitter Card & JSON-LD SEO tags on every page
+        const titleMatch = content.match(/<title>([\s\S]*?)<\/title>/i);
+        const descMatch = content.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i);
+        const escAttr = (s) => String(s || '').replace(/"/g, '&quot;').trim();
+        const seoTitle = escAttr(titleMatch ? titleMatch[1] : 'Pabitra Technology');
+        const seoDesc = escAttr(descMatch ? descMatch[1] : 'Pabitra Technology — Premier Software, Web Development & Digital Marketing Company in Bhubaneswar, Odisha.');
+        const seoAdditions = [];
+        if (!/<meta[^>]*property=["']og:type["']/i.test(content)) seoAdditions.push('    <meta property="og:type" content="website">');
+        if (!/<meta[^>]*property=["']og:site_name["']/i.test(content)) seoAdditions.push('    <meta property="og:site_name" content="Pabitra Technology">');
+        if (!/<meta[^>]*property=["']og:title["']/i.test(content)) seoAdditions.push(`    <meta property="og:title" content="${seoTitle}">`);
+        if (!/<meta[^>]*property=["']og:description["']/i.test(content)) seoAdditions.push(`    <meta property="og:description" content="${seoDesc}">`);
+        if (!/<meta[^>]*property=["']og:url["']/i.test(content)) seoAdditions.push(`    <meta property="og:url" content="${cleanUrl}">`);
+        if (!/<meta[^>]*property=["']og:image["']/i.test(content)) seoAdditions.push('    <meta property="og:image" content="https://pabitratechnology.com/images/pabitra1.webp">');
+        if (!/<meta[^>]*name=["']twitter:card["']/i.test(content)) seoAdditions.push('    <meta name="twitter:card" content="summary_large_image">');
+        if (!/<meta[^>]*name=["']twitter:title["']/i.test(content)) seoAdditions.push(`    <meta name="twitter:title" content="${seoTitle}">`);
+        if (!/<meta[^>]*name=["']twitter:description["']/i.test(content)) seoAdditions.push(`    <meta name="twitter:description" content="${seoDesc}">`);
+        if (!/<meta[^>]*name=["']twitter:image["']/i.test(content)) seoAdditions.push('    <meta name="twitter:image" content="https://pabitratechnology.com/images/pabitra1.webp">');
+        if (!/application\/ld\+json/i.test(content)) {
+            const ld = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: titleMatch ? titleMatch[1].trim() : 'Pabitra Technology',
+                description: descMatch ? descMatch[1].trim() : seoDesc,
+                url: cleanUrl,
+                publisher: { '@type': 'Organization', name: 'Pabitra Technology', url: 'https://pabitratechnology.com/' }
+            });
+            seoAdditions.push(`    <script type="application/ld+json">${ld}</script>`);
+        }
+        if (seoAdditions.length > 0) {
+            content = content.replace('</head>', `${seoAdditions.join('\n')}\n</head>`);
+        }
     }
 
     // Write back to /html/<file>
@@ -527,6 +559,28 @@ htmlFiles.forEach(filePath => {
         }
     }
 });
+
+// 9. Auto-sync sitemap.xml with all live clean-URL pages in FILE_MAP
+const SITEMAP_PATH = path.join(__dirname, 'sitemap.xml');
+if (fs.existsSync(SITEMAP_PATH)) {
+    let sm = fs.readFileSync(SITEMAP_PATH, 'utf8');
+    const nowIso = new Date().toISOString().replace(/\.\d+Z$/, '+00:00');
+    let smAdded = 0;
+    Object.values(FILE_MAP).forEach(targetRel => {
+        if (!targetRel || targetRel === '404.html') return;
+        const cleanPath = targetRel === 'index.html' ? '' : targetRel.replace(/index\.html$/, '');
+        const loc = `https://pabitratechnology.com/${cleanPath}`;
+        if (!sm.includes(`<loc>${loc}</loc>`)) {
+            const prio = cleanPath === '' ? '1.00' : (cleanPath.startsWith('services/') ? '0.90' : '0.80');
+            sm = sm.replace('</urlset>', `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${nowIso}</lastmod>\n    <priority>${prio}</priority>\n  </url>\n</urlset>`);
+            smAdded++;
+        }
+    });
+    if (smAdded > 0) {
+        fs.writeFileSync(SITEMAP_PATH, sm, 'utf8');
+        console.log(`✅ Added ${smAdded} missing URLs to sitemap.xml.`);
+    }
+}
 
 console.log(`✅ Updated ${sourceUpdated} source files in /html/`);
 console.log(`✅ Synced ${distSynced} generated clean-URL pages.`);
