@@ -393,6 +393,25 @@ htmlFiles.forEach(filePath => {
         );
     }
 
+    // 7d. Normalize <link rel="canonical"> and <meta property="og:url"> to clean URLs for Bing/Google indexing
+    const targetRel = FILE_MAP[fileName];
+    if (targetRel && targetRel !== '404.html') {
+        const cleanPath = targetRel === 'index.html' ? '' : targetRel.replace(/index\.html$/, '');
+        const cleanUrl = `https://pabitratechnology.com/${cleanPath}`;
+        if (/<link[^>]*rel=["']canonical["'][^>]*>/i.test(content)) {
+            content = content.replace(
+                /<link[^>]*rel=["']canonical["'][^>]*>/gi,
+                `<link rel="canonical" href="${cleanUrl}">`
+            );
+        } else {
+            content = content.replace('</head>', `    <link rel="canonical" href="${cleanUrl}">\n</head>`);
+        }
+        content = content.replace(
+            /<meta[^>]*property=["']og:url["'][^>]*>/gi,
+            `<meta property="og:url" content="${cleanUrl}">`
+        );
+    }
+
     // Write back to /html/<file>
     if (content !== originalContent) {
         fs.writeFileSync(filePath, content, 'utf8');
@@ -400,7 +419,6 @@ htmlFiles.forEach(filePath => {
     }
 
     // 8. Sync to clean-URL output path
-    const targetRel = FILE_MAP[fileName];
     if (targetRel) {
         const targetPath = path.join(__dirname, targetRel);
         fs.mkdirSync(path.dirname(targetPath), { recursive: true });
