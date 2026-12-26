@@ -298,6 +298,16 @@ htmlFiles.forEach(filePath => {
     content = content.replace(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/gi, DELAYED_ANALYTICS_SNIPPET);
     content = content.replace(/<!-- Google tag \(gtag\.js\) -->[\s\S]*?gtag\('config',\s*'G-CBBZ137X7N'\);\s*<\/script>/gi, '');
 
+    // Normalize favicon set across all pages with crisp PT monogram icons
+    content = content.replace(/\s*<link[^>]*rel=["'](?:shortcut\s+icon|icon|apple-touch-icon)["'][^>]*>\r?\n?/gi, '\n');
+    content = content.replace(
+        '</head>',
+        '    <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' +
+        '    <link rel="icon" href="/images/favicon-48x48.png" sizes="48x48" type="image/png">\n' +
+        '    <link rel="icon" href="/favicon.ico" sizes="any">\n' +
+        '    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">\n</head>'
+    );
+
     // Remove unused Google Fonts preconnects (Sora is self-hosted) and defer FontAwesome CSS
     content = content.replace(/\s*<link[^>]*rel=["']preconnect["'][^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\r?\n?/gi, '\n');
     content = content.replace(/<link[^>]*href=["'][^"']*font-awesome[^"']*all\.min\.css["'][^>]*>/gi, tag => makeNonBlockingLink(tag));
