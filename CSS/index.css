@@ -4299,6 +4299,10 @@ html[data-theme="light"] .hero-trust-pill {
     font-size: 1.1rem;
     flex-shrink: 0;
 }
+.pt-cta-channel > div {
+    min-width: 0;
+    flex: 1;
+}
 .pt-cta-channel strong {
     display: block;
     font-size: 0.88rem;
@@ -4308,7 +4312,34 @@ html[data-theme="light"] .hero-trust-pill {
     display: block;
     font-size: 0.74rem;
     color: #94a3b8;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 @media (max-width: 767.98px) {
-    .pt-cta-pro-card { padding: 26px 20px; }
+    .pt-cta-pro-card { padding: 24px 16px; }
+    .pt-cta-connect-box { padding: 14px 12px; }
+    .pt-industries-pyramid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .pt-ind-row { display: contents; }
+    .pt-ind-pill {
+        padding: 5px 14px 5px 5px;
+        font-size: 0.78rem;
+        gap: 8px;
+    }
+    .pt-ind-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+}
+@media (max-width: 575.98px) {
+    .agent-node {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
 }

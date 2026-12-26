@@ -1480,12 +1480,20 @@ html[data-theme="light"] .logo-light { display: block; }
 .pt-float-wa::after {
     content: '🎄';
     position: absolute;
-    bottom: -4px;
-    left: -5px;
-    font-size: 0.95rem;
+    bottom: -2px;
+    left: -2px;
+    font-size: 0.82rem;
     line-height: 1;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     pointer-events: none;
+}
+@media (max-width: 767.98px) {
+    .pt-floating-actions {
+        right: 10px !important;
+        bottom: 12px !important;
+        transform: scale(0.84);
+        transform-origin: bottom right;
+    }
 }
 
 /* ================================================================
