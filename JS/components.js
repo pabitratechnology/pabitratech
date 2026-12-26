@@ -549,11 +549,15 @@
         const claimBtn = document.getElementById('ptFestiveClaimBtn');
         const giftBtn = document.getElementById('ptGiftBtn');
 
-        function closeFestive() {
+        function closeFestive(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
             overlay.classList.remove('active');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
-            try { sessionStorage.setItem('pt_festive_dismissed', '1'); } catch (e) { }
+            try { sessionStorage.setItem('pt_festive_dismissed', '1'); } catch (err) { }
         }
 
         function openFestive() {
@@ -572,11 +576,24 @@
             });
         }
 
-        if (closeBtn) closeBtn.addEventListener('click', closeFestive);
-        if (dismissBtn) dismissBtn.addEventListener('click', closeFestive);
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeFestive);
+            closeBtn.addEventListener('touchend', closeFestive, { passive: false });
+        }
+        if (dismissBtn) {
+            dismissBtn.addEventListener('click', closeFestive);
+            dismissBtn.addEventListener('touchend', closeFestive, { passive: false });
+        }
         overlay.addEventListener('click', function (e) {
-            if (e.target === overlay) closeFestive();
+            if (e.target === overlay || e.target.closest('#ptFestiveClose, #ptFestiveDismissBtn')) {
+                closeFestive(e);
+            }
         });
+        overlay.addEventListener('touchend', function (e) {
+            if (e.target === overlay || e.target.closest('#ptFestiveClose, #ptFestiveDismissBtn')) {
+                closeFestive(e);
+            }
+        }, { passive: false });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && overlay.classList.contains('active')) closeFestive();
         });
@@ -705,7 +722,7 @@
             card.innerHTML =
                 '<div class="d-flex align-items-center justify-content-between gap-2 mb-2">' +
                     '<span class="badge rounded-pill" style="background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;font-weight:800;">🎁 ' + offer.badge + '</span>' +
-                    '<button type="button" class="btn-close btn-close-white btn-sm" aria-label="Close offer"></button>' +
+                    '<button type="button" class="pt-gift-offer-close btn-close btn-close-white" style="padding:8px;touch-action:manipulation;" aria-label="Close offer"></button>' +
                 '</div>' +
                 '<h4 class="h6 fw-bold text-white mb-1">' + offer.title + '</h4>' +
                 '<p class="small text-muted-light mb-2">' + offer.desc + '</p>' +
@@ -713,7 +730,13 @@
                     '<code class="small text-warning fw-bold">' + offer.code + '</code>' +
                     '<a href="/contact/?offer=' + encodeURIComponent(offer.code) + '" class="btn btn-cta-accent btn-sm px-3">Claim Offer →</a>' +
                 '</div>';
-            card.querySelector('.btn-close').addEventListener('click', function () { card.remove(); });
+            const offerClose = card.querySelector('.pt-gift-offer-close');
+            const removeOffer = function (e) {
+                if (e) e.preventDefault();
+                card.remove();
+            };
+            offerClose.addEventListener('click', removeOffer);
+            offerClose.addEventListener('touchend', removeOffer, { passive: false });
             giftLayer.appendChild(card);
         }
 
