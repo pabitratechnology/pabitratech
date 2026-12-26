@@ -1422,25 +1422,109 @@ html[data-theme="light"] .logo-light { display: block; }
         grid-template-columns: 1fr;
     }
     .pt-festive-left {
-        padding: 26px 22px 20px;
+        padding: 24px 20px 18px;
     }
     .pt-festive-right {
-        min-height: 310px;
+        min-height: 250px;
         padding-top: 10px;
     }
     .pt-tag-rig {
-        padding-top: 44px;
+        padding-top: 32px;
     }
     .pt-tag-card {
-        width: 210px;
+        width: 195px;
     }
     .pt-tag-percent {
-        font-size: 3.4rem;
+        font-size: 3rem;
     }
 }
-@media (max-width: 480px) {
+@media (max-width: 575.98px) {
+    .pt-festive-overlay {
+        padding: 12px;
+    }
+    .pt-festive-modal {
+        max-width: 356px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 18px !important;
+    }
+    .pt-festive-close {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+    .pt-festive-left {
+        padding: 16px 15px 14px;
+    }
+    .pt-festive-brand-pill {
+        padding: 4px 10px 4px 5px;
+        margin-bottom: 10px;
+    }
+    .pt-festive-brand-pill img {
+        width: 24px;
+        height: 24px;
+    }
+    .pt-festive-eyebrow {
+        font-size: 0.64rem;
+        margin-bottom: 4px;
+    }
+    .pt-festive-title {
+        font-size: 1.28rem;
+        line-height: 1.18;
+        margin-bottom: 6px;
+    }
+    .pt-festive-desc {
+        font-size: 0.78rem;
+        line-height: 1.42;
+        margin-bottom: 10px;
+    }
     .pt-festive-services {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+    .pt-festive-service-pill {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+        border-radius: 8px;
+    }
+    .pt-festive-actions {
+        gap: 8px;
+    }
+    .pt-festive-cta,
+    .pt-festive-dismiss {
+        padding: 9px 12px;
+        font-size: 0.78rem;
+    }
+    .pt-festive-note {
+        font-size: 0.66rem;
+        margin-top: 8px;
+    }
+    .pt-festive-right {
+        min-height: 148px;
+        padding: 12px 12px 10px;
+    }
+    .pt-tag-rig {
+        padding-top: 10px;
+    }
+    .pt-tag-card {
+        width: 166px;
+        padding: 10px 10px;
+    }
+    .pt-tag-percent {
+        font-size: 2.2rem;
+    }
+    .pt-tree-left,
+    .pt-tree-right {
+        width: 44px;
+    }
+    .pt-festive-signoff {
+        margin-top: 8px;
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
     }
 }
 
