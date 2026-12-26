@@ -2898,3 +2898,38 @@ html[data-theme="light"] .hero-trust-pill {
         max-width: 290px;
     }
 }
+
+/* Santa Sleigh Glide Animation */
+.pt-santa-sleigh-wrap {
+    position: absolute;
+    top: 24px;
+    right: -340px;
+    width: 310px;
+    z-index: 1;
+    pointer-events: none;
+    animation: ptSleighFly 18s linear infinite;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+.pt-santa-sleigh-svg {
+    width: 100%;
+    height: auto;
+    animation: ptSleighBob 2.4s ease-in-out infinite;
+}
+@keyframes ptSleighFly {
+    0% { transform: translateX(0); opacity: 0; }
+    6% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { transform: translateX(calc(-100vw - 380px)); opacity: 0; }
+}
+@keyframes ptSleighBob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-7px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pt-santa-sleigh-wrap,
+    .pt-santa-sleigh-svg,
+    .pt-spin-svg,
+    .pt-ind-pill {
+        animation: none !important;
+    }
+}

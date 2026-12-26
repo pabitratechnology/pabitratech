@@ -489,6 +489,56 @@
         }
     }
 
+    // ── 9. Lightweight Canvas Snowfall Effect ────────────────────────────────
+    function initSnowfall() {
+        const canvas = document.getElementById('ptSnowCanvas');
+        if (!canvas || !canvas.getContext) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const count = window.innerWidth < 768 ? 24 : 42;
+        const flakes = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        for (let i = 0; i < count; i++) {
+            flakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 1.2 + Math.random() * 2.6,
+                vy: 0.45 + Math.random() * 0.95,
+                vx: (Math.random() - 0.5) * 0.45,
+                alpha: 0.25 + Math.random() * 0.55,
+                sway: Math.random() * Math.PI * 2
+            });
+        }
+
+        function tick() {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.sway += 0.015;
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(f.sway) * 0.3;
+                if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+                if (f.x > w + 6) f.x = -6;
+                if (f.x < -6) f.x = w + 6;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -499,6 +549,7 @@
         initBackToTop();
         initNewsletterForm();
         initFestiveModal();
+        initSnowfall();
     }
 
     if (document.readyState === 'loading') {

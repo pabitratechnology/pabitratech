@@ -1869,6 +1869,55 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         <section id="why-choose-us" class="why-choose-us-section pt-why-timeline-section">
             <div class="pt-why-ambient" aria-hidden="true">
                 <span class="pt-why-orb"></span>
+                <div class="pt-santa-sleigh-wrap">
+                    <svg class="pt-santa-sleigh-svg" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Gold Sparkle Trail -->
+                        <circle cx="14" cy="54" r="2.2" fill="#fde68a" opacity="0.65"/>
+                        <circle cx="28" cy="58" r="1.6" fill="#f5cb69" opacity="0.8"/>
+                        <circle cx="42" cy="51" r="2.4" fill="#fde68a" opacity="0.9"/>
+                        <circle cx="56" cy="56" r="1.8" fill="#f5cb69" opacity="0.75"/>
+                        <circle cx="68" cy="48" r="2" fill="#fde68a" opacity="0.85"/>
+                        <!-- Sleigh -->
+                        <path d="M74 64 H132 C142 64 148 56 146 48" stroke="#f5cb69" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M84 64 L88 55 M120 64 L118 55" stroke="#f5cb69" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M76 42 C76 54 86 57 104 57 C124 57 134 50 136 40 L122 40 C118 46 108 46 98 42 Z" fill="#dc2626" stroke="#f5cb69" stroke-width="1.5"/>
+                        <!-- Gift Sack -->
+                        <circle cx="92" cy="36" r="9" fill="#15803d"/>
+                        <rect x="86" y="29" width="7" height="7" rx="1" fill="#eab308"/>
+                        <!-- Santa -->
+                        <circle cx="110" cy="35" r="7.5" fill="#dc2626"/>
+                        <circle cx="110" cy="24" r="5" fill="#fed7aa"/>
+                        <path d="M105 23 C106 16 114 16 115 23 Z" fill="#dc2626"/>
+                        <circle cx="116" cy="18" r="2" fill="#ffffff"/>
+                        <path d="M106 26 C108 31 112 31 114 26" fill="#ffffff"/>
+                        <!-- Reins -->
+                        <path d="M116 33 Q155 42 276 44" stroke="#f5cb69" stroke-width="1.2" opacity="0.85"/>
+                        <!-- Reindeer 1 -->
+                        <g transform="translate(158,30)">
+                            <ellipse cx="16" cy="22" rx="11" ry="6" fill="#92400e"/>
+                            <path d="M24 19 L28 10 L33 11 L30 18 Z" fill="#92400e"/>
+                            <circle cx="33" cy="11" r="1.6" fill="#ef4444"/>
+                            <path d="M27 10 L25 3 M27 6 L30 4 M29 10 L31 3" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
+                            <path d="M9 27 L6 36 M13 27 L12 36 M21 27 L24 36 M24 27 L28 35" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Reindeer 2 -->
+                        <g transform="translate(206,27)">
+                            <ellipse cx="16" cy="22" rx="11" ry="6" fill="#a16207"/>
+                            <path d="M24 19 L28 10 L33 11 L30 18 Z" fill="#a16207"/>
+                            <circle cx="33" cy="11" r="1.6" fill="#fbbf24"/>
+                            <path d="M27 10 L25 3 M27 6 L30 4 M29 10 L31 3" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
+                            <path d="M9 27 L6 36 M13 27 L12 36 M21 27 L24 36 M24 27 L28 35" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Reindeer 3 (Rudolph) -->
+                        <g transform="translate(254,24)">
+                            <ellipse cx="16" cy="22" rx="11" ry="6" fill="#92400e"/>
+                            <path d="M24 19 L28 10 L33 11 L30 18 Z" fill="#92400e"/>
+                            <circle cx="34" cy="11" r="2.2" fill="#ef4444"/>
+                            <path d="M27 10 L25 3 M27 6 L30 4 M29 10 L31 3" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round"/>
+                            <path d="M9 27 L6 36 M13 27 L12 36 M21 27 L24 36 M24 27 L28 35" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
                 <span class="pt-why-flake" style="top:16%;left:22%;">&#10052;</span>
                 <span class="pt-why-flake" style="top:38%;left:8%;animation-delay:0.8s;">&#10022;</span>
                 <span class="pt-why-flake" style="top:64%;left:44%;animation-delay:1.5s;">&#10052;</span>
@@ -4568,6 +4617,9 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
     </a>
 </div>
 
+<!-- Global Festive Snowfall Canvas -->
+<canvas id="ptSnowCanvas" class="pt-snow-canvas" aria-hidden="true"></canvas>
+
 <!-- Festive Special Offer Modal (Christmas & New Year) -->
 <div class="pt-festive-overlay" id="ptFestiveOverlay" role="dialog" aria-modal="true"
     aria-labelledby="ptFestiveTitle" aria-hidden="true">
@@ -4588,7 +4640,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                 </div>
 
                 <div class="pt-festive-eyebrow">
-                    <span class="pt-festive-star">&#10022;</span> CHRISTMAS &amp; NEW YEAR SPECIAL OFFER
+                    <span class="pt-festive-star">&#10022;</span> NEW YEAR 2027 &amp; FESTIVE SPECIAL OFFER
                 </div>
 
                 <h2 class="pt-festive-title" id="ptFestiveTitle">
@@ -4668,7 +4720,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
                     <circle cx="25" cy="83" r="2.3" fill="#e04f6d"/>
                 </svg>
 
-                <div class="pt-festive-signoff">HAPPY HOLIDAYS FROM PABITRA TECHNOLOGY</div>
+                <div class="pt-festive-signoff">HAPPY NEW YEAR 2027 FROM PABITRA TECHNOLOGY</div>
             </div>
         </div>
     </div>
