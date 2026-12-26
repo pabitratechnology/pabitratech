@@ -315,7 +315,7 @@ module.exports = [
     projects: [
       { title: 'Our Dream Trip & The Royal Journey', client: 'Indian Travel & Holiday Brands', result: 'Search & social lead generation funnels', link: 'https://www.ourdreamtrip.com/', img: '/images/seo.webp' },
       { title: 'Coolnut India', client: 'Coolnut India — D2C Consumer Brand', result: 'Digital storefront & brand marketing', link: 'https://coolnutindia.com/', img: '/images/ppc.webp' },
-      { title: 'Job4Odisha Web & App Launch', client: 'Job4Odisha — Regional Employment Platform', result: 'Portal & Google Play app growth', link: 'https://job4odisha.com/', appLink: 'https://play.google.com/store/apps/details?id=com.job4odisha.app', img: '/images/360.webp' }
+      { title: 'Odisha Cabs & Bhubaneswar Cab', client: 'Regional Mobility & Fleet Platforms', result: 'Local SEO & direct booking growth', link: 'https://www.odishacabs.com/', img: '/images/360.webp' }
     ],
     pricing: [
       { tier: 'National Technical & Content SEO', price: 'Starting from ₹20,000 / mo', desc: 'Technical fixes, Schema, keyword architecture, content production, and monthly reporting.' },

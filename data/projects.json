@@ -1,12 +1,4 @@
 {
-  "flagshipPlatform": {
-    "name": "Job4Odisha",
-    "type": "Web Platform & Android Mobile Application",
-    "webUrl": "https://job4odisha.com/",
-    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.job4odisha.app",
-    "summary": "Regional employment portal and Android mobile application built by Pabitra Technology, connecting job seekers and employers across Odisha.",
-    "tags": ["Web Platform", "Android App", "Job Portal"]
-  },
   "clients": [
     { "name": "The Royal Journey", "url": "https://www.theroyaljourney.in/", "category": "Travel & Tourism", "services": ["Web Development", "Digital Marketing"] },
     { "name": "Odisha Holiday Planners", "url": "https://www.odishaholidayplanners.com/", "category": "Travel & Tourism", "services": ["Web Development", "SEO & Marketing"] },

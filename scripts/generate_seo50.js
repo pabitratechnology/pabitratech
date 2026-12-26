@@ -31,7 +31,7 @@ const CAT_PROFILES = {
       ['Full SaaS / Enterprise Build', '₹2,20,000+', 'Multi-tenant cloud software with billing and dedicated SLA.']
     ],
     proof: [
-      ['Job4Odisha (Web + Android App)', 'https://job4odisha.com/', 'Regional job portal & Google Play Android app built by our team.', 'https://play.google.com/store/apps/details?id=com.job4odisha.app'],
+      ['Odisha Tour Travels', 'https://www.odishatourtravels.com/', 'Custom travel booking platform and integrated inquiry workflow.'],
       ['Travel & Hotel CRM Suite', '/services/crm/', 'Proprietary CRM for tour operators, hotels, and cab fleet dispatch.'],
       ['Pabitra Fixer Platform', 'https://pabitrafixer.online/', 'Live on-demand service booking & utility web application.']
     ]
@@ -60,7 +60,7 @@ const CAT_PROFILES = {
     proof: [
       ['The Royal Journey', 'https://www.theroyaljourney.in/', 'High-converting travel web platform and digital booking funnel.'],
       ['Pabitra Fixer Web App', 'https://pabitrafixer.online/', 'Reliable service platform with cloud-backed workflows.'],
-      ['Job4Odisha Portal & App', 'https://job4odisha.com/', 'High-traffic regional web platform and Android application.', 'https://play.google.com/store/apps/details?id=com.job4odisha.app']
+      ['Coolnut India', 'https://coolnutindia.com/', 'High-converting D2C storefront and brand growth platform.']
     ]
   },
   web: {
@@ -220,7 +220,7 @@ const CAT_PROFILES = {
       ['Custom AI Automation Build', '₹60,000+', 'Tailored AI agents, RAG search, or automated WhatsApp/CRM workflows.']
     ],
     proof: [
-      ['Job4Odisha Platform', 'https://job4odisha.com/', 'Structured job listings and high-visibility search architecture.', 'https://play.google.com/store/apps/details?id=com.job4odisha.app'],
+      ['The Royal Journey', 'https://www.theroyaljourney.in/', 'Structured travel packages and high-visibility search architecture.'],
       ['Pabitra Technology Hub', '/', 'Full Schema.org JSON-LD + llms.txt + 97-Lighthouse architecture.'],
       ['Travel & Hotel CRM', '/services/crm/', 'Automated lead routing and WhatsApp follow-up workflows.']
     ]
@@ -247,7 +247,7 @@ const CAT_PROFILES = {
       ['Full Marketplace / On-Demand Suite', '₹2,40,000+', 'Customer app, partner/driver app, live tracking, and cloud backend.']
     ],
     proof: [
-      ['Job4Odisha Android App', 'https://play.google.com/store/apps/details?id=com.job4odisha.app', 'Live Google Play Android app built by Pabitra Technology.', 'https://job4odisha.com/'],
+      ['Travel & Hotel CRM Mobile', '/services/crm/', 'Mobile-responsive itinerary, lead, and dispatch workflows for teams on the go.'],
       ['Pabitra Fixer Platform', 'https://pabitrafixer.online/', 'On-demand service booking workflow and mobile-first UX.'],
       ['Odisha Cabs', 'https://www.odishacabs.com/', 'Mobile-first cab booking experience across Odisha.']
     ]
@@ -274,7 +274,7 @@ const CAT_PROFILES = {
       ['Managed DevOps Retainer', '₹20,000/mo+', 'Continuous monitoring, patching, scaling, and incident response.']
     ],
     proof: [
-      ['Job4Odisha Portal', 'https://job4odisha.com/', 'Cloud-hosted high-availability web and mobile backend.'],
+      ['Odisha Holiday Planners', 'https://www.odishaholidayplanners.com/', 'Cloud-hosted high-availability travel web platform.'],
       ['The Royal Journey Platform', 'https://www.theroyaljourney.in/', 'Reliable travel web hosting and Cloudflare edge delivery.'],
       ['Pabitra Technology Core', '/', '97-Lighthouse static + CDN architecture.']
     ]
@@ -302,7 +302,7 @@ const CAT_PROFILES = {
     ],
     proof: [
       ['Pabitra Technology Core', '/', '100/100 Best Practices & clean security headers.'],
-      ['Job4Odisha Platform', 'https://job4odisha.com/', 'Hardened web and API endpoints serving Odisha users.'],
+      ['Pabitra Fixer Platform', 'https://pabitrafixer.online/', 'Hardened web and API endpoints serving Odisha users.'],
       ['Bhubaneswar IT Support', '/it-support-bhubaneswar/', 'Proactive uptime and website protection services.']
     ]
   },

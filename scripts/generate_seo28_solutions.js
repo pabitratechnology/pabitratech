@@ -106,7 +106,7 @@ function render(item) {
   ];
 
   const proofCards = [
-    ['Job4Odisha Portal & App', 'https://job4odisha.com/', 'Regional Odisha job portal & Google Play Android app built with our engineering team.', 'https://play.google.com/store/apps/details?id=com.job4odisha.app'],
+    ['The Royal Journey', 'https://www.theroyaljourney.in/', 'Custom travel & tour booking website engineered for organic SEO and WhatsApp inquiries.', ''],
     ['Travel & Hotel CRM Suite', '/services/crm/', 'Proprietary CRM for tour operators, itinerary quotes, hotels, and cab dispatch.', ''],
     ['Pabitra Fixer Platform', 'https://pabitrafixer.online/', 'Live on-demand service booking & utility web application engineered in Bhubaneswar.', '']
   ];

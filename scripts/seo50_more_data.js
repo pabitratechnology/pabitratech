@@ -653,7 +653,7 @@ module.exports = [
     hero: '/images/hero_boy_dev.webp',
     parentHub: '/services/web-dev/',
     related: ['/custom-web-application-bhubaneswar/', '/mobile-app-development-bhubaneswar/', '/flutter-app-development-company-india/', '/services/saas/'],
-    lead: 'Scalable job boards, employer ATS dashboards, and candidate mobile apps built with real-world regional portal experience (including Job4Odisha).',
+    lead: 'Scalable job boards, employer ATS dashboards, and candidate mobile portals engineered with structured search and clean role-based workflows.',
     problems: [
       ['Generic Forms Attract Unqualified Resumes', 'Filter candidates by skills, location, experience, and screening questions before employers see them.'],
       ['Slow Job Search & Poor Google Jobs Indexing', 'Add structured `JobPosting` JSON-LD schema so every listing appears in Google for Jobs.'],
@@ -667,7 +667,7 @@ module.exports = [
     ],
     stack: ['Next.js / React', 'Node.js / PostgreSQL', 'Elasticsearch / Full-Text', 'Google Jobs Schema', 'AWS S3'],
     faqs: [
-      ['Have you built live job portals before?', 'Yes—our team built and delivered Job4Odisha (job4odisha.com), including its web portal and Google Play Android app.'],
+      ['Have you built live portal and directory platforms before?', 'Yes—our team has engineered live high-traffic portals, service marketplaces like Pabitra Fixer, and custom CRM systems.'],
       ['Will job listings appear in Google Search "Jobs" boxes?', 'Yes. We implement complete `JobPosting` JSON-LD schema and clean canonical URLs for every active job.'],
       ['Can employers pay for featured job slots or resume database access?', 'Yes, credit-based or subscription employer plans can be integrated with Razorpay.']
     ]
@@ -1482,7 +1482,7 @@ module.exports = [
     ],
     stack: ['Flutter', 'React Native', 'Kotlin / Swift', 'Node.js / Laravel', 'PostgreSQL / Firebase', 'Razorpay / UPI'],
     faqs: [
-      ['Have you shipped live mobile apps from Bhubaneswar?', 'Yes—our team built and delivered the Job4Odisha web platform and Google Play Android app alongside custom client booking and utility apps.'],
+      ['Have you shipped live web and mobile platforms from Bhubaneswar?', 'Yes—our team has engineered custom booking apps, service platforms like Pabitra Fixer, and mobile-first business portals for regional and national clients.'],
       ['How long does a mobile app MVP take to build?', 'A focused Android/iOS MVP typically ships in 5 to 8 weeks with weekly staging APK builds for your review.'],
       ['Do we get full source code and Play Store console ownership?', 'Yes. All source repositories, signing keystores, and store developer accounts belong 100% to your company.']
     ]
@@ -1540,7 +1540,7 @@ module.exports = [
     ],
     stack: ['TypeScript', 'React / Next.js', 'Node.js / Python', 'Laravel / PHP', 'PostgreSQL / MySQL', 'AWS / Docker'],
     faqs: [
-      ['What types of custom software have you built?', 'We have built our proprietary Travel Agency & Hotel CRM suite, regional platforms like Job4Odisha, custom ERPs, and B2B billing portals.'],
+      ['What types of custom software have you built?', 'We have built our proprietary Travel Agency & Hotel CRM suite, service platforms like Pabitra Fixer, custom ERPs, and B2B billing portals.'],
       ['Can we start with a focused Phase 1 module and expand later?', 'Yes. Most clients launch core lead/billing workflows in 4–6 weeks and add reporting or mobile modules in Phase 2.'],
       ['Do you provide SLA support after software deployment?', 'Yes, we offer flexible monthly maintenance retainers covering cloud monitoring, backups, and feature updates.']
     ]
