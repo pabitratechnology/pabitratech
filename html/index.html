@@ -3831,144 +3831,131 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 
                 <!-- Panel 1: Global Capabilities Network (Active by Default) -->
                 <div id="hub-global-panel" class="row g-4 align-items-center">
-                    <!-- Left Side: Interactive Tech Map SVG -->
+                    <!-- Left Side: Real World Continents Interactive Tech Map SVG -->
                     <div class="col-lg-7" data-aos="fade-right">
-                        <div class="interactive-map-wrapper position-relative p-4 rounded-4 border border-primary-glow"
-                            style="background: rgba(10, 25, 47, 0.45); backdrop-filter: blur(25px); box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
+                        <div class="interactive-map-wrapper pt-world-map-card position-relative p-3 p-lg-4 rounded-4 border border-primary-glow">
+                            <div class="d-flex align-items-center justify-content-between mb-2 px-1">
+                                <span class="small fw-bold text-info" style="letter-spacing: 0.08em;"><i class="fas fa-satellite me-1" aria-hidden="true"></i> GLOBAL DELIVERY NETWORK</span>
+                                <span class="badge bg-primary-soft text-primary border border-primary-glow" style="font-size: 0.7rem;">5 ACTIVE HUBS</span>
+                            </div>
 
-                            <!-- Custom tech layout of world connectivity -->
-                            <svg viewBox="0 0 800 450" class="w-100 h-auto" xmlns="http://www.w3.org/2000/svg"
-                                style="filter: drop-shadow(0 0 15px rgba(0,196,255,0.15));">
-                                <!-- Abstract World Outline Grid / Background Pattern -->
+                            <!-- Real World Continents Map + Animated Network Arcs -->
+                            <svg viewBox="0 0 800 420" class="w-100 h-auto" xmlns="http://www.w3.org/2000/svg"
+                                role="img" aria-label="Pabitra Technology Global Delivery Map"
+                                style="filter: drop-shadow(0 0 18px rgba(0,196,255,0.16));">
                                 <defs>
-                                    <pattern id="dotPattern" x="0" y="0" width="16" height="16"
-                                        patternUnits="userSpaceOnUse">
-                                        <circle cx="2" cy="2" r="1.5" fill="rgba(255, 255, 255, 0.05)" />
+                                    <pattern id="dotPattern" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+                                        <circle cx="2" cy="2" r="1.2" fill="rgba(0, 196, 255, 0.08)" />
                                     </pattern>
+                                    <linearGradient id="continentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#122c54" />
+                                        <stop offset="100%" stop-color="#0b1f3d" />
+                                    </linearGradient>
                                     <linearGradient id="glowLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#00C4FF" stop-opacity="0.2" />
-                                        <stop offset="50%" stop-color="#FFC107" stop-opacity="0.8" />
-                                        <stop offset="100%" stop-color="#00C4FF" stop-opacity="0.2" />
+                                        <stop offset="0%" stop-color="#00C4FF" stop-opacity="0.35" />
+                                        <stop offset="50%" stop-color="#FFC107" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#00C4FF" stop-opacity="0.35" />
                                     </linearGradient>
                                 </defs>
 
-                                <rect width="800" height="450" fill="url(#dotPattern)" rx="15" />
+                                <rect width="800" height="420" fill="#061224" rx="14" />
+                                <rect width="800" height="420" fill="url(#dotPattern)" rx="14" />
 
-                                <!-- Decorative Grid Lines -->
-                                <line x1="100" y1="0" x2="100" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="200" y1="0" x2="200" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="300" y1="0" x2="300" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="400" y1="0" x2="400" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="500" y1="0" x2="500" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="600" y1="0" x2="600" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="700" y1="0" x2="700" y2="450" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
+                                <!-- Latitude / Longitude subtle grid -->
+                                <g stroke="rgba(0, 196, 255, 0.05)" stroke-width="1">
+                                    <line x1="0" y1="105" x2="800" y2="105" />
+                                    <line x1="0" y1="210" x2="800" y2="210" />
+                                    <line x1="0" y1="315" x2="800" y2="315" />
+                                    <line x1="200" y1="0" x2="200" y2="420" />
+                                    <line x1="400" y1="0" x2="400" y2="420" />
+                                    <line x1="600" y1="0" x2="600" y2="420" />
+                                </g>
 
-                                <line x1="0" y1="100" x2="800" y2="100" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="0" y1="200" x2="800" y2="200" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="0" y1="300" x2="800" y2="300" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
-                                <line x1="0" y1="400" x2="800" y2="400" stroke="rgba(255, 255, 255, 0.02)"
-                                    stroke-width="1" />
+                                <!-- World Continents Vector Paths -->
+                                <g fill="url(#continentGrad)" stroke="rgba(0, 196, 255, 0.34)" stroke-width="1.2" stroke-linejoin="round">
+                                    <!-- North America -->
+                                    <path d="M78,86 L124,62 L192,58 L244,74 L268,94 L256,120 L234,136 L224,158 L202,174 L182,190 L166,184 L144,166 L122,152 L106,128 L86,112 Z" />
+                                    <!-- Greenland -->
+                                    <path d="M262,38 L308,32 L322,52 L292,68 L266,58 Z" />
+                                    <!-- South America -->
+                                    <path d="M206,214 L242,208 L272,228 L294,256 L282,296 L256,336 L236,374 L220,378 L214,334 L204,284 L194,244 Z" />
+                                    <!-- Europe -->
+                                    <path d="M352,118 L368,92 L398,74 L436,72 L458,86 L454,114 L432,126 L406,132 L378,136 L358,132 Z" />
+                                    <!-- UK / Ireland -->
+                                    <path d="M342,96 L354,90 L358,108 L344,112 Z" />
+                                    <!-- Africa -->
+                                    <path d="M358,154 L412,146 L454,162 L476,196 L484,228 L466,274 L444,322 L416,332 L396,296 L388,246 L356,212 L346,180 Z" />
+                                    <!-- Asia & Middle East -->
+                                    <path d="M454,124 L478,94 L538,68 L624,62 L696,80 L724,104 L696,132 L668,158 L646,194 L622,228 L600,224 L584,200 L562,228 L544,218 L528,188 L494,196 L466,182 L456,154 Z" />
+                                    <!-- India Highlight -->
+                                    <path d="M538,168 L576,166 L584,194 L564,234 L548,226 L538,194 Z" fill="rgba(255, 193, 7, 0.16)" stroke="#FFC107" stroke-width="1.4" />
+                                    <!-- Japan -->
+                                    <path d="M686,124 L702,116 L706,142 L688,152 Z" />
+                                    <!-- SE Asia Islands -->
+                                    <path d="M604,242 L632,246 L646,262 L614,264 Z" />
+                                    <!-- Australia -->
+                                    <path d="M626,288 L684,280 L722,304 L718,342 L678,358 L636,346 L620,318 Z" />
+                                </g>
 
-                                <!-- Concentric Radar Rings Centered on Bhubaneswar HQ (575, 255) -->
-                                <circle cx="575" cy="255" r="40" stroke="rgba(0, 196, 255, 0.15)" stroke-width="1"
-                                    fill="none" />
-                                <circle cx="575" cy="255" r="80" stroke="rgba(0, 196, 255, 0.1)" stroke-width="1"
-                                    fill="none" />
-                                <circle cx="575" cy="255" r="140" stroke="rgba(0, 196, 255, 0.05)" stroke-width="1"
-                                    fill="none" stroke-dasharray="5,5" />
+                                <!-- Concentric Radar Rings Centered on Bhubaneswar HQ (566, 200) -->
+                                <circle cx="566" cy="200" r="34" stroke="rgba(255, 193, 7, 0.25)" stroke-width="1" fill="none" />
+                                <circle cx="566" cy="200" r="72" stroke="rgba(0, 196, 255, 0.16)" stroke-width="1" fill="none" />
+                                <circle cx="566" cy="200" r="126" stroke="rgba(0, 196, 255, 0.08)" stroke-width="1" fill="none" stroke-dasharray="5,5" />
 
-                                <!-- Dotted Connection Curved Beziers between HQ and regions -->
-                                <!-- HQ (575, 255) to Silicon Valley USA (180, 160) -->
-                                <path d="M 575,255 Q 380,80 180,160" stroke="url(#glowLineGrad)" stroke-width="2"
-                                    stroke-dasharray="6,4" fill="none"
-                                    style="animation: dashFlow 30s linear infinite;" />
-                                <!-- HQ (575, 255) to London Europe (390, 140) -->
-                                <path d="M 575,255 Q 480,180 390,140" stroke="url(#glowLineGrad)" stroke-width="2"
-                                    stroke-dasharray="6,4" fill="none"
-                                    style="animation: dashFlow 20s linear infinite;" />
-                                <!-- HQ (575, 255) to Dubai Middle East (465, 220) -->
-                                <path d="M 575,255 Q 520,230 465,220" stroke="url(#glowLineGrad)" stroke-width="2.5"
-                                    stroke-dasharray="6,4" fill="none"
-                                    style="animation: dashFlow 15s linear infinite;" />
-                                <!-- HQ (575, 255) to Singapore (620, 310) -->
-                                <path d="M 575,255 Q 600,280 620,310" stroke="url(#glowLineGrad)" stroke-width="2"
-                                    stroke-dasharray="6,4" fill="none"
-                                    style="animation: dashFlow 12s linear infinite;" />
+                                <!-- Animated Network Arcs from Bhubaneswar HQ (566, 200) -->
+                                <path d="M 566,200 Q 370,40 176,136" stroke="url(#glowLineGrad)" stroke-width="2" stroke-dasharray="6,4" fill="none" style="animation: dashFlow 28s linear infinite;" />
+                                <path d="M 566,200 Q 475,110 396,112" stroke="url(#glowLineGrad)" stroke-width="2" stroke-dasharray="6,4" fill="none" style="animation: dashFlow 20s linear infinite;" />
+                                <path d="M 566,200 Q 520,175 478,176" stroke="url(#glowLineGrad)" stroke-width="2.4" stroke-dasharray="6,4" fill="none" style="animation: dashFlow 15s linear infinite;" />
+                                <path d="M 566,200 Q 600,222 622,246" stroke="url(#glowLineGrad)" stroke-width="2" stroke-dasharray="6,4" fill="none" style="animation: dashFlow 12s linear infinite;" />
 
                                 <!-- PULSING GEOGRAPHIC NODES -->
-                                <!-- 1. USA Node (180, 160) -->
+                                <!-- 1. USA Node -->
                                 <g class="map-node" data-region="usa" cursor="pointer" onclick="switchRegion('usa')">
-                                    <circle cx="180" cy="160" r="18" fill="rgba(0, 196, 255, 0.15)" />
-                                    <circle cx="180" cy="160" r="8" fill="#00C4FF" />
-                                    <circle cx="180" cy="160" r="12" stroke="#00C4FF" stroke-width="1" fill="none"
-                                        class="pulse-ring" />
-                                    <text x="180" y="140" fill="#a5b4fc" font-size="10" font-family="Montserrat"
-                                        font-weight="bold" text-anchor="middle" letter-spacing="1">NORTH AMERICA</text>
+                                    <circle cx="176" cy="136" r="16" fill="rgba(0, 196, 255, 0.18)" />
+                                    <circle cx="176" cy="136" r="7" fill="#00C4FF" />
+                                    <circle cx="176" cy="136" r="12" stroke="#00C4FF" stroke-width="1.2" fill="none" class="pulse-ring" />
+                                    <text x="176" y="116" fill="#e2e8f0" font-size="10" font-family="Sora, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.8">NORTH AMERICA</text>
                                 </g>
 
-                                <!-- 2. Europe/London Node (390, 140) -->
-                                <g class="map-node" data-region="europe" cursor="pointer"
-                                    onclick="switchRegion('europe')">
-                                    <circle cx="390" cy="140" r="16" fill="rgba(0, 196, 255, 0.15)" />
-                                    <circle cx="390" cy="140" r="7" fill="#00C4FF" />
-                                    <circle cx="390" cy="140" r="11" stroke="#00C4FF" stroke-width="1" fill="none"
-                                        class="pulse-ring" />
-                                    <text x="390" y="120" fill="#a5b4fc" font-size="10" font-family="Montserrat"
-                                        font-weight="bold" text-anchor="middle" letter-spacing="1">EUROPE & UK</text>
+                                <!-- 2. Europe/UK Node -->
+                                <g class="map-node" data-region="europe" cursor="pointer" onclick="switchRegion('europe')">
+                                    <circle cx="396" cy="112" r="15" fill="rgba(0, 196, 255, 0.18)" />
+                                    <circle cx="396" cy="112" r="6.5" fill="#00C4FF" />
+                                    <circle cx="396" cy="112" r="11" stroke="#00C4FF" stroke-width="1.2" fill="none" class="pulse-ring" />
+                                    <text x="396" y="94" fill="#e2e8f0" font-size="10" font-family="Sora, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.8">EUROPE &amp; UK</text>
                                 </g>
 
-                                <!-- 3. Middle East Node (465, 220) -->
+                                <!-- 3. Middle East Node -->
                                 <g class="map-node" data-region="uae" cursor="pointer" onclick="switchRegion('uae')">
-                                    <circle cx="465" cy="220" r="16" fill="rgba(0, 196, 255, 0.15)" />
-                                    <circle cx="465" cy="220" r="7" fill="#00C4FF" />
-                                    <circle cx="465" cy="220" r="11" stroke="#00C4FF" stroke-width="1" fill="none"
-                                        class="pulse-ring" />
-                                    <text x="465" y="200" fill="#a5b4fc" font-size="10" font-family="Montserrat"
-                                        font-weight="bold" text-anchor="middle" letter-spacing="1">MIDDLE EAST</text>
+                                    <circle cx="478" cy="176" r="15" fill="rgba(0, 196, 255, 0.18)" />
+                                    <circle cx="478" cy="176" r="6.5" fill="#00C4FF" />
+                                    <circle cx="478" cy="176" r="11" stroke="#00C4FF" stroke-width="1.2" fill="none" class="pulse-ring" />
+                                    <text x="472" y="158" fill="#e2e8f0" font-size="10" font-family="Sora, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.8">MIDDLE EAST</text>
                                 </g>
 
-                                <!-- 4. India HQ Node (575, 255) -->
-                                <g class="map-node active" data-region="india" cursor="pointer"
-                                    onclick="switchRegion('india')">
-                                    <!-- Double glowing rings for HQ -->
-                                    <circle cx="575" cy="255" r="28" fill="rgba(255, 193, 7, 0.18)" />
-                                    <circle cx="575" cy="255" r="12" fill="#FFC107" />
-                                    <circle cx="575" cy="255" r="18" stroke="#FFC107" stroke-width="2" fill="none"
-                                        class="pulse-ring-gold-slow" />
-                                    <circle cx="575" cy="255" r="24" stroke="#00C4FF" stroke-width="1" fill="none"
-                                        class="pulse-ring-blue-fast" />
-                                    <text x="575" y="230" fill="#FFC107" font-size="11" font-family="Montserrat"
-                                        font-weight="bold" text-anchor="middle" letter-spacing="1">BHUBANESWAR
-                                        (HQ)</text>
+                                <!-- 4. India HQ Node -->
+                                <g class="map-node active" data-region="india" cursor="pointer" onclick="switchRegion('india')">
+                                    <circle cx="566" cy="200" r="24" fill="rgba(255, 193, 7, 0.22)" />
+                                    <circle cx="566" cy="200" r="10" fill="#FFC107" />
+                                    <circle cx="566" cy="200" r="16" stroke="#FFC107" stroke-width="2" fill="none" class="pulse-ring-gold-slow" />
+                                    <circle cx="566" cy="200" r="22" stroke="#00C4FF" stroke-width="1" fill="none" class="pulse-ring-blue-fast" />
+                                    <text x="580" y="176" fill="#FFC107" font-size="10.5" font-family="Sora, sans-serif" font-weight="800" text-anchor="middle" letter-spacing="0.8">BHUBANESWAR (HQ)</text>
                                 </g>
 
-                                <!-- 5. Singapore Node (620, 310) -->
-                                <g class="map-node" data-region="singapore" cursor="pointer"
-                                    onclick="switchRegion('singapore')">
-                                    <circle cx="620" cy="310" r="16" fill="rgba(0, 196, 255, 0.15)" />
-                                    <circle cx="620" cy="310" r="7" fill="#00C4FF" />
-                                    <circle cx="620" cy="310" r="11" stroke="#00C4FF" stroke-width="1" fill="none"
-                                        class="pulse-ring" />
-                                    <text x="620" y="290" fill="#a5b4fc" font-size="10" font-family="Montserrat"
-                                        font-weight="bold" text-anchor="middle" letter-spacing="1">ASIA PACIFIC</text>
+                                <!-- 5. APAC Node -->
+                                <g class="map-node" data-region="singapore" cursor="pointer" onclick="switchRegion('singapore')">
+                                    <circle cx="622" cy="246" r="15" fill="rgba(0, 196, 255, 0.18)" />
+                                    <circle cx="622" cy="246" r="6.5" fill="#00C4FF" />
+                                    <circle cx="622" cy="246" r="11" stroke="#00C4FF" stroke-width="1.2" fill="none" class="pulse-ring" />
+                                    <text x="642" y="274" fill="#e2e8f0" font-size="10" font-family="Sora, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0.8">ASIA PACIFIC</text>
                                 </g>
                             </svg>
 
                             <!-- Interactive Instructions Overlays -->
                             <div
-                                class="position-absolute bottom-0 start-0 m-3 px-3 py-1.5 rounded bg-dark border border-secondary small text-muted-light d-flex align-items-center gap-2">
-                                <span class="pulse-indicator-gold animate-pulse"></span>
-                                <span>Click glowing map nodes to inspect localized metrics</span>
+                                class="mt-2 px-3 py-2 rounded-3 bg-dark border border-secondary border-opacity-50 small text-muted-light d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                <span class="d-inline-flex align-items-center gap-2"><span class="pulse-indicator-gold animate-pulse"></span> Click glowing map nodes to inspect localized metrics</span>
+                                <span class="text-info fw-semibold">IST · GMT · EST · GST Synced</span>
                             </div>
                         </div>
                     </div>
