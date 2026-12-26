@@ -1108,6 +1108,13 @@ body.scrolled #scroll-tracker {
 .animate__fadeInLeft { animation-name: ptFadeInLeft; }
 .animate__fadeInRight { animation-name: ptFadeInRight; }
 
+/* Subtle cyan glow divider replacing Bootstrap's default light #dee2e6 border */
+.border-secondary-glow,
+.border-secondary-soft {
+    --bs-border-color: rgba(0, 196, 255, 0.14);
+    border-color: rgba(0, 196, 255, 0.14) !important;
+}
+
 /* Lightweight replacement for used Animate.css classes */
 .animate__animated { animation-duration: 0.75s; animation-fill-mode: both; }
 .animate__delay-05s { animation-delay: 0.25s; }
@@ -1122,3 +1129,10 @@ body.scrolled #scroll-tracker {
 .animate__fadeInDown { animation-name: ptFadeInDown; }
 .animate__fadeInLeft { animation-name: ptFadeInLeft; }
 .animate__fadeInRight { animation-name: ptFadeInRight; }
+
+/* Subtle cyan glow divider replacing Bootstrap's default light #dee2e6 border */
+.border-secondary-glow,
+.border-secondary-soft {
+    --bs-border-color: rgba(0, 196, 255, 0.14);
+    border-color: rgba(0, 196, 255, 0.14) !important;
+}
