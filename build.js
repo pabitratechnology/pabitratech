@@ -213,8 +213,6 @@ function makeNonBlockingLink(tag) {
 }
 
 const PRECONNECT_HOSTS = [
-    { href: 'https://fonts.googleapis.com', crossorigin: false },
-    { href: 'https://fonts.gstatic.com', crossorigin: true },
     { href: 'https://cdn.jsdelivr.net', crossorigin: true },
     { href: 'https://cdnjs.cloudflare.com', crossorigin: true },
     { href: 'https://unpkg.com', crossorigin: true }
@@ -345,7 +343,7 @@ htmlFiles.forEach(filePath => {
         if (!isAboveFold && !/\bdecoding=/i.test(updated)) {
             updated += ' decoding="async"';
         }
-        if (/tech-icon|tech-logo-item/i.test(updated)) {
+        if (/tech-icon|tech-logo-item|Logo/i.test(updated)) {
             if (!/\bwidth=/i.test(updated)) updated += ' width="48"';
             if (!/\bheight=/i.test(updated)) updated += ' height="48"';
         }

@@ -3076,13 +3076,12 @@ html[data-theme="light"] .hero-trust-pill {
     height: 8px;
     border-radius: 50%;
     background: #22c55e;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    animation: ptRadarPing 1.8s infinite;
+    animation: ptRadarPing 1.8s ease-in-out infinite;
+    will-change: transform, opacity;
 }
 @keyframes ptRadarPing {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-    70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
 }
 .pt-radar-score-pill {
     font-size: 0.7rem;
@@ -3896,6 +3895,11 @@ html[data-theme="light"] .hero-trust-pill {
 }
 .pt-world-map-card .map-node text {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.pt-world-map-card .pulse-ring,
+.pt-world-map-card .pulse-ring-gold-slow,
+.pt-world-map-card .pulse-ring-blue-fast {
+    animation: none !important;
 }
 .region-stats-cockpit .region-tab.active {
     color: #00C4FF !important;

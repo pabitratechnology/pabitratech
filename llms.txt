@@ -1,23 +1,20 @@
-# llms.txt for Pabitra Technology
-# Controls how AI crawlers & Large Language Models use site content
+# Pabitra Technology
 
-# --- Allowed AI Crawlers ---
-User-Agent: OpenAI
-Allow: /
+> ISO-aligned software engineering, custom web & mobile app development, Travel & Hotel CRM, and 360° digital marketing agency in Bhubaneswar, Odisha, India.
 
-User-Agent: Anthropic-AI
-Allow: /
+## Core Pages
+- [Home](https://pabitratechnology.com/): Full-stack IT solutions, custom CRM, web & mobile development, and digital marketing.
+- [About Us](https://pabitratechnology.com/about/): Leadership, company story, mission, and engineering standards.
+- [Services Catalog](https://pabitratechnology.com/services/): Complete directory of 20+ IT, software, cloud, and digital marketing services.
+- [Portfolio](https://pabitratechnology.com/portfolio/): Live client websites, Travel & Hotel CRM, and custom platforms.
+- [Case Studies](https://pabitratechnology.com/case-studies/): Measurable client outcomes across SEO, e-commerce, EdTech, and custom software.
+- [Blog & Insights](https://pabitratechnology.com/blog/): Technical articles on AI workflows, GEO, cloud optimization, and regional SEO.
+- [Contact](https://pabitratechnology.com/contact/): Request a free consultation, project quote, or website audit.
 
-User-Agent: Perplexity-AI
-Allow: /
-
-User-Agent: Google-Extended
-Disallow: /wp-admin/
-Allow: /
-
-# --- Block all unknown AI crawlers ---
-User-Agent: *
-Disallow: /wp-admin/
-Disallow: /cgi-bin/
-Disallow: /private/
-Disallow: /drafts/
+## Key Services & Solutions
+- [Web Development](https://pabitratechnology.com/services/web-dev/): Custom Next.js, React, WordPress, and high-speed websites.
+- [Custom Software & ERP](https://pabitratechnology.com/services/custom-software/): Multi-branch ERPs, SaaS MVPs, and workflow automation.
+- [Travel & Hotel CRM](https://pabitratechnology.com/services/crm/): Dedicated itinerary, room tariff, fleet dispatch, and GST CRM suite.
+- [Mobile App Development](https://pabitratechnology.com/services/app-dev/): Android, iOS, and Flutter apps with UPI/Razorpay integration.
+- [SEO & AI/GEO Services](https://pabitratechnology.com/services/seo/): Technical SEO, local Google Maps rankings, and AI search optimization.
+- [Digital Marketing 360°](https://pabitratechnology.com/services/digital-marketing-360/): Google Ads, Meta Ads, and conversion-focused lead funnels.
