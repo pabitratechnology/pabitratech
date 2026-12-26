@@ -1879,3 +1879,81 @@ html[data-theme="light"] .logo-light { display: block; }
 @media (max-width: 767.98px) {
     .pt-inline-inquiry-card { padding: 24px 18px; }
 }
+
+/* ================================================================
+   BRAND LOGO ANIMATION & GLOBAL PAGE POLISH (DESKTOP + MOBILE)
+   ================================================================ */
+.brand-logo {
+    position: relative;
+    overflow: visible;
+}
+.brand-logo::after {
+    content: '';
+    position: absolute;
+    inset: 4px -6px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 30% 50%, rgba(0, 196, 255, 0.24), rgba(245, 203, 105, 0.12) 55%, transparent 75%);
+    opacity: 0.45;
+    z-index: -1;
+    pointer-events: none;
+    animation: ptLogoAura 4.5s ease-in-out infinite;
+}
+.brand-logo .logo-img {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+    filter: drop-shadow(0 4px 12px rgba(0, 196, 255, 0.18));
+    will-change: transform;
+}
+.brand-logo:hover .logo-img {
+    transform: translateY(-1px) scale(1.05);
+    filter: drop-shadow(0 6px 18px rgba(0, 196, 255, 0.42));
+}
+.footer-brand-logo {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.footer-brand-logo:hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: drop-shadow(0 6px 18px rgba(0, 196, 255, 0.35));
+}
+@keyframes ptLogoAura {
+    0%, 100% { opacity: 0.35; transform: scale(0.98); }
+    50% { opacity: 0.78; transform: scale(1.04); }
+}
+
+/* Global Interactive Card & CTA Polish across all pages */
+.glass-card,
+.lp-card {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover,
+.lp-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 196, 255, 0.38);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36), 0 0 24px rgba(0, 196, 255, 0.12);
+}
+.btn-cta-accent,
+.btn-contact,
+.tb-audit-btn {
+    position: relative;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.btn-cta-accent:hover,
+.btn-contact:hover,
+.tb-audit-btn:hover {
+    transform: translateY(-2px);
+}
+@media (max-width: 767.98px) {
+    .brand-logo .logo-img { height: 38px; }
+    .glass-card:hover,
+    .lp-card:hover { transform: translateY(-3px); }
+    .lp-hero,
+    .portfolio-hero-section {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .brand-logo::after { animation: none !important; }
+    .brand-logo .logo-img,
+    .glass-card,
+    .lp-card { transition: none !important; }
+}
