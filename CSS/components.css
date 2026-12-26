@@ -1582,6 +1582,202 @@ html[data-theme="light"] .logo-light { display: block; }
 }
 
 /* ================================================================
+   FOOTER BLOG & CAREERS SPOTLIGHT + FLOATING WELCOME CHAT WIDGET
+   ================================================================ */
+.pt-footer-spot-card {
+    background: rgba(12, 29, 58, 0.72);
+    border: 1px solid rgba(0, 196, 255, 0.2);
+    border-radius: 14px;
+    padding: 16px 18px;
+    height: 100%;
+}
+.pt-footer-spot-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #00C4FF;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.pt-badge-hiring { color: #f5cb69; }
+.pt-footer-spot-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.pt-footer-spot-links a {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.pt-footer-spot-links a:hover {
+    color: #00C4FF;
+    transform: translateX(3px);
+}
+.pt-footer-role-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(0, 196, 255, 0.1);
+    border: 1px solid rgba(0, 196, 255, 0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.pt-footer-role-pill:hover {
+    background: #00C4FF;
+    color: #051326;
+}
+
+/* Floating Welcome Chat Widget (bottom-left) */
+.pt-chat-widget {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1045;
+}
+.pt-chat-launcher {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 196, 255, 0.55);
+    background: linear-gradient(135deg, #0b2244, #051124);
+    color: #00C4FF;
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 196, 255, 0.25);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.pt-chat-launcher:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 196, 255, 0.4);
+}
+.pt-chat-panel {
+    position: absolute;
+    left: 0;
+    bottom: 66px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    padding: 24px 20px 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s ease;
+}
+.pt-chat-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+.pt-chat-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.pt-chat-close:hover { background: #e2e8f0; }
+.pt-chat-head {
+    text-align: center;
+    margin-bottom: 14px;
+}
+.pt-chat-logo-wrap {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 10px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pt-chat-logo-wrap img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+.pt-chat-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+.pt-chat-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px;
+}
+.pt-chat-sub {
+    font-size: 0.82rem;
+    color: #475569;
+    margin: 0;
+}
+.pt-chat-form {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+}
+.pt-chat-form .form-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+.pt-chat-form .form-label small { color: #64748b !important; font-weight: 500; }
+.pt-chat-form .form-control {
+    font-size: 0.84rem;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+}
+.pt-chat-form .form-check-label { color: #475569; font-size: 0.75rem; }
+.pt-chat-submit {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #0b1b3d;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.pt-chat-submit:hover {
+    background: #0284c7;
+    transform: translateY(-1px);
+}
+@media (max-width: 767.98px) {
+    .pt-chat-widget { left: 12px; bottom: 14px; }
+    .pt-chat-launcher { width: 46px; height: 46px; font-size: 1.1rem; }
+}
+
+/* ================================================================
    INLINE SERVICE & INDUSTRY INQUIRY FORM
    ================================================================ */
 .pt-inline-inquiry-section {

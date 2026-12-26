@@ -1547,6 +1547,37 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 
             </div>
 
+            <!-- Featured Footer Spotlight: Blog & Insights + Careers -->
+            <div class="row g-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-lg-6">
+                    <div class="pt-footer-spot-card">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <span class="pt-footer-spot-badge"><i class="fas fa-newspaper me-1" aria-hidden="true"></i> Blog &amp; Insights</span>
+                            <a href="/blog/" class="small text-info fw-semibold text-decoration-none">All Articles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="pt-footer-spot-links">
+                            <a href="/blog/agentic-ai-workflows-2026/"><i class="fas fa-angle-right me-1" aria-hidden="true"></i>Agentic AI Workflows for Indian SMEs</a>
+                            <a href="/blog/generative-engine-optimization-geo-2026/"><i class="fas fa-angle-right me-1" aria-hidden="true"></i>Generative Engine Optimization (GEO) Playbook</a>
+                            <a href="/blog/flutter-cross-platform-apps-india-2026/"><i class="fas fa-angle-right me-1" aria-hidden="true"></i>Flutter Cross-Platform Apps in India</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="pt-footer-spot-card">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <span class="pt-footer-spot-badge pt-badge-hiring"><i class="fas fa-briefcase me-1" aria-hidden="true"></i> Careers · We're Hiring</span>
+                            <a href="/careers/" class="small text-warning fw-semibold text-decoration-none">View Open Roles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                        </div>
+                        <p class="small text-muted-light mb-2">Join our Bhubaneswar engineering &amp; growth team building custom web apps, CRMs, and high-ROI SEO campaigns.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/careers/" class="pt-footer-role-pill">Full-Stack Dev</a>
+                            <a href="/careers/" class="pt-footer-role-pill">UI/UX Designer</a>
+                            <a href="/careers/" class="pt-footer-role-pill">SEO &amp; Growth</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Regional & National Hubs Links -->
             <div class="row mt-4 pt-3 border-top border-secondary border-opacity-25">
                 <div class="col-12">
@@ -1629,6 +1660,48 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         aria-label="Call Pabitra Technology">
         <i class="fas fa-phone-alt" aria-hidden="true"></i>
     </a>
+</div>
+
+<!-- Floating Quick-Chat Welcome Widget -->
+<div class="pt-chat-widget" id="ptChatWidget">
+    <div class="pt-chat-panel" id="ptChatPanel" role="dialog" aria-modal="false" aria-labelledby="ptChatHeading" aria-hidden="true">
+        <button type="button" class="pt-chat-close" id="ptChatClose" aria-label="Close chat panel">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div class="pt-chat-head">
+            <div class="pt-chat-logo-wrap">
+                <img src="/images/favicon-48x48.png" alt="Pabitra Technology" width="44" height="44" loading="lazy" decoding="async">
+            </div>
+            <span class="pt-chat-eyebrow">WELCOME</span>
+            <h3 class="pt-chat-title" id="ptChatHeading">Let's get started</h3>
+            <p class="pt-chat-sub">Hi there! &#128075; Welcome! How can I help you today?</p>
+        </div>
+        <form class="pt-chat-form" id="ptChatForm" action="https://formsubmit.co/analyticspabitratech@gmail.com" method="POST" novalidate>
+            <div class="mb-2">
+                <label class="form-label" for="ptChatName">Name</label>
+                <input type="text" class="form-control" id="ptChatName" name="name" placeholder="Your name">
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="ptChatEmail">Email <small class="text-muted-light">(required)</small></label>
+                <input type="email" class="form-control" id="ptChatEmail" name="email" placeholder="Email address" required>
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="ptChatPhone">Phone <small class="text-muted-light">(required)</small></label>
+                <input type="tel" class="form-control" id="ptChatPhone" name="phone" placeholder="Phone number" required>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="ptChatAgree" required checked>
+                <label class="form-check-label small" for="ptChatAgree">I agree to be contacted about my request.</label>
+            </div>
+            <button type="submit" class="pt-chat-submit w-100" id="ptChatSubmit">
+                Start Chat <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+            <div class="pt-chat-status mt-2" id="ptChatStatus"></div>
+        </form>
+    </div>
+    <button type="button" class="pt-chat-launcher" id="ptChatToggle" aria-label="Open quick chat" aria-expanded="false">
+        <i class="fas fa-comments" aria-hidden="true"></i>
+    </button>
 </div>
 
 <!-- Festive Special Offer Modal (Christmas & New Year) -->
@@ -1768,7 +1841,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
 <!-- END_FOOTER_COMPONENT -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
-    <script src="/JS/components.js?v=20261226d" defer></script>
+    <script src="/JS/components.js?v=20261226e" defer></script>
     <script src="/JS/main.js?v=20261226b" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="/JS/ui.js" defer></script>

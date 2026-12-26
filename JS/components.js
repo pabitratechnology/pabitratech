@@ -475,6 +475,70 @@
         });
     }
 
+    // ── 8b. Floating Welcome Chat Widget ────────────────────────────────────
+    function initQuickChatWidget() {
+        const toggleBtn = document.getElementById('ptChatToggle');
+        const closeBtn = document.getElementById('ptChatClose');
+        const panel = document.getElementById('ptChatPanel');
+        const form = document.getElementById('ptChatForm');
+        const statusEl = document.getElementById('ptChatStatus');
+        const submitBtn = document.getElementById('ptChatSubmit');
+        if (!toggleBtn || !panel) return;
+
+        function setOpen(open) {
+            panel.classList.toggle('is-open', open);
+            panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggleBtn.innerHTML = open
+                ? '<i class="fas fa-times" aria-hidden="true"></i>'
+                : '<i class="fas fa-comments" aria-hidden="true"></i>';
+        }
+
+        toggleBtn.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+        if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false);
+        });
+
+        if (form) {
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    if (statusEl) statusEl.innerHTML = '<div class="text-danger small">Please enter your email, phone, and consent.</div>';
+                    return;
+                }
+                const origHtml = submitBtn ? submitBtn.innerHTML : 'Start Chat';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Sending...';
+                }
+                if (statusEl) statusEl.innerHTML = '';
+
+                const payload = Object.fromEntries(new FormData(form).entries());
+                payload.formType = 'Quick Chat Welcome Widget';
+                payload.pageUrl = window.location.href;
+
+                try {
+                    const result = await window.PTSubmitForm(payload);
+                    const waText = encodeURIComponent(`Hi Pabitra Technology, I'm ${payload.name || 'a visitor'} (${payload.phone}). Email: ${payload.email}`);
+                    if (result.ok) {
+                        form.reset();
+                        form.classList.remove('was-validated');
+                        if (statusEl) statusEl.innerHTML = `<div class="alert alert-success small p-2 mb-0">Thanks! We'll reach out shortly. <a href="https://wa.me/918926256472?text=${waText}" target="_blank" rel="noopener noreferrer" class="fw-bold">Continue on WhatsApp</a></div>`;
+                    } else if (statusEl) {
+                        statusEl.innerHTML = `<div class="alert alert-warning small p-2 mb-0"><a href="https://wa.me/918926256472?text=${waText}" target="_blank" rel="noopener noreferrer" class="fw-bold text-dark">Tap to chat directly on WhatsApp &rarr;</a></div>`;
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origHtml;
+                    }
+                }
+            });
+        }
+    }
+
     // ── 9. Festive Special Offer Popup Modal ────────────────────────────────
     function initFestiveModal() {
         const overlay = document.getElementById('ptFestiveOverlay');
@@ -550,6 +614,7 @@
         initBackToTop();
         initNewsletterForm();
         initInlineInquiryForms();
+        initQuickChatWidget();
         initFestiveModal();
     }
 
