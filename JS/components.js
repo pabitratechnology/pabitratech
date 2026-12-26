@@ -654,7 +654,15 @@
         }
 
         const confetti = [];
+        const sparkles = [];
+        const fallingGifts = [];
         const palette = ['#00C4FF', '#f5cb69', '#ff4da6', '#22c55e', '#ffffff', '#ef4444'];
+        const giftColors = [
+            { box: '#e11d48', ribbon: '#fde047' },
+            { box: '#0284c7', ribbon: '#ffffff' },
+            { box: '#16a34a', ribbon: '#fde68a' },
+            { box: '#9333ea', ribbon: '#fde047' }
+        ];
         window.PTCelebrateBurst = function (originX, originY) {
             const ox = typeof originX === 'number' ? originX : w * 0.5;
             const oy = typeof originY === 'number' ? originY : h * 0.5;
@@ -674,13 +682,62 @@
             }
         };
 
+        const sleighEl = document.querySelector('.pt-santa-sky-runner');
+        let prevSleighX = null;
+        let lastGiftDrop = 0;
+
         let rafId = null;
-        function tick() {
+        function tick(now) {
             if (document.hidden) {
                 rafId = requestAnimationFrame(tick);
                 return;
             }
             ctx.clearRect(0, 0, w, h);
+
+            // Track Santa sleigh to emit trailing stardust sparkles & falling gift boxes
+            if (sleighEl) {
+                const sr = sleighEl.getBoundingClientRect();
+                if (sr.width > 0 && sr.right > 0 && sr.left < w) {
+                    const movingRight = prevSleighX !== null && sr.left > prevSleighX;
+                    prevSleighX = sr.left;
+                    const trailX = movingRight ? sr.left + 26 : sr.right - 26;
+                    const trailY = sr.top + sr.height * 0.55;
+
+                    // Trailing sparkles after Santa
+                    for (let s = 0; s < 2; s++) {
+                        sparkles.push({
+                            x: trailX + (Math.random() - 0.5) * 18,
+                            y: trailY + (Math.random() - 0.5) * 16,
+                            vx: (movingRight ? -1 : 1) * (0.6 + Math.random() * 1.4),
+                            vy: (Math.random() - 0.5) * 0.9,
+                            r: 1.5 + Math.random() * 2.5,
+                            color: Math.random() > 0.35 ? '#fde047' : '#7dd3fc',
+                            life: 1,
+                            decay: 0.022 + Math.random() * 0.018
+                        });
+                    }
+
+                    // Drop wrapped gift boxes periodically from Santa's sleigh
+                    if (now - lastGiftDrop > (w < 768 ? 2600 : 1800) && fallingGifts.length < 7) {
+                        lastGiftDrop = now;
+                        const gc = giftColors[Math.floor(Math.random() * giftColors.length)];
+                        fallingGifts.push({
+                            x: sr.left + sr.width * 0.45,
+                            y: sr.top + sr.height * 0.7,
+                            vy: 1.35 + Math.random() * 0.85,
+                            sway: Math.random() * Math.PI * 2,
+                            rot: (Math.random() - 0.5) * 0.3,
+                            vrot: (Math.random() - 0.5) * 0.025,
+                            size: w < 768 ? 14 : 18,
+                            box: gc.box,
+                            ribbon: gc.ribbon,
+                            alpha: 0.95
+                        });
+                    }
+                } else {
+                    prevSleighX = null;
+                }
+            }
 
             for (let i = 0; i < flakes.length; i++) {
                 const f = flakes[i];
@@ -713,6 +770,50 @@
                     ctx.lineTo(f.x, f.y + arm);
                     ctx.stroke();
                 }
+                ctx.restore();
+            }
+
+            // Render Santa trailing sparkles
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const sp = sparkles[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.life -= sp.decay;
+                if (sp.life <= 0) {
+                    sparkles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, sp.life);
+                ctx.fillStyle = sp.color;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Render falling gift boxes dropped by Santa
+            for (let i = fallingGifts.length - 1; i >= 0; i--) {
+                const g = fallingGifts[i];
+                g.sway += 0.035;
+                g.y += g.vy;
+                g.x += Math.sin(g.sway) * 0.7;
+                g.rot += g.vrot;
+                if (g.y > h - 80) g.alpha -= 0.025;
+                if (g.y > h + 30 || g.alpha <= 0) {
+                    fallingGifts.splice(i, 1);
+                    continue;
+                }
+                const hs = g.size / 2;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, g.alpha);
+                ctx.translate(g.x, g.y);
+                ctx.rotate(g.rot);
+                ctx.fillStyle = g.box;
+                ctx.fillRect(-hs, -hs, g.size, g.size);
+                ctx.fillStyle = g.ribbon;
+                ctx.fillRect(-2, -hs, 4, g.size);
+                ctx.fillRect(-hs, -2, g.size, 4);
                 ctx.restore();
             }
 

@@ -1447,13 +1447,13 @@ html[data-theme="light"] .logo-light { display: block; }
 /* Floating Festive Accents & Top Santa Sky Runner (below fixed navbar) */
 .pt-santa-sky-runner {
     position: fixed;
-    top: 116px;
+    top: 112px;
     right: 0;
-    width: 280px;
+    width: 360px;
     z-index: 1020;
     pointer-events: none;
-    animation: ptTopSleighFly 18s linear infinite;
-    filter: drop-shadow(0 0 14px rgba(245, 203, 105, 0.42)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+    animation: ptTopSleighFly 28s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(245, 203, 105, 0.55)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
 }
 .pt-santa-sky-runner .pt-santa-sleigh-svg {
     width: 100%;
@@ -1461,21 +1461,26 @@ html[data-theme="light"] .logo-light { display: block; }
     animation: ptTopSleighBob 2.2s ease-in-out infinite;
 }
 @keyframes ptTopSleighFly {
-    0% { transform: translateX(120px); opacity: 0; }
-    6% { opacity: 1; }
-    92% { opacity: 1; }
-    100% { transform: translateX(calc(-100vw - 320px)); opacity: 0; }
+    0% { transform: translateX(140px) scaleX(1); opacity: 0; }
+    4% { opacity: 1; }
+    46% { transform: translateX(calc(-100vw - 380px)) scaleX(1); opacity: 1; }
+    49% { transform: translateX(calc(-100vw - 380px)) scaleX(-1); opacity: 0; }
+    52% { transform: translateX(calc(-100vw - 380px)) scaleX(-1); opacity: 1; }
+    96% { transform: translateX(140px) scaleX(-1); opacity: 1; }
+    100% { transform: translateX(140px) scaleX(1); opacity: 0; }
 }
 @keyframes ptTopSleighBob {
     0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50% { transform: translateY(-6px) rotate(1deg); }
+    50% { transform: translateY(-7px) rotate(1deg); }
 }
 @media (max-width: 991.98px) {
-    .pt-santa-sky-runner { width: 195px; top: 76px; }
+    .pt-santa-sky-runner { width: 240px; top: 74px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .pt-santa-sky-runner,
-    .pt-santa-sky-runner .pt-santa-sleigh-svg { animation: none !important; display: none; }
+    .pt-santa-sky-runner .pt-santa-sleigh-svg,
+    .pt-ornament,
+    .pt-tree-star { animation: none !important; display: none; }
 }
 .pt-float-wa::after {
     content: '🎄';
@@ -2078,4 +2083,32 @@ html[data-theme="light"] .pt-logo-orbit {
     84% { transform: rotate(10deg) scale(1.09); }
     90% { transform: rotate(-6deg) scale(1.05); }
     95% { transform: rotate(4deg) scale(1.02); }
+}
+
+/* Decorative Animated X-Mas Tree */
+.pt-xmas-tree-corner {
+    position: fixed;
+    left: 16px;
+    bottom: 86px;
+    width: 78px;
+    z-index: 1025;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.25));
+}
+.pt-xmas-tree-svg { width: 100%; height: auto; display: block; }
+.pt-tree-star { animation: ptStarGlow 2.2s ease-in-out infinite; transform-origin: 60px 14px; }
+.pt-ornament { animation: ptOrnamentTwinkle 1.8s ease-in-out infinite; }
+.pt-ornament.o2 { animation-delay: 0.45s; }
+.pt-ornament.o3 { animation-delay: 0.9s; }
+.pt-ornament.o4 { animation-delay: 1.35s; }
+@keyframes ptStarGlow {
+    0%, 100% { opacity: 0.85; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes ptOrnamentTwinkle {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+@media (max-width: 767.98px) {
+    .pt-xmas-tree-corner { left: 10px; bottom: 72px; width: 56px; }
 }
