@@ -560,10 +560,24 @@
             try { sessionStorage.setItem('pt_festive_dismissed', '1'); } catch (err) { }
         }
 
+        function animateAnnivCounter() {
+            const numEl = overlay.querySelector('.pt-anniv-num');
+            if (!numEl) return;
+            const target = parseInt(numEl.getAttribute('data-target') || '2', 10);
+            let current = 0;
+            numEl.textContent = '0+';
+            const step = setInterval(function () {
+                current++;
+                numEl.textContent = current + '+';
+                if (current >= target) clearInterval(step);
+            }, 220);
+        }
+
         function openFestive() {
             overlay.classList.add('active');
             overlay.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            animateAnnivCounter();
         }
 
         if (giftBtn) {
