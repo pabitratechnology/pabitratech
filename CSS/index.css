@@ -3902,3 +3902,304 @@ html[data-theme="light"] .hero-trust-pill {
     border-bottom: 2px solid #00C4FF !important;
     background: rgba(0, 196, 255, 0.08) !important;
 }
+
+/* ── 9. Digital Marketing Defined By Results (#process) ─────────────────── */
+.pt-results-process {
+    position: relative;
+    padding: 84px 0 !important;
+    background:
+        radial-gradient(circle at 15% 30%, rgba(0, 196, 255, 0.1), transparent 48%),
+        radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.1), transparent 48%),
+        linear-gradient(180deg, #071426 0%, #0a192f 100%) !important;
+    border-top: 1px solid rgba(0, 196, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 196, 255, 0.14);
+}
+.pt-results-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+.pt-results-title {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+.pt-results-title span {
+    color: #00C4FF;
+}
+.pt-results-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+.pt-results-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.pt-results-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.pt-rbar {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pt-rbar-fill {
+    width: var(--bar-w, 90%);
+    background: var(--bar-bg, linear-gradient(90deg, #00C4FF, #0284c7));
+    border-radius: 9px 999px 999px 9px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease;
+}
+.pt-rbar:hover .pt-rbar-fill {
+    transform: translateX(4px);
+}
+.pt-results-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.pt-rcard {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(12, 29, 58, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 196, 255, 0.22);
+    border-top: 2px solid #00C4FF;
+    border-right: 3px solid #38bdf8;
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pt-rcard:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 196, 255, 0.14);
+}
+.pt-rcard-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: rgba(0, 196, 255, 0.12);
+    border: 1px solid rgba(0, 196, 255, 0.32);
+    color: #00C4FF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+.pt-rcard h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin: 0 0 4px;
+}
+.pt-rcard p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* ── 10. Vertical Tech Capsules (#tech-stack) ───────────────────────────── */
+.pt-tech-capsules {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+.pt-tech-capsule {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 14px;
+    border-radius: 999px;
+    background: rgba(12, 29, 58, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 196, 255, 0.22);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.pt-tech-capsule:hover {
+    transform: translateY(-6px);
+    border-color: #00C4FF;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 196, 255, 0.2);
+}
+.pt-cap-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+}
+.pt-tech-capsule strong {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+}
+.pt-tech-capsule span {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #bfd1ea;
+}
+@media (max-width: 991.98px) {
+    .pt-tech-capsules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .pt-tech-capsules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── 11. Editorial Split-View FAQ Showcase (#faq) ───────────────────────── */
+.pt-faq-section {
+    position: relative;
+    padding: 84px 0 !important;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(0, 196, 255, 0.1), transparent 50%),
+        linear-gradient(180deg, #061224 0%, #0a192f 100%) !important;
+    border-top: 1px solid rgba(0, 196, 255, 0.14);
+}
+.pt-faq-header {
+    position: relative;
+    padding-top: 22px;
+}
+.pt-faq-watermark {
+    position: absolute;
+    top: -14px;
+    left: 0;
+    font-size: clamp(3.2rem, 6vw, 4.8rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(0, 196, 255, 0.25);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+}
+.pt-faq-title {
+    position: relative;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+.pt-faq-title span { color: #00C4FF; }
+.pt-faq-accordion .accordion-item {
+    background: rgba(12, 29, 58, 0.78) !important;
+    border: 1px solid rgba(0, 196, 255, 0.18) !important;
+    border-radius: 14px !important;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+.pt-faq-accordion .accordion-button {
+    background: transparent !important;
+    color: #e6f0ff !important;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 16px 20px;
+    box-shadow: none !important;
+}
+.pt-faq-accordion .accordion-button:not(.collapsed) {
+    background: linear-gradient(90deg, #0284c7, #0ea5e9) !important;
+    color: #ffffff !important;
+}
+.pt-faq-accordion .accordion-button::after {
+    filter: brightness(0) invert(1);
+}
+.pt-faq-accordion .accordion-body {
+    color: #cbd5e1 !important;
+    line-height: 1.65;
+    padding: 16px 20px;
+}
+.pt-faq-visuals {
+    position: relative;
+    padding-bottom: 72px;
+}
+.pt-faq-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 196, 255, 0.28);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+}
+.pt-faq-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+.pt-faq-card-back {
+    width: 72%;
+}
+.pt-faq-card-front {
+    position: relative;
+    width: 68%;
+    margin-left: auto;
+    margin-top: -110px;
+    z-index: 2;
+}
+.pt-faq-qbadge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00C4FF, #0284c7);
+    color: #051326;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 20px rgba(0, 196, 255, 0.45);
+}
+.pt-faq-help-pill {
+    position: relative;
+    z-index: 3;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: rgba(12, 29, 58, 0.92);
+    border: 1px solid rgba(0, 196, 255, 0.3);
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+.pt-faq-help-pill strong {
+    display: block;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+.pt-faq-help-pill small {
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
