@@ -526,5 +526,50 @@ document.addEventListener('DOMContentLoaded', function() {
             node.addEventListener('click', () => highlightCap(node.dataset.cap));
         });
     }
+
+    // 12. Interactive Client Testimonials Spotlight + Roster
+    const testiItems = document.querySelectorAll('#ptTestiRoster .pt-testi-item');
+    const testiQuote = document.getElementById('ptTestiQuote');
+    const testiName = document.getElementById('ptTestiName');
+    const testiRole = document.getElementById('ptTestiRole');
+    const testiAvatar = document.getElementById('ptTestiAvatar');
+    const testiImpact = document.getElementById('ptTestiImpact');
+    const testiCounter = document.getElementById('ptTestiCounter');
+    const testiPrev = document.getElementById('ptTestiPrev');
+    const testiNext = document.getElementById('ptTestiNext');
+
+    if (testiItems.length && testiQuote) {
+        let tIdx = 0;
+        let tTimer = null;
+
+        function setTestimonial(idx) {
+            tIdx = ((idx % testiItems.length) + testiItems.length) % testiItems.length;
+            const item = testiItems[tIdx];
+            testiItems.forEach((el, i) => el.classList.toggle('is-active', i === tIdx));
+            testiQuote.textContent = item.dataset.quote || '';
+            if (testiName) testiName.textContent = item.dataset.name || '';
+            if (testiRole) testiRole.textContent = item.dataset.role || '';
+            if (testiAvatar) {
+                testiAvatar.src = item.dataset.avatar || '';
+                testiAvatar.alt = item.dataset.name || 'Client';
+            }
+            if (testiImpact) testiImpact.textContent = item.dataset.impact || '';
+            if (testiCounter) testiCounter.textContent = `${String(tIdx + 1).padStart(2, '0')} / ${String(testiItems.length).padStart(2, '0')}`;
+        }
+
+        function startTestiAuto() {
+            clearInterval(tTimer);
+            tTimer = setInterval(() => setTestimonial(tIdx + 1), 6000);
+        }
+
+        testiItems.forEach((item, i) => {
+            item.addEventListener('click', () => { setTestimonial(i); startTestiAuto(); });
+        });
+        if (testiPrev) testiPrev.addEventListener('click', () => { setTestimonial(tIdx - 1); startTestiAuto(); });
+        if (testiNext) testiNext.addEventListener('click', () => { setTestimonial(tIdx + 1); startTestiAuto(); });
+
+        setTestimonial(0);
+        startTestiAuto();
+    }
 });
 

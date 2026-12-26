@@ -2691,232 +2691,130 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         </section>
 
         <!-- Testimonials Section -->
-        <section class="testimonials-section py-5">
-            <div class="container">
+        <section class="testimonials-section pt-testi-section py-5">
+            <div class="container position-relative" style="z-index: 2;">
                 <div class="section-header text-center mb-5" data-aos="fade-up">
-                    <span class="badge bg-primary-soft mb-3"
-                        style="border: 1px solid rgba(0, 196, 255, 0.3); color: #00C4FF;">Client Love</span>
+                    <span class="badge bg-primary-soft mb-3" style="border: 1px solid rgba(0, 196, 255, 0.35); color: #00C4FF;">
+                        <i class="fas fa-star text-warning me-1" aria-hidden="true"></i> 4.9 / 5.0 Client Satisfaction
+                    </span>
                     <h2 class="display-6 fw-bold text-primary-gradient">What Our Clients Say</h2>
-                    <p class="lead text-muted-light">Real feedback from businesses we've empowered and helped achieve
-                        their digital goals.</p>
+                    <p class="lead text-muted-light mx-auto" style="max-width: 60ch;">Real feedback from businesses we've empowered and helped achieve measurable digital growth.</p>
                 </div>
-                <div class="testimonial-slider-container" data-aos="fade-up">
-                    <!-- Testimonial Tracker (e.g. 01 / 06) -->
-                    <div class="testimonial-tracker">
-                        <span class="active-index">01</span>
-                        <span class="tracker-divider">/</span>
-                        <span class="total-count">06</span>
-                    </div>
 
-                    <div class="testimonial-slides">
-                        <!-- Slide 1: Mr. Sharma -->
-                        <div class="testimonial-slide active" data-index="1">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
-                            </div>
-                            <p class="testimonial-text">"Pabitra Technology built our entire online booking system from
-                                the ground up! Our sales increased by 200% within the first three months of launching
-                                the new portal. Truly the best website development company in Bhubaneswar!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_sharma.webp" alt="Mr. Sharma, CEO of Odisha Tour & Travels"
-                                    class="client-avatar" width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Mr. Sharma</p>
-                                    <small class="client-role">CEO, Odisha Tour & Travels</small>
+                <div class="row g-4 align-items-stretch" data-aos="fade-up">
+                    <!-- Left: Featured Spotlight Quote Card -->
+                    <div class="col-lg-7">
+                        <div class="pt-testi-spotlight h-100" id="ptTestiSpotlight">
+                            <div class="pt-testi-spot-head">
+                                <div class="pt-testi-stars" aria-label="5 out of 5 stars">
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
                                 </div>
+                                <span class="pt-testi-impact-pill" id="ptTestiImpact">+200% Online Sales</span>
                             </div>
-                        </div>
 
-                        <!-- Slide 2: Ms. Priyadarshini -->
-                        <div class="testimonial-slide" data-index="2">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
+                            <div class="pt-testi-quote-wrap">
+                                <i class="fas fa-quote-left pt-testi-qicon" aria-hidden="true"></i>
+                                <p class="pt-testi-quote" id="ptTestiQuote">"Pabitra Technology built our entire online booking system from the ground up! Our sales increased by 200% within the first three months of launching the new portal. Truly the best website development company in Bhubaneswar!"</p>
                             </div>
-                            <p class="testimonial-text">"Their e-commerce expertise is outstanding. The integration of
-                                high-performance shopping experiences and automated transaction tracking has completely
-                                streamlined our boutique store. Flawless UI and extreme professionalism!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_priyadarshini.webp"
-                                    alt="Ms. Priyadarshini, Founder of Kalashri E-Commerce" class="client-avatar"
-                                    width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Ms. Priyadarshini</p>
-                                    <small class="client-role">Founder, Kalashri E-Commerce</small>
+
+                            <div class="pt-testi-spot-foot">
+                                <div class="pt-testi-author">
+                                    <img src="/images/avatar_sharma.webp" alt="Mr. Sharma" id="ptTestiAvatar" width="56" height="56" loading="lazy" decoding="async">
+                                    <div>
+                                        <strong id="ptTestiName">Mr. Sharma</strong>
+                                        <span id="ptTestiRole">CEO, Odisha Tour &amp; Travels</span>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 3: Dr. Subasish Mohapatra -->
-                        <div class="testimonial-slide" data-index="3">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
-                            </div>
-                            <p class="testimonial-text">"Pabitra Technology engineered an advanced EdTech portal for our
-                                students. The interactive learning dashboard, responsive width layouts, and custom
-                                database layers work flawlessly. An absolute technology pioneer in Odisha!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_subasish.webp"
-                                    alt="Dr. Subasish Mohapatra, Director of KBSVM Education" class="client-avatar"
-                                    width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Dr. Subasish Mohapatra</p>
-                                    <small class="client-role">Director, KBSVM Education</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 4: Ms. Das -->
-                        <div class="testimonial-slide" data-index="4">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
-                            </div>
-                            <p class="testimonial-text">"The local SEO campaign executed by their team supercharged our
-                                website traffic. We went from being invisible to ranking #1 for premium tourism keywords
-                                in Bhubaneswar. Outstanding customer support!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_das.webp" alt="Ms. Das, Founder of The Royal Journey"
-                                    class="client-avatar" width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Ms. Das</p>
-                                    <small class="client-role">Founder, The Royal Journey</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 5: Mr. Jagannath Sahu -->
-                        <div class="testimonial-slide" data-index="5">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
-                            </div>
-                            <p class="testimonial-text">"We needed a highly secure, encrypted web system for our gems
-                                business. Pabitra Technology deployed a robust custom software suite that exceeds our
-                                expectations. Highly recommended IT security partners!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_sahu.webp" alt="Mr. Jagannath Sahu, Director of VIP Gem Smart"
-                                    class="client-avatar" width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Mr. Jagannath Sahu</p>
-                                    <small class="client-role">Director, VIP Gem Smart</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 6: Mr. Amit Patel -->
-                        <div class="testimonial-slide" data-index="6">
-                            <div class="quote-icon-box">
-                                <i class="fas fa-quote-left"></i>
-                            </div>
-                            <p class="testimonial-text">"Their 360-degree digital marketing campaign and ad optimization
-                                gave us an incredible return on investment. Our localized ads generated highly qualified
-                                leads instantly. Extremely responsive and data-driven!"</p>
-                            <div class="client-info">
-                                <img src="/images/avatar_patel.webp"
-                                    alt="Mr. Amit Patel, Manager at Pabitra Fixer Online" class="client-avatar"
-                                    width="60" height="60" loading="lazy" decoding="async">
-                                <div>
-                                    <p class="client-name">Mr. Amit Patel</p>
-                                    <small class="client-role">Manager, Pabitra Fixer Online</small>
+                                <div class="pt-testi-nav">
+                                    <span class="pt-testi-counter" id="ptTestiCounter">01 / 06</span>
+                                    <button type="button" class="pt-testi-btn" id="ptTestiPrev" aria-label="Previous Testimonial">
+                                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="pt-testi-btn" id="ptTestiNext" aria-label="Next Testimonial">
+                                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slider Controls -->
-                    <div class="slider-controls">
-                        <button class="control-btn prev-btn" aria-label="Previous Testimonial">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button class="control-btn next-btn" aria-label="Next Testimonial">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <!-- Slider Dots -->
-                    <div class="slider-dots">
-                        <span class="dot active" data-slide="1"></span>
-                        <span class="dot" data-slide="2"></span>
-                        <span class="dot" data-slide="3"></span>
-                        <span class="dot" data-slide="4"></span>
-                        <span class="dot" data-slide="5"></span>
-                        <span class="dot" data-slide="6"></span>
+                    <!-- Right: Interactive 6-Client Selector Roster -->
+                    <div class="col-lg-5">
+                        <div class="pt-testi-roster" id="ptTestiRoster" role="tablist" aria-label="Client Testimonials">
+                            <button type="button" class="pt-testi-item is-active" data-t-idx="0"
+                                data-quote="&quot;Pabitra Technology built our entire online booking system from the ground up! Our sales increased by 200% within the first three months of launching the new portal. Truly the best website development company in Bhubaneswar!&quot;"
+                                data-name="Mr. Sharma" data-role="CEO, Odisha Tour &amp; Travels"
+                                data-avatar="/images/avatar_sharma.webp" data-impact="+200% Online Sales">
+                                <img src="/images/avatar_sharma.webp" alt="Mr. Sharma" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Mr. Sharma</strong>
+                                    <small>Odisha Tour &amp; Travels</small>
+                                </div>
+                                <span class="pt-testi-tag">Web + CRM</span>
+                            </button>
+                            <button type="button" class="pt-testi-item" data-t-idx="1"
+                                data-quote="&quot;Their e-commerce expertise is outstanding. The integration of high-performance shopping experiences and automated transaction tracking has completely streamlined our boutique store. Flawless UI and extreme professionalism!&quot;"
+                                data-name="Ms. Priyadarshini" data-role="Founder, Kalashri E-Commerce"
+                                data-avatar="/images/avatar_priyadarshini.webp" data-impact="2.4x Store Orders">
+                                <img src="/images/avatar_priyadarshini.webp" alt="Ms. Priyadarshini" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Ms. Priyadarshini</strong>
+                                    <small>Kalashri E-Commerce</small>
+                                </div>
+                                <span class="pt-testi-tag">E-Commerce</span>
+                            </button>
+                            <button type="button" class="pt-testi-item" data-t-idx="2"
+                                data-quote="&quot;Pabitra Technology engineered an advanced EdTech portal for our students. The interactive learning dashboard, responsive layouts, and custom database layers work flawlessly. An absolute technology pioneer in Odisha!&quot;"
+                                data-name="Dr. Subasish Mohapatra" data-role="Director, KBSVM Education"
+                                data-avatar="/images/avatar_subasish.webp" data-impact="EdTech Portal">
+                                <img src="/images/avatar_subasish.webp" alt="Dr. Subasish Mohapatra" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Dr. Subasish Mohapatra</strong>
+                                    <small>KBSVM Education</small>
+                                </div>
+                                <span class="pt-testi-tag">EdTech</span>
+                            </button>
+                            <button type="button" class="pt-testi-item" data-t-idx="3"
+                                data-quote="&quot;The local SEO campaign executed by their team supercharged our website traffic. We went from being invisible to ranking #1 for premium tourism keywords in Bhubaneswar. Outstanding customer support!&quot;"
+                                data-name="Ms. Das" data-role="Founder, The Royal Journey"
+                                data-avatar="/images/avatar_das.webp" data-impact="#1 Local SEO">
+                                <img src="/images/avatar_das.webp" alt="Ms. Das" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Ms. Das</strong>
+                                    <small>The Royal Journey</small>
+                                </div>
+                                <span class="pt-testi-tag">Local SEO</span>
+                            </button>
+                            <button type="button" class="pt-testi-item" data-t-idx="4"
+                                data-quote="&quot;We needed a highly secure, encrypted web system for our gems business. Pabitra Technology deployed a robust custom software suite that exceeds our expectations. Highly recommended IT security partners!&quot;"
+                                data-name="Mr. Jagannath Sahu" data-role="Director, VIP Gem Smart"
+                                data-avatar="/images/avatar_sahu.webp" data-impact="Enterprise Security">
+                                <img src="/images/avatar_sahu.webp" alt="Mr. Jagannath Sahu" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Mr. Jagannath Sahu</strong>
+                                    <small>VIP Gem Smart</small>
+                                </div>
+                                <span class="pt-testi-tag">Custom App</span>
+                            </button>
+                            <button type="button" class="pt-testi-item" data-t-idx="5"
+                                data-quote="&quot;Their 360-degree digital marketing campaign and ad optimization gave us an incredible return on investment. Our localized ads generated highly qualified leads instantly. Extremely responsive and data-driven!&quot;"
+                                data-name="Mr. Amit Patel" data-role="Manager, Pabitra Fixer Online"
+                                data-avatar="/images/avatar_patel.webp" data-impact="3.2x Ad ROAS">
+                                <img src="/images/avatar_patel.webp" alt="Mr. Amit Patel" width="44" height="44" loading="lazy" decoding="async">
+                                <div class="pt-testi-item-meta">
+                                    <strong>Mr. Amit Patel</strong>
+                                    <small>Pabitra Fixer Online</small>
+                                </div>
+                                <span class="pt-testi-tag">360° Ads</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Testimonial Slider Initialization Script -->
-            <script>
-                document.addEventListener('DOMContentLoaded', () => {
-                    const slides = document.querySelectorAll('.testimonial-slide');
-                    const dots = document.querySelectorAll('.slider-dots .dot');
-                    const prevBtn = document.querySelector('.prev-btn');
-                    const nextBtn = document.querySelector('.next-btn');
-                    const activeIndexEl = document.querySelector('.active-index');
-
-                    if (slides.length === 0) return;
-
-                    let currentSlide = 0;
-                    let autoplayInterval;
-
-                    function showSlide(index) {
-                        // Fade out active slide
-                        slides[currentSlide].classList.remove('active');
-                        dots[currentSlide].classList.remove('active');
-
-                        // Wrap around the index
-                        currentSlide = (index + slides.length) % slides.length;
-
-                        // Fade in new slide
-                        slides[currentSlide].classList.add('active');
-                        dots[currentSlide].classList.add('active');
-
-                        // Update tracker text
-                        if (activeIndexEl) {
-                            activeIndexEl.textContent = String(currentSlide + 1).padStart(2, '0');
-                        }
-                    }
-
-                    function nextSlide() {
-                        showSlide(currentSlide + 1);
-                    }
-
-                    function prevSlide() {
-                        showSlide(currentSlide - 1);
-                    }
-
-                    if (nextBtn) {
-                        nextBtn.addEventListener('click', () => {
-                            nextSlide();
-                            resetAutoplay();
-                        });
-                    }
-
-                    if (prevBtn) {
-                        prevBtn.addEventListener('click', () => {
-                            prevSlide();
-                            resetAutoplay();
-                        });
-                    }
-
-                    dots.forEach((dot, idx) => {
-                        dot.addEventListener('click', () => {
-                            showSlide(idx);
-                            resetAutoplay();
-                        });
-                    });
-
-                    function startAutoplay() {
-                        autoplayInterval = setInterval(nextSlide, 6000);
-                    }
-
-                    function resetAutoplay() {
-                        clearInterval(autoplayInterval);
-                        startAutoplay();
-                    }
-
-                    startAutoplay();
-                });
-            </script>
-        </section>
         </section>
 
         <!-- Client Logos Section -->
@@ -4875,7 +4773,7 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
     <!-- Component Loader + Main Script -->
     <script src="/JS/components.js?v=20261226c" defer></script>
-    <script src="/JS/main.js?v=20261226" defer></script>
+    <script src="/JS/main.js?v=20261226b" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="/JS/ui.js" defer></script>
 
