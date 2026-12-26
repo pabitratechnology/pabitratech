@@ -129,6 +129,14 @@ try {
     });
 } catch (e) {}
 
+// Auto-register 20 Website Design & Digital Marketing SEO pages from scripts/web_marketing_20_data.js
+try {
+    const webMkt20 = require('./scripts/web_marketing_20_data');
+    webMkt20.forEach(item => {
+        FILE_MAP[`${item.slug}.html`] = `${item.slug}/index.html`;
+    });
+} catch (e) {}
+
 if (!fs.existsSync(HEADER_PATH) || !fs.existsSync(FOOTER_PATH)) {
     console.error('Error: header.html or footer.html not found in /components/ directory.');
     process.exit(1);
