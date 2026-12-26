@@ -1487,3 +1487,106 @@ html[data-theme="light"] .logo-light { display: block; }
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     pointer-events: none;
 }
+
+/* ================================================================
+   INLINE SERVICE & INDUSTRY INQUIRY FORM
+   ================================================================ */
+.pt-inline-inquiry-section {
+    position: relative;
+    padding: 72px 0;
+    background:
+        radial-gradient(circle at 15% 30%, rgba(0, 196, 255, 0.12), transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(245, 203, 105, 0.08), transparent 48%),
+        linear-gradient(180deg, #061224 0%, #0a192f 100%);
+    border-top: 1px solid rgba(0, 196, 255, 0.16);
+}
+.pt-inline-inquiry-card {
+    background: rgba(12, 29, 58, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 196, 255, 0.28);
+    border-top: 3px solid #00C4FF;
+    border-radius: 22px;
+    padding: 36px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+.pt-inline-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00C4FF;
+    background: rgba(0, 196, 255, 0.12);
+    border: 1px solid rgba(0, 196, 255, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+.pt-inline-title {
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+.pt-inline-title span { color: #00C4FF; }
+.pt-inline-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pt-inline-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+.pt-inline-checklist li i { color: #22c55e; }
+.pt-inline-contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+.pt-inline-contact-strip a {
+    color: #7dd3fc;
+    text-decoration: none;
+    font-weight: 600;
+}
+.pt-inline-contact-strip a:hover { text-decoration: underline; }
+.pt-inline-inquiry-form .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+.pt-inline-inquiry-form .form-control,
+.pt-inline-inquiry-form .form-select {
+    background: rgba(6, 16, 33, 0.85);
+    border: 1px solid rgba(0, 196, 255, 0.25);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+}
+.pt-inline-inquiry-form .form-control::placeholder { color: #64748b; }
+.pt-inline-inquiry-form .form-control:focus,
+.pt-inline-inquiry-form .form-select:focus {
+    background: rgba(6, 16, 33, 0.95);
+    border-color: #00C4FF;
+    box-shadow: 0 0 0 0.2rem rgba(0, 196, 255, 0.18);
+    color: #ffffff;
+}
+@media (max-width: 767.98px) {
+    .pt-inline-inquiry-card { padding: 24px 18px; }
+}

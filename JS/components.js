@@ -424,7 +424,58 @@
         });
     }
 
-    // ── 8. Festive Special Offer Popup Modal ────────────────────────────────
+    // ── 8. Inline Service & Industry Inquiry Forms ──────────────────────────
+    function initInlineInquiryForms() {
+        const forms = document.querySelectorAll('.pt-inline-inquiry-form');
+        if (!forms.length) return;
+
+        forms.forEach(form => {
+            const messagesEl = form.querySelector('.pt-inline-messages');
+            const submitBtn = form.querySelector('.pt-inline-submit-btn');
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    if (messagesEl) {
+                        messagesEl.innerHTML = '<div class="alert alert-warning small p-2" role="alert">Please fill in your name, email, and phone number before submitting.</div>';
+                    }
+                    return;
+                }
+
+                const origHtml = submitBtn ? submitBtn.innerHTML : 'Send Request';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i>Sending Request...';
+                }
+                if (messagesEl) messagesEl.innerHTML = '';
+
+                const payload = Object.fromEntries(new FormData(form).entries());
+                payload.formType = payload.service ? `Inquiry: ${payload.service}` : 'Service / Industry Inquiry';
+                payload.pageUrl = window.location.href;
+
+                try {
+                    const result = await window.PTSubmitForm(payload);
+                    if (messagesEl) {
+                        window.PTRenderFormSummary(messagesEl, payload, result);
+                        messagesEl.setAttribute('aria-live', 'polite');
+                        try { messagesEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { }
+                    }
+                    if (result.ok) {
+                        form.reset();
+                        form.classList.remove('was-validated');
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origHtml;
+                    }
+                }
+            });
+        });
+    }
+
+    // ── 9. Festive Special Offer Popup Modal ────────────────────────────────
     function initFestiveModal() {
         const overlay = document.getElementById('ptFestiveOverlay');
         if (!overlay) return;
@@ -498,6 +549,7 @@
         initAuditModal();
         initBackToTop();
         initNewsletterForm();
+        initInlineInquiryForms();
         initFestiveModal();
     }
 

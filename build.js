@@ -304,7 +304,7 @@ htmlFiles.forEach(filePath => {
     content = content.replace(/\s*<link[^>]*href=["'][^"']*CSS\/(?:globals|components|advanced|landing|core\.min)\.css["'][^>]*>\r?\n?/gi, '\n');
     content = content.replace('</head>', '    <link rel="stylesheet" href="/CSS/core.min.css">\n</head>');
     content = content.replace(/href=["']\/CSS\/index\.css["']/gi, 'href="/CSS/index.min.css"');
-    content = content.replace(/src=["']\/JS\/components\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/components.js?v=20261226c"');
+    content = content.replace(/src=["']\/JS\/components\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/components.js?v=20261226d"');
     content = content.replace(/src=["']\/JS\/main\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/main.js?v=20261226b"');
 
     // 6b. Remove stray whatsapp-float outside footer component & normalize heading order + above-fold delays
@@ -393,7 +393,85 @@ htmlFiles.forEach(filePath => {
         );
     }
 
-    // 7d. Normalize <link rel="canonical"> and <meta property="og:url"> to clean URLs for Bing/Google indexing
+    // 7d. Inject inline consultation & quote form on all service, industry, and landing pages
+    const isServiceOrIndustryPage = !/^(?:404|new|index|about.*|blog.*|careers|case-studies|contact|faqs|partners|portfolio|privacy|terms)\.html$/i.test(fileName);
+    content = content.replace(/\s*<!-- PT_INLINE_INQUIRY_START -->[\s\S]*?<!-- PT_INLINE_INQUIRY_END -->\r?\n?/gi, '\n');
+    if (isServiceOrIndustryPage && /<\/main>/i.test(content)) {
+        const titleMatch = content.match(/<title>([^<]+)<\/title>/i);
+        const rawTopic = titleMatch ? titleMatch[1].split('|')[0].split('—')[0].trim() : 'Our Services';
+        const safeTopic = rawTopic.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const inlineFormBlock = `<!-- PT_INLINE_INQUIRY_START -->
+        <section class="pt-inline-inquiry-section" id="pt-inline-inquiry">
+            <div class="container">
+                <div class="pt-inline-inquiry-card">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-5">
+                            <div class="pt-inline-eyebrow"><i class="fas fa-paper-plane" aria-hidden="true"></i> Free Consultation &amp; Quote</div>
+                            <h2 class="pt-inline-title">Get a Custom Proposal for <span>${safeTopic}</span></h2>
+                            <p class="small text-muted-light mb-3">Share your project goals and receive a clear scope, timeline, and transparent cost breakdown directly in your inbox.</p>
+                            <ul class="pt-inline-checklist">
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Architecture &amp; cost estimate within 24 hours</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> 100% source code, domain &amp; account ownership</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Direct email &amp; WhatsApp confirmation</li>
+                            </ul>
+                            <div class="pt-inline-contact-strip">
+                                <span><i class="fas fa-phone-alt me-1 text-info" aria-hidden="true"></i> <a href="tel:+918926256472">+91 8926256472</a></span>
+                                <span><i class="fas fa-envelope me-1 text-info" aria-hidden="true"></i> <a href="mailto:analyticspabitratech@gmail.com">analyticspabitratech@gmail.com</a></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <form class="pt-inline-inquiry-form" action="https://formsubmit.co/analyticspabitratech@gmail.com" method="POST" novalidate>
+                                <input type="hidden" name="service" value="${safeTopic}">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="ptInqName">Full Name *</label>
+                                        <input type="text" class="form-control" id="ptInqName" name="name" placeholder="Your full name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="ptInqEmail">Work Email *</label>
+                                        <input type="email" class="form-control" id="ptInqEmail" name="email" placeholder="you@company.com" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="ptInqPhone">Phone / WhatsApp *</label>
+                                        <input type="tel" class="form-control" id="ptInqPhone" name="phone" placeholder="+91 98XXXXXXXX" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="ptInqBudget">Estimated Budget</label>
+                                        <select class="form-select" id="ptInqBudget" name="budget">
+                                            <option value="₹15,000 – ₹45,000">₹15,000 – ₹45,000</option>
+                                            <option value="₹45,000 – ₹1,20,000" selected>₹45,000 – ₹1,20,000</option>
+                                            <option value="₹1,20,000 – ₹2,50,000">₹1,20,000 – ₹2,50,000</option>
+                                            <option value="₹2,50,000+">₹2,50,000+ (Enterprise)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="ptInqWebsite">Company or Website URL (Optional)</label>
+                                        <input type="text" class="form-control" id="ptInqWebsite" name="website" placeholder="https://yourcompany.com">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="ptInqMessage">Project Requirements</label>
+                                        <textarea class="form-control" id="ptInqMessage" name="message" rows="3" placeholder="Tell us about your timeline, features, or marketing goals..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-cta-accent w-100 py-2.5 fw-bold pt-inline-submit-btn">
+                                            Send Request to Our Team <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="pt-inline-messages"></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PT_INLINE_INQUIRY_END -->\n    </main>`;
+        content = content.replace(/<\/main>/i, inlineFormBlock);
+    }
+
+    // 7e. Normalize <link rel="canonical"> and <meta property="og:url"> to clean URLs for Bing/Google indexing
     const targetRel = FILE_MAP[fileName];
     if (targetRel && targetRel !== '404.html') {
         const cleanPath = targetRel === 'index.html' ? '' : targetRel.replace(/index\.html$/, '');
