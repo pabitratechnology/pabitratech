@@ -2865,74 +2865,120 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         </section> -->
 
         <!-- Section 3: Behind the Code - Stepper Timeline -->
-        <section id="project-lifecycle" class="lifecycle-section bg-dark py-5 border-bottom border-secondary-glow">
-            <div class="container">
+        <!-- Behind The Code: Interactive 5-Stage Engineering Pipeline -->
+        <section id="project-lifecycle" class="lifecycle-section pt-lc-section py-5 border-bottom border-secondary-glow">
+            <div class="container position-relative" style="z-index: 2;">
                 <div class="section-header text-center mb-5" data-aos="fade-up">
-                    <span class="badge bg-primary-soft mb-3">Our Process</span>
+                    <span class="badge bg-primary-soft mb-3" style="border: 1px solid rgba(0, 196, 255, 0.35); color: #00C4FF;">
+                        <i class="fas fa-code-branch me-1" aria-hidden="true"></i> Engineering Pipeline
+                    </span>
                     <h2 class="display-6 fw-bold text-primary-gradient">Behind The Code: Project Lifecycle</h2>
-                    <p class="lead">How our expert IT and marketing software teams guarantee absolute deployment
-                        success, from initial discovery to international launch.</p>
+                    <p class="lead text-muted-light mx-auto" style="max-width: 62ch;">How our expert IT and marketing software teams guarantee deployment success—from initial discovery to global scale.</p>
                 </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-9" data-aos="fade-up">
-                        <div class="lifecycle-timeline">
 
-                            <!-- Step 1 -->
-                            <div class="lifecycle-step">
-                                <div class="lifecycle-card">
-                                    <h3 class="h5 fw-bold text-light mb-2"><span class="text-primary-gradient">01.</span>
-                                        Strategic Discovery & Local Mapping</h3>
-                                    <p class="small text-muted-light mb-0">We scan target keyword opportunities,
-                                        regional user search queries, and draft full-funnel strategy maps tailored for
-                                        the local market.</p>
-                                </div>
+                <!-- Interactive Stepper Track -->
+                <div class="pt-lc-stepper mb-4" id="ptLcStepper" role="tablist" aria-label="Project Lifecycle Stages" data-aos="fade-up">
+                    <div class="pt-lc-track" aria-hidden="true"><span id="ptLcProgress" style="width: 0%;"></span></div>
+                    <button type="button" class="pt-lc-node is-active" data-lc-idx="0" role="tab" aria-selected="true">
+                        <span class="pt-lc-num">01</span>
+                        <span class="pt-lc-label">Discovery</span>
+                    </button>
+                    <button type="button" class="pt-lc-node" data-lc-idx="1" role="tab" aria-selected="false">
+                        <span class="pt-lc-num">02</span>
+                        <span class="pt-lc-label">UI/UX</span>
+                    </button>
+                    <button type="button" class="pt-lc-node" data-lc-idx="2" role="tab" aria-selected="false">
+                        <span class="pt-lc-num">03</span>
+                        <span class="pt-lc-label">Engineering</span>
+                    </button>
+                    <button type="button" class="pt-lc-node" data-lc-idx="3" role="tab" aria-selected="false">
+                        <span class="pt-lc-num">04</span>
+                        <span class="pt-lc-label">Security &amp; QA</span>
+                    </button>
+                    <button type="button" class="pt-lc-node" data-lc-idx="4" role="tab" aria-selected="false">
+                        <span class="pt-lc-num">05</span>
+                        <span class="pt-lc-label">Cloud Scale</span>
+                    </button>
+                </div>
+
+                <!-- Active Stage Console -->
+                <div class="pt-lc-console mb-4" data-aos="fade-up">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <div class="pt-lc-stage-badge" id="ptLcBadge">STAGE 01 / 05 · STRATEGY &amp; SEO MAPPING</div>
+                            <h3 class="pt-lc-title" id="ptLcTitle">01. Strategic Discovery &amp; Local Mapping</h3>
+                            <p class="pt-lc-desc" id="ptLcDesc">We scan target keyword opportunities, regional user search queries, and draft full-funnel strategy maps tailored for the local and global market.</p>
+                            <ul class="pt-lc-deliverables" id="ptLcDeliverables">
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Competitor &amp; SERP keyword gap audit</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Information architecture &amp; conversion funnel blueprint</li>
+                                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Milestone scope, tech stack &amp; SLA sign-off</li>
+                            </ul>
+                            <div class="pt-lc-tools" id="ptLcTools">
+                                <span>Search Console</span><span>GA4 &amp; GTM</span><span>Schema Map</span>
                             </div>
-
-                            <!-- Step 2 -->
-                            <div class="lifecycle-step">
-                                <div class="lifecycle-card">
-                                    <h3 class="h5 fw-bold text-light mb-2"><span class="text-primary-gradient">02.</span>
-                                        Advanced Prototyping & UI/UX</h3>
-                                    <p class="small text-muted-light mb-0">Our graphic designers craft custom responsive
-                                        frames, checking contrast ratios, accessibility guidelines, and premium branding
-                                        parameters.</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 3 -->
-                            <div class="lifecycle-step">
-                                <div class="lifecycle-card">
-                                    <h3 class="h5 fw-bold text-light mb-2"><span class="text-primary-gradient">03.</span>
-                                        Agile Engineering & Clean Code</h3>
-                                    <p class="small text-muted-light mb-0">Deploying highly componentized frontends
-                                        (React, HTML5) backed by secure database servers (Node.js, PostgreSQL) to ensure
-                                        zero speed bottleneck points.</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 4 -->
-                            <div class="lifecycle-step">
-                                <div class="lifecycle-card">
-                                    <h3 class="h5 fw-bold text-light mb-2"><span class="text-primary-gradient">04.</span>
-                                        Deep Security Auditing & QA</h3>
-                                    <p class="small text-muted-light mb-0">Running end-to-end pen testing, securing API
-                                        gateways, checking responsive width performance on various local mobile layouts.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Step 5 -->
-                            <div class="lifecycle-step">
-                                <div class="lifecycle-card">
-                                    <h3 class="h5 fw-bold text-light mb-2"><span class="text-primary-gradient">05.</span>
-                                        Cloud Deployment & Scale</h3>
-                                    <p class="small text-muted-light mb-0">Setting up secure AWS/Cloudflare networks
-                                        with low-latency CDN endpoints, auto-scaling clusters, and automated backups.
-                                    </p>
-                                </div>
-                            </div>
-
                         </div>
+                        <div class="col-lg-5">
+                            <div class="pt-lc-terminal">
+                                <div class="pt-lc-term-bar">
+                                    <span class="pt-lc-dot bg-danger"></span>
+                                    <span class="pt-lc-dot bg-warning"></span>
+                                    <span class="pt-lc-dot bg-success"></span>
+                                    <small id="ptLcCmd">pabitra-pipeline — discovery.sh</small>
+                                </div>
+                                <div class="pt-lc-term-body" id="ptLcLogs">
+                                    <div><span class="text-info">$</span> audit --keywords "bhubaneswar, odisha, india"</div>
+                                    <div><span class="text-success">&#10003;</span> Mapped 48 high-intent search clusters</div>
+                                    <div><span class="text-success">&#10003;</span> Funnel architecture &amp; KPI baseline locked</div>
+                                    <div><span class="text-warning">&#9679;</span> Status: Ready for UI/UX Prototyping</div>
+                                </div>
+                                <div class="pt-lc-term-foot">
+                                    <span class="pt-lc-status"><i class="fas fa-shield-alt me-1" aria-hidden="true"></i> VERIFIED GATE</span>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="pt-lc-navbtn" id="ptLcPrev" aria-label="Previous Stage"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                                        <button type="button" class="pt-lc-navbtn" id="ptLcNext" aria-label="Next Stage"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All 5 Stages Quick Overview Cards -->
+                <div class="row g-3" id="ptLcMiniGrid" data-aos="fade-up">
+                    <div class="col-md-6 col-lg">
+                        <button type="button" class="pt-lc-minicard is-active" data-lc-idx="0">
+                            <span class="pt-lc-mini-num">01</span>
+                            <strong>Strategic Discovery</strong>
+                            <small>Keywords, user intent &amp; funnel blueprint</small>
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg">
+                        <button type="button" class="pt-lc-minicard" data-lc-idx="1">
+                            <span class="pt-lc-mini-num">02</span>
+                            <strong>Prototyping &amp; UI/UX</strong>
+                            <small>Responsive frames, contrast &amp; brand UI</small>
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg">
+                        <button type="button" class="pt-lc-minicard" data-lc-idx="2">
+                            <span class="pt-lc-mini-num">03</span>
+                            <strong>Agile Engineering</strong>
+                            <small>React, HTML5, Node.js &amp; PostgreSQL</small>
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg">
+                        <button type="button" class="pt-lc-minicard" data-lc-idx="3">
+                            <span class="pt-lc-mini-num">04</span>
+                            <strong>Security &amp; QA</strong>
+                            <small>Pen testing, API auth &amp; mobile QA</small>
+                        </button>
+                    </div>
+                    <div class="col-md-12 col-lg">
+                        <button type="button" class="pt-lc-minicard" data-lc-idx="4">
+                            <span class="pt-lc-mini-num">05</span>
+                            <strong>Cloud Scale</strong>
+                            <small>AWS, Cloudflare CDN &amp; auto backups</small>
+                        </button>
                     </div>
                 </div>
             </div>

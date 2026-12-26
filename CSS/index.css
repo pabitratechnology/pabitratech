@@ -3475,3 +3475,260 @@ html[data-theme="light"] .hero-trust-pill {
     transform: translateX(4px);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
+
+/* ── 6. Behind The Code: Interactive 5-Stage Pipeline Console ───────────── */
+.pt-lc-section {
+    position: relative;
+    padding: 84px 0 !important;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(0, 196, 255, 0.1), transparent 50%),
+        radial-gradient(circle at 18% 80%, rgba(168, 85, 247, 0.08), transparent 48%),
+        linear-gradient(180deg, #050d1a 0%, #091830 100%);
+    overflow: hidden;
+}
+.pt-lc-stepper {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    align-items: start;
+    max-width: 920px;
+    margin: 0 auto;
+}
+.pt-lc-track {
+    position: absolute;
+    top: 21px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    z-index: 1;
+}
+.pt-lc-track span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #00C4FF, #a855f7);
+    transition: width 0.35s ease;
+}
+.pt-lc-node {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #94a3b8;
+}
+.pt-lc-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #0b1c38;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+.pt-lc-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+.pt-lc-node.is-active .pt-lc-num,
+.pt-lc-node:hover .pt-lc-num {
+    background: linear-gradient(135deg, #00C4FF, #0284c7);
+    border-color: #7dd3fc;
+    color: #051326;
+    box-shadow: 0 0 22px rgba(0, 196, 255, 0.45);
+    transform: scale(1.06);
+}
+.pt-lc-node.is-active .pt-lc-label,
+.pt-lc-node:hover .pt-lc-label {
+    color: #00C4FF;
+}
+.pt-lc-console {
+    background: rgba(12, 29, 58, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 196, 255, 0.26);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.pt-lc-stage-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #00C4FF;
+    background: rgba(0, 196, 255, 0.12);
+    border: 1px solid rgba(0, 196, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+.pt-lc-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px;
+}
+.pt-lc-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 16px;
+}
+.pt-lc-deliverables {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.pt-lc-deliverables li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+}
+.pt-lc-deliverables li i {
+    color: #22c55e;
+    font-size: 0.85rem;
+}
+.pt-lc-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pt-lc-tools span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    background: rgba(0, 196, 255, 0.1);
+    border: 1px solid rgba(0, 196, 255, 0.25);
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+.pt-lc-terminal {
+    background: #061021;
+    border: 1px solid rgba(0, 196, 255, 0.24);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+.pt-lc-term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pt-lc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.pt-lc-term-bar small {
+    margin-left: 6px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.pt-lc-term-body {
+    padding: 16px 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: #e2e8f0;
+    min-height: 136px;
+}
+.pt-lc-term-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pt-lc-status {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #4ade80;
+}
+.pt-lc-navbtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 196, 255, 0.35);
+    background: rgba(0, 196, 255, 0.1);
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.pt-lc-navbtn:hover {
+    background: #00C4FF;
+    color: #051326;
+}
+.pt-lc-minicard {
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    background: rgba(12, 29, 58, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px 14px;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.pt-lc-mini-num {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #00C4FF;
+    margin-bottom: 4px;
+}
+.pt-lc-minicard strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+.pt-lc-minicard small {
+    display: block;
+    font-size: 0.74rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+.pt-lc-minicard:hover,
+.pt-lc-minicard.is-active {
+    background: rgba(16, 40, 78, 0.95);
+    border-color: #00C4FF;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+@media (max-width: 767.98px) {
+    .pt-lc-console { padding: 20px 16px; }
+    .pt-lc-label { font-size: 0.68rem; }
+    .pt-lc-num { width: 36px; height: 36px; font-size: 0.78rem; }
+    .pt-lc-track { top: 17px; }
+}

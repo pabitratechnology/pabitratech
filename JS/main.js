@@ -571,5 +571,128 @@ document.addEventListener('DOMContentLoaded', function() {
         setTestimonial(0);
         startTestiAuto();
     }
+
+    // 13. Interactive Behind The Code: 5-Stage Project Lifecycle Console
+    const lcNodes = document.querySelectorAll('#ptLcStepper .pt-lc-node');
+    const lcMiniCards = document.querySelectorAll('#ptLcMiniGrid .pt-lc-minicard');
+    const lcBadge = document.getElementById('ptLcBadge');
+    const lcTitle = document.getElementById('ptLcTitle');
+    const lcDesc = document.getElementById('ptLcDesc');
+    const lcDeliv = document.getElementById('ptLcDeliverables');
+    const lcTools = document.getElementById('ptLcTools');
+    const lcCmd = document.getElementById('ptLcCmd');
+    const lcLogs = document.getElementById('ptLcLogs');
+    const lcProgress = document.getElementById('ptLcProgress');
+    const lcPrev = document.getElementById('ptLcPrev');
+    const lcNext = document.getElementById('ptLcNext');
+
+    const lcStages = [
+        {
+            badge: 'STAGE 01 / 05 · STRATEGY & SEO MAPPING',
+            title: '01. Strategic Discovery & Local Mapping',
+            desc: 'We scan target keyword opportunities, regional user search queries, and draft full-funnel strategy maps tailored for the local and global market.',
+            deliverables: ['Competitor & SERP keyword gap audit', 'Information architecture & conversion funnel blueprint', 'Milestone scope, tech stack & SLA sign-off'],
+            tools: ['Search Console', 'GA4 & GTM', 'Schema Map'],
+            cmd: 'pabitra-pipeline — discovery.sh',
+            logs: [
+                ['$', 'audit --keywords "bhubaneswar, odisha, india"', 'text-info'],
+                ['✓', 'Mapped 48 high-intent search clusters', 'text-success'],
+                ['✓', 'Funnel architecture & KPI baseline locked', 'text-success'],
+                ['●', 'Status: Ready for UI/UX Prototyping', 'text-warning']
+            ]
+        },
+        {
+            badge: 'STAGE 02 / 05 · DESIGN & ACCESSIBILITY',
+            title: '02. Advanced Prototyping & UI/UX',
+            desc: 'Our graphic designers craft custom responsive frames, checking contrast ratios, accessibility guidelines, and premium branding parameters.',
+            deliverables: ['Mobile-first wireframes & interactive Figma prototypes', 'WCAG AA color contrast & typography verification', 'Reusable component system & brand UI kit'],
+            tools: ['Figma', 'WCAG AA', 'Design System'],
+            cmd: 'pabitra-pipeline — prototype.sh',
+            logs: [
+                ['$', 'design --verify-contrast --viewports 360,768,1440', 'text-info'],
+                ['✓', 'All CTA & text contrast ratios >= 4.5:1', 'text-success'],
+                ['✓', 'Responsive mobile & desktop frames approved', 'text-success'],
+                ['●', 'Status: Ready for Agile Engineering', 'text-warning']
+            ]
+        },
+        {
+            badge: 'STAGE 03 / 05 · FULL-STACK BUILD',
+            title: '03. Agile Engineering & Clean Code',
+            desc: 'Deploying highly componentized frontends (React, HTML5) backed by secure database servers (Node.js, PostgreSQL) to ensure zero speed bottleneck points.',
+            deliverables: ['Clean, modular React / Next.js / HTML5 frontend', 'Optimized Node.js / Laravel APIs & PostgreSQL schemas', 'WhatsApp Cloud API, Razorpay/UPI & CRM integrations'],
+            tools: ['React / Next.js', 'Node.js', 'PostgreSQL'],
+            cmd: 'pabitra-pipeline — build.sh',
+            logs: [
+                ['$', 'build --target production --optimize webp,css,js', 'text-info'],
+                ['✓', 'Componentized UI & API endpoints compiled', 'text-success'],
+                ['✓', 'Database indexes & caching verified', 'text-success'],
+                ['●', 'Status: Ready for Security & QA Audit', 'text-warning']
+            ]
+        },
+        {
+            badge: 'STAGE 04 / 05 · HARDENING & TESTING',
+            title: '04. Deep Security Auditing & QA',
+            desc: 'Running end-to-end pen testing, securing API gateways, and checking responsive width performance across real mobile and desktop viewports.',
+            deliverables: ['OWASP security checks, SSL/HSTS & Cloudflare WAF rules', 'Lighthouse 95+ Core Web Vitals & cross-browser QA', 'Form validation, spam protection & webhook verification'],
+            tools: ['OWASP Checks', 'Lighthouse 95+', 'Cross-Browser QA'],
+            cmd: 'pabitra-pipeline — security-qa.sh',
+            logs: [
+                ['$', 'audit --owasp --lighthouse --mobile-360px', 'text-info'],
+                ['✓', 'Performance 97 · Accessibility 100 · SEO 100', 'text-success'],
+                ['✓', 'API rate-limiting & input sanitization passed', 'text-success'],
+                ['●', 'Status: Ready for Cloud Deployment', 'text-warning']
+            ]
+        },
+        {
+            badge: 'STAGE 05 / 05 · LAUNCH & SCALING',
+            title: '05. Cloud Deployment & Scale',
+            desc: 'Setting up secure AWS/Cloudflare networks with low-latency CDN endpoints, auto-scaling clusters, and automated daily encrypted backups.',
+            deliverables: ['Zero-downtime CI/CD deploy on AWS / Cloudflare Edge', 'Automated daily off-site backups & 24/7 uptime alerts', 'Search Console indexing, sitemap & analytics handover'],
+            tools: ['AWS Cloud', 'Cloudflare CDN', 'CI/CD & Backups'],
+            cmd: 'pabitra-pipeline — deploy-prod.sh',
+            logs: [
+                ['$', 'deploy --env production --cdn cloudflare --backups daily', 'text-info'],
+                ['✓', 'Edge SSL active · Global TTFB < 80ms', 'text-success'],
+                ['✓', 'Automated backups & uptime monitor online', 'text-success'],
+                ['●', 'Status: Live & Scaling Smoothly', 'text-success']
+            ]
+        }
+    ];
+
+    if (lcNodes.length && lcTitle) {
+        let lcIdx = 0;
+        let lcTimer = null;
+
+        function setLifecycle(idx) {
+            lcIdx = ((idx % lcStages.length) + lcStages.length) % lcStages.length;
+            const s = lcStages[lcIdx];
+            lcNodes.forEach((n, i) => {
+                n.classList.toggle('is-active', i === lcIdx);
+                n.setAttribute('aria-selected', i === lcIdx ? 'true' : 'false');
+            });
+            lcMiniCards.forEach((c, i) => c.classList.toggle('is-active', i === lcIdx));
+            if (lcProgress) lcProgress.style.width = `${(lcIdx / (lcStages.length - 1)) * 100}%`;
+            if (lcBadge) lcBadge.textContent = s.badge;
+            if (lcTitle) lcTitle.textContent = s.title;
+            if (lcDesc) lcDesc.textContent = s.desc;
+            if (lcDeliv) lcDeliv.innerHTML = s.deliverables.map(d => `<li><i class="fas fa-check-circle" aria-hidden="true"></i> ${d}</li>`).join('');
+            if (lcTools) lcTools.innerHTML = s.tools.map(t => `<span>${t}</span>`).join('');
+            if (lcCmd) lcCmd.textContent = s.cmd;
+            if (lcLogs) lcLogs.innerHTML = s.logs.map(([sym, txt, cls]) => `<div><span class="${cls}">${sym}</span> ${txt}</div>`).join('');
+        }
+
+        function startLcAuto() {
+            clearInterval(lcTimer);
+            lcTimer = setInterval(() => setLifecycle(lcIdx + 1), 5500);
+        }
+
+        lcNodes.forEach((n, i) => n.addEventListener('click', () => { setLifecycle(i); startLcAuto(); }));
+        lcMiniCards.forEach((c, i) => c.addEventListener('click', () => { setLifecycle(i); startLcAuto(); }));
+        if (lcPrev) lcPrev.addEventListener('click', () => { setLifecycle(lcIdx - 1); startLcAuto(); });
+        if (lcNext) lcNext.addEventListener('click', () => { setLifecycle(lcIdx + 1); startLcAuto(); });
+
+        setLifecycle(0);
+        startLcAuto();
+    }
 });
 
