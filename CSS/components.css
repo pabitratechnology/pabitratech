@@ -1497,6 +1497,91 @@ html[data-theme="light"] .logo-light { display: block; }
 }
 
 /* ================================================================
+   EXECUTIVE FLOATING-PILL GLASSMORPHIC NAVBAR UPGRADE
+   ================================================================ */
+.site-header .main-navbar {
+    background: rgba(8, 20, 42, 0.88) !important;
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border-bottom: 1px solid rgba(0, 196, 255, 0.18) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.site-header.scrolled .main-navbar {
+    background: rgba(6, 16, 34, 0.96) !important;
+    border-bottom-color: rgba(0, 196, 255, 0.32) !important;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+}
+@media (min-width: 1200px) {
+    #mainNavbar .navbar-nav {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(0, 196, 255, 0.14);
+        border-radius: 999px;
+        padding: 4px 8px;
+        gap: 2px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    #mainNavbar .nav-link-custom {
+        padding: 0.52rem 0.95rem !important;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    #mainNavbar .nav-link-custom::after {
+        bottom: 4px;
+        height: 2px;
+    }
+    #mainNavbar .nav-link-custom:hover,
+    #mainNavbar .nav-link-custom.active {
+        background: rgba(0, 196, 255, 0.12);
+        color: #00C4FF !important;
+    }
+}
+#mainNavbar .simple-menu {
+    border-radius: 16px !important;
+    border: 1px solid rgba(0, 196, 255, 0.22) !important;
+    border-top: 2px solid #00C4FF !important;
+    background: rgba(9, 22, 44, 0.97) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58) !important;
+    padding: 10px !important;
+}
+#mainNavbar .mega-menu-panel {
+    background: rgba(8, 20, 42, 0.98) !important;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-top: 2px solid #00C4FF !important;
+    border-bottom: 1px solid rgba(0, 196, 255, 0.2) !important;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68) !important;
+}
+#mainNavbar .nav-cta-btn {
+    background: linear-gradient(135deg, #00C4FF 0%, #0ea5e9 100%) !important;
+    color: #051326 !important;
+    font-weight: 800 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 8px 22px rgba(0, 196, 255, 0.32);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+#mainNavbar .nav-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 196, 255, 0.48);
+}
+#mainNavbar .nav-audit-btn {
+    border-radius: 999px !important;
+    border: 1px solid rgba(0, 196, 255, 0.42) !important;
+    background: rgba(0, 196, 255, 0.08) !important;
+    color: #7dd3fc !important;
+    font-weight: 700 !important;
+    transition: all 0.22s ease;
+}
+#mainNavbar .nav-audit-btn:hover {
+    background: rgba(0, 196, 255, 0.18) !important;
+    border-color: #00C4FF !important;
+    color: #ffffff !important;
+}
+
+/* ================================================================
    INLINE SERVICE & INDUSTRY INQUIRY FORM
    ================================================================ */
 .pt-inline-inquiry-section {
