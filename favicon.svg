@@ -4,16 +4,29 @@
       <stop offset="0%" stop-color="#0b2244"/>
       <stop offset="100%" stop-color="#051124"/>
     </linearGradient>
-    <linearGradient id="ptCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="ptGear" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#00C4FF"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ptBg)" stroke="url(#ptCyan)" stroke-width="2.5"/>
-  <!-- Bold P -->
-  <path d="M13 18 H26.5 C32.2 18 35.5 21.3 35.5 26.5 C35.5 31.7 32.2 35 26.5 35 H19.5 V46 H13 Z M19.5 23.4 V29.6 H25.8 C28.1 29.6 29.3 28.4 29.3 26.5 C29.3 24.6 28.1 23.4 25.8 23.4 Z" fill="#FFFFFF"/>
-  <!-- Bold T -->
-  <path d="M34.5 18 H53 V23.8 H46.8 V46 H40.5 V23.8 H34.5 Z" fill="url(#ptCyan)"/>
-  <!-- Gold Accent Dot -->
-  <circle cx="51" cy="43.5" r="3" fill="#f5cb69"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ptBg)" stroke="#00C4FF" stroke-width="2.2"/>
+  <!-- Left Half-Gear -->
+  <path d="M31 12 L27.5 12 L26.2 16.2 A15.5 15.5 0 0 0 21.8 18 L18.2 15.6 L15.6 18.2 L18 21.8 A15.5 15.5 0 0 0 16.2 26.2 L12 27.5 L12 36.5 L16.2 37.8 A15.5 15.5 0 0 0 18 42.2 L15.6 45.8 L18.2 48.4 L21.8 46 A15.5 15.5 0 0 0 26.2 47.8 L27.5 52 L31 52 Z" fill="url(#ptGear)"/>
+  <!-- Inner White Arc -->
+  <path d="M31 23 A9 9 0 0 0 31 41" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- 5 Circuit Traces + Nodes -->
+  <g stroke="url(#ptGear)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="32,24 38,24 38,16"/>
+    <polyline points="32,28 43,28 43,19"/>
+    <line x1="32" y1="32" x2="49" y2="32"/>
+    <polyline points="32,36 43,36 43,45"/>
+    <polyline points="32,40 38,40 38,48"/>
+  </g>
+  <g fill="url(#ptGear)">
+    <circle cx="38" cy="15.5" r="2.8"/>
+    <circle cx="43" cy="18.5" r="2.8"/>
+    <circle cx="49.5" cy="32" r="2.8"/>
+    <circle cx="43" cy="45.5" r="2.8"/>
+    <circle cx="38" cy="48.5" r="2.8"/>
+  </g>
 </svg>
