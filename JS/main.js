@@ -505,5 +505,26 @@ document.addEventListener('DOMContentLoaded', function() {
         setActiveDeck(0);
         startDeckAuto();
     }
+
+    // 11. Interactive Technical Capability Radar Sync
+    const radarNodes = document.querySelectorAll('.pt-radar-node[data-cap]');
+    const capCards = document.querySelectorAll('.pt-cap-card[data-cap]');
+    const radarReadout = document.getElementById('ptRadarReadout');
+    const capLabels = ['FULL-STACK · 96%', 'TECHNICAL SEO · 94%', 'CLOUD & DEVOPS · 92%', 'MOBILE APPS · 90%'];
+    if (radarNodes.length && capCards.length) {
+        function highlightCap(idx) {
+            radarNodes.forEach(n => n.classList.toggle('is-active', n.dataset.cap === String(idx)));
+            capCards.forEach(c => c.classList.toggle('is-active', c.dataset.cap === String(idx)));
+            if (radarReadout && capLabels[idx]) radarReadout.textContent = capLabels[idx];
+        }
+        capCards.forEach(card => {
+            card.addEventListener('mouseenter', () => highlightCap(card.dataset.cap));
+            card.addEventListener('click', () => highlightCap(card.dataset.cap));
+        });
+        radarNodes.forEach(node => {
+            node.addEventListener('mouseenter', () => highlightCap(node.dataset.cap));
+            node.addEventListener('click', () => highlightCap(node.dataset.cap));
+        });
+    }
 });
 

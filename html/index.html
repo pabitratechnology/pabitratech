@@ -2382,89 +2382,162 @@ body{margin:0;padding-top:110px;background:#0A192F;color:#E6F0FF;font-family:'So
         </section>
 
         <!-- Section 1: Capabilities Radar & Tech Wheel -->
-        <section id="tech-radar" class="capabilities-radar-section bg-dark py-5">
-            <div class="container">
+        <!-- Technical Capability Radar: Interactive Telemetry Console -->
+        <section id="tech-radar" class="capabilities-radar-section pt-radar-section py-5">
+            <div class="container position-relative" style="z-index: 2;">
                 <div class="section-header text-center mb-5" data-aos="fade-up">
-                    <span class="badge bg-primary-soft mb-3">Our Core Strengths</span>
+                    <span class="badge bg-primary-soft mb-3" style="border: 1px solid rgba(0, 196, 255, 0.35); color: #00C4FF;">
+                        <i class="fas fa-satellite-dish me-1" aria-hidden="true"></i> Our Core Strengths
+                    </span>
                     <h2 class="display-6 fw-bold text-primary-gradient">Technical Capability Radar</h2>
-                    <p class="lead">Quantifiable metrics of our specialized architectural parameters, ensuring absolute
-                        perfection across every deployment.</p>
+                    <p class="lead text-muted-light mx-auto" style="max-width: 62ch;">Quantifiable metrics of our specialized architectural parameters, ensuring precision across every deployment.</p>
                 </div>
-                <div class="row g-4 align-items-center">
-                    <!-- Left Column: Generated Graphic -->
+
+                <div class="row g-4 align-items-stretch">
+                    <!-- Left Column: Live Interactive Radar Telemetry Console -->
                     <div class="col-lg-5" data-aos="fade-right">
-                        <div class="position-relative overflow-hidden rounded-4 border border-primary-glow"
-                            style="height: 380px; box-shadow: 0 10px 30px rgba(0,196,255,0.15);">
-                            <img src="/images/tech_capabilities.webp" class="img-fluid w-100 h-100 object-fit-cover"
-                                alt="Pabitra Technology Capabilities Radar Dashboard Illustration" width="1024"
-                                height="1024" loading="lazy" decoding="async">
+                        <div class="pt-radar-console h-100">
+                            <div class="pt-radar-topbar">
+                                <span class="pt-radar-live"><span class="pt-radar-pulse"></span> LIVE TELEMETRY</span>
+                                <span class="pt-radar-score-pill" id="ptRadarReadout">AVG INDEX · 93.0%</span>
+                            </div>
+
+                            <div class="pt-radar-dial-wrap">
+                                <div class="pt-radar-sweep" aria-hidden="true"></div>
+                                <svg class="pt-radar-svg" viewBox="0 0 320 320" role="img" aria-label="Pabitra Technology Capabilities Radar Chart">
+                                    <defs>
+                                        <linearGradient id="ptRadarPolyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#00C4FF" stop-opacity="0.42"/>
+                                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.32"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Concentric Hex Grid -->
+                                    <polygon points="160,30 272.6,95 272.6,225 160,290 47.4,225 47.4,95" class="pt-radar-grid-ring"/>
+                                    <polygon points="160,62 244.4,111 244.4,209 160,258 75.6,209 75.6,111" class="pt-radar-grid-ring"/>
+                                    <polygon points="160,95 216.3,127.5 216.3,192.5 160,225 103.7,192.5 103.7,127.5" class="pt-radar-grid-ring"/>
+                                    <polygon points="160,127 188.1,143.5 188.1,176.5 160,193 131.9,176.5 131.9,143.5" class="pt-radar-grid-ring"/>
+                                    <!-- Axes -->
+                                    <line x1="160" y1="160" x2="160" y2="30" class="pt-radar-axis"/>
+                                    <line x1="160" y1="160" x2="272.6" y2="95" class="pt-radar-axis"/>
+                                    <line x1="160" y1="160" x2="272.6" y2="225" class="pt-radar-axis"/>
+                                    <line x1="160" y1="160" x2="160" y2="290" class="pt-radar-axis"/>
+                                    <line x1="160" y1="160" x2="47.4" y2="225" class="pt-radar-axis"/>
+                                    <line x1="160" y1="160" x2="47.4" y2="95" class="pt-radar-axis"/>
+                                    <!-- Capability Polygon (96%, 94%, 92%, 90%, 95%, 94%) -->
+                                    <polygon points="160,35.2 265.8,98.9 263.6,219.8 160,277 53.0,221.8 54.2,98.9" class="pt-radar-polygon"/>
+                                    <!-- Interactive Nodes -->
+                                    <circle cx="160" cy="35.2" r="5.5" class="pt-radar-node is-active" data-cap="0"/>
+                                    <circle cx="265.8" cy="98.9" r="5.5" class="pt-radar-node" data-cap="1"/>
+                                    <circle cx="263.6" cy="219.8" r="5.5" class="pt-radar-node" data-cap="2"/>
+                                    <circle cx="160" cy="277" r="5.5" class="pt-radar-node" data-cap="3"/>
+                                    <circle cx="53.0" cy="221.8" r="4.5" class="pt-radar-node"/>
+                                    <circle cx="54.2" cy="98.9" r="4.5" class="pt-radar-node"/>
+                                    <!-- Axis Labels -->
+                                    <text x="160" y="18" text-anchor="middle" class="pt-radar-label">FULL-STACK 96%</text>
+                                    <text x="278" y="88" text-anchor="end" class="pt-radar-label">SEO 94%</text>
+                                    <text x="278" y="242" text-anchor="end" class="pt-radar-label">CLOUD 92%</text>
+                                    <text x="160" y="310" text-anchor="middle" class="pt-radar-label">MOBILE 90%</text>
+                                    <text x="42" y="242" text-anchor="start" class="pt-radar-label">SECURITY 95%</text>
+                                    <text x="42" y="88" text-anchor="start" class="pt-radar-label">UI/UX 94%</text>
+                                </svg>
+                            </div>
+
+                            <div class="pt-radar-footer-metrics">
+                                <div><strong>99.9%</strong><span>SLA Uptime</span></div>
+                                <div><strong>ISO</strong><span>Aligned QA</span></div>
+                                <div><strong>100%</strong><span>Code Ownership</span></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Right Column: Strengths Grids -->
+                    <!-- Right Column: 4 Interactive Capability Cards -->
                     <div class="col-lg-7">
-                        <div class="row g-3">
+                        <div class="row g-3 h-100">
                             <!-- Capability 1 -->
                             <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
-                                <div class="capability-card h-100">
-                                    <div class="icon-box"><i class="fas fa-cubes"></i></div>
-                                    <h3 class="h5 fw-bold mb-3 text-light">Full-Stack Development</h3>
-                                    <p class="small text-muted-light mb-4">Crafting responsive systems using React,
-                                        Node.js, and high-performance database schemas.</p>
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="small text-primary fw-semibold">Architectural Depth</span>
-                                        <span class="small text-light">96%</span>
+                                <div class="pt-cap-card h-100 is-active" data-cap="0" style="--cap-accent: #00C4FF;">
+                                    <div class="pt-cap-top">
+                                        <div class="pt-cap-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div>
+                                        <div class="pt-cap-ring" style="--pct: 96;">
+                                            <svg viewBox="0 0 44 44" aria-hidden="true">
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-bg"/>
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-fg"/>
+                                            </svg>
+                                            <span>96%</span>
+                                        </div>
                                     </div>
-                                    <div class="progress-bar-custom">
-                                        <div class="progress-bar-fill" style="width: 96%"></div>
+                                    <h3>Full-Stack Development</h3>
+                                    <p>Crafting responsive systems using React, Node.js, and high-performance database schemas.</p>
+                                    <div class="pt-cap-tags"><span>React / Next.js</span><span>Node.js</span><span>PostgreSQL</span></div>
+                                    <div class="pt-cap-meter">
+                                        <div class="pt-cap-meter-head"><span>Architectural Depth</span><strong>96%</strong></div>
+                                        <div class="pt-cap-bar"><span style="width: 96%;"></span></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Capability 2 -->
-                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                                <div class="capability-card h-100">
-                                    <div class="icon-box"><i class="fas fa-search-dollar"></i></div>
-                                    <h3 class="h5 fw-bold mb-3 text-light">Technical SEO Audits</h3>
-                                    <p class="small text-muted-light mb-4">Leveraging localized search queries to boost
-                                        regional maps positioning and SERP indexation.</p>
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="small text-primary fw-semibold">Organic Optimization</span>
-                                        <span class="small text-light">94%</span>
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="80">
+                                <div class="pt-cap-card h-100" data-cap="1" style="--cap-accent: #f59e0b;">
+                                    <div class="pt-cap-top">
+                                        <div class="pt-cap-icon"><i class="fas fa-search-dollar" aria-hidden="true"></i></div>
+                                        <div class="pt-cap-ring" style="--pct: 94;">
+                                            <svg viewBox="0 0 44 44" aria-hidden="true">
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-bg"/>
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-fg"/>
+                                            </svg>
+                                            <span>94%</span>
+                                        </div>
                                     </div>
-                                    <div class="progress-bar-custom">
-                                        <div class="progress-bar-fill" style="width: 94%"></div>
+                                    <h3>Technical SEO Audits</h3>
+                                    <p>Leveraging localized search queries to boost regional maps positioning and SERP indexation.</p>
+                                    <div class="pt-cap-tags"><span>Schema JSON-LD</span><span>Local GBP</span><span>AI / GEO</span></div>
+                                    <div class="pt-cap-meter">
+                                        <div class="pt-cap-meter-head"><span>Organic Optimization</span><strong>94%</strong></div>
+                                        <div class="pt-cap-bar"><span style="width: 94%;"></span></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Capability 3 -->
-                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-                                <div class="capability-card h-100">
-                                    <div class="icon-box"><i class="fas fa-server"></i></div>
-                                    <h3 class="h5 fw-bold mb-3 text-light">Cloud & Infrastructure</h3>
-                                    <p class="small text-muted-light mb-4">Automated DevOps integration, continuous
-                                        delivery pipelines, and secure cloud environments.</p>
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="small text-primary fw-semibold">Uptime Reliability</span>
-                                        <span class="small text-light">92%</span>
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="160">
+                                <div class="pt-cap-card h-100" data-cap="2" style="--cap-accent: #10b981;">
+                                    <div class="pt-cap-top">
+                                        <div class="pt-cap-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+                                        <div class="pt-cap-ring" style="--pct: 92;">
+                                            <svg viewBox="0 0 44 44" aria-hidden="true">
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-bg"/>
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-fg"/>
+                                            </svg>
+                                            <span>92%</span>
+                                        </div>
                                     </div>
-                                    <div class="progress-bar-custom">
-                                        <div class="progress-bar-fill" style="width: 92%"></div>
+                                    <h3>Cloud &amp; Infrastructure</h3>
+                                    <p>Automated DevOps integration, continuous delivery pipelines, and secure cloud environments.</p>
+                                    <div class="pt-cap-tags"><span>AWS / VPS</span><span>Docker</span><span>Cloudflare WAF</span></div>
+                                    <div class="pt-cap-meter">
+                                        <div class="pt-cap-meter-head"><span>Uptime Reliability</span><strong>92%</strong></div>
+                                        <div class="pt-cap-bar"><span style="width: 92%;"></span></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Capability 4 -->
-                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-                                <div class="capability-card h-100">
-                                    <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
-                                    <h3 class="h5 fw-bold mb-3 text-light">Mobile App Engineering</h3>
-                                    <p class="small text-muted-light mb-4">Engineering interactive cross-platform
-                                        solutions for iOS and Android with intuitive visual controls.</p>
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="small text-primary fw-semibold">Native Performance</span>
-                                        <span class="small text-light">90%</span>
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="240">
+                                <div class="pt-cap-card h-100" data-cap="3" style="--cap-accent: #a855f7;">
+                                    <div class="pt-cap-top">
+                                        <div class="pt-cap-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
+                                        <div class="pt-cap-ring" style="--pct: 90;">
+                                            <svg viewBox="0 0 44 44" aria-hidden="true">
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-bg"/>
+                                                <circle cx="22" cy="22" r="18" class="pt-cap-ring-fg"/>
+                                            </svg>
+                                            <span>90%</span>
+                                        </div>
                                     </div>
-                                    <div class="progress-bar-custom">
-                                        <div class="progress-bar-fill" style="width: 90%"></div>
+                                    <h3>Mobile App Engineering</h3>
+                                    <p>Engineering interactive cross-platform solutions for iOS and Android with intuitive visual controls.</p>
+                                    <div class="pt-cap-tags"><span>Flutter</span><span>Android / iOS</span><span>UPI / Push</span></div>
+                                    <div class="pt-cap-meter">
+                                        <div class="pt-cap-meter-head"><span>Native Performance</span><strong>90%</strong></div>
+                                        <div class="pt-cap-bar"><span style="width: 90%;"></span></div>
                                     </div>
                                 </div>
                             </div>
