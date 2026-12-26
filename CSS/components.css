@@ -1518,39 +1518,101 @@ html[data-theme="light"] .logo-light { display: block; }
 }
 @media (min-width: 1200px) {
     #mainNavbar .navbar-nav {
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(0, 196, 255, 0.14);
+        background: linear-gradient(135deg, rgba(14, 34, 68, 0.88), rgba(8, 22, 46, 0.94));
+        border: 1px solid rgba(0, 196, 255, 0.24);
         border-radius: 999px;
-        padding: 4px 8px;
-        gap: 2px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        padding: 5px 8px;
+        gap: 4px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     #mainNavbar .nav-link-custom {
-        padding: 0.52rem 0.95rem !important;
+        padding: 0.48rem 0.92rem !important;
         border-radius: 999px;
-        font-size: 0.86rem;
+        font-size: 0.84rem;
         font-weight: 600;
-        transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        color: #dbeafe !important;
+        border: 1px solid transparent;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
     }
     #mainNavbar .nav-link-custom::after {
-        bottom: 4px;
-        height: 2px;
+        display: none;
     }
     #mainNavbar .nav-link-custom:hover,
-    #mainNavbar .nav-link-custom.active {
-        background: rgba(0, 196, 255, 0.12);
-        color: #00C4FF !important;
+    #mainNavbar .nav-link-custom.active,
+    #mainNavbar .simple-dropdown:hover > .nav-link-custom,
+    #mainNavbar .mega-dropdown:hover > .nav-link-custom {
+        background: linear-gradient(135deg, rgba(0, 196, 255, 0.2), rgba(108, 92, 231, 0.18));
+        border-color: rgba(0, 196, 255, 0.38);
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(0, 196, 255, 0.18);
+    }
+    #mainNavbar .simple-dropdown:hover .chevron-icon,
+    #mainNavbar .mega-dropdown:hover .chevron-icon {
+        transform: rotate(180deg);
+        color: #00C4FF;
     }
 }
+html[data-theme="light"] #mainNavbar .navbar-nav {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(0, 119, 182, 0.22);
+    box-shadow: 0 8px 24px rgba(10, 25, 47, 0.08);
+}
+html[data-theme="light"] #mainNavbar .nav-link-custom {
+    color: #0f172a !important;
+}
+html[data-theme="light"] #mainNavbar .nav-link-custom:hover,
+html[data-theme="light"] #mainNavbar .nav-link-custom.active,
+html[data-theme="light"] #mainNavbar .simple-dropdown:hover > .nav-link-custom,
+html[data-theme="light"] #mainNavbar .mega-dropdown:hover > .nav-link-custom {
+    background: rgba(0, 119, 182, 0.12);
+    border-color: rgba(0, 119, 182, 0.32);
+    color: #0077B6 !important;
+}
 #mainNavbar .simple-menu {
-    border-radius: 16px !important;
-    border: 1px solid rgba(0, 196, 255, 0.22) !important;
-    border-top: 2px solid #00C4FF !important;
-    background: rgba(9, 22, 44, 0.97) !important;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58) !important;
-    padding: 10px !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(0, 196, 255, 0.26) !important;
+    border-top: 2.5px solid #00C4FF !important;
+    background: linear-gradient(165deg, rgba(11, 27, 54, 0.98), rgba(6, 16, 34, 0.99)) !important;
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 196, 255, 0.1) !important;
+    padding: 12px !important;
+    margin-top: 8px;
+}
+#mainNavbar .simple-menu.wide-menu {
+    min-width: 500px;
+}
+#mainNavbar .simple-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+#mainNavbar .simple-item > i {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 196, 255, 0.12);
+    border: 1px solid rgba(0, 196, 255, 0.22);
+    color: #00C4FF;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+    transition: transform 0.22s ease, background 0.22s ease;
+}
+#mainNavbar .simple-item:hover {
+    background: rgba(0, 196, 255, 0.1) !important;
+    border-color: rgba(0, 196, 255, 0.28);
+    transform: translateX(3px);
+}
+#mainNavbar .simple-item:hover > i {
+    background: rgba(0, 196, 255, 0.22);
+    transform: scale(1.06);
 }
 #mainNavbar .mega-menu-panel {
     background: rgba(8, 20, 42, 0.98) !important;
