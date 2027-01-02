@@ -572,26 +572,57 @@ htmlFiles.forEach(filePath => {
     }
 });
 
-// 9. Auto-sync sitemap.xml with all live clean-URL pages in FILE_MAP
+// 9. Auto-generate clean, deduplicated sitemap.xml with all live clean-URL pages in FILE_MAP
 const SITEMAP_PATH = path.join(__dirname, 'sitemap.xml');
-if (fs.existsSync(SITEMAP_PATH)) {
-    let sm = fs.readFileSync(SITEMAP_PATH, 'utf8');
+{
     const nowIso = new Date().toISOString().replace(/\.\d+Z$/, '+00:00');
-    let smAdded = 0;
+    const seenLocs = new Set();
+    const entries = [];
+    const corePaths = new Set(['services/', 'about/', 'about/story/', 'about/team/', 'portfolio/', 'contact/', 'locations/', 'blog/', 'case-studies/', 'careers/']);
+
     Object.values(FILE_MAP).forEach(targetRel => {
         if (!targetRel || targetRel === '404.html') return;
         const cleanPath = targetRel === 'index.html' ? '' : targetRel.replace(/index\.html$/, '');
         const loc = `https://pabitratechnology.com/${cleanPath}`;
-        if (!sm.includes(`<loc>${loc}</loc>`)) {
-            const prio = cleanPath === '' ? '1.00' : (cleanPath.startsWith('services/') ? '0.90' : '0.80');
-            sm = sm.replace('</urlset>', `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${nowIso}</lastmod>\n    <priority>${prio}</priority>\n  </url>\n</urlset>`);
-            smAdded++;
+        if (seenLocs.has(loc)) return;
+        seenLocs.add(loc);
+
+        let priority = '0.80';
+        let changefreq = 'monthly';
+        if (cleanPath === '') {
+            priority = '1.00';
+            changefreq = 'weekly';
+        } else if (corePaths.has(cleanPath)) {
+            priority = '0.95';
+            changefreq = 'weekly';
+        } else if (cleanPath.startsWith('services/')) {
+            priority = '0.90';
+            changefreq = 'weekly';
+        } else if (cleanPath.startsWith('solutions/') || cleanPath.startsWith('blog/')) {
+            priority = '0.85';
+            changefreq = 'weekly';
         }
+        entries.push({ loc, priority, changefreq });
     });
-    if (smAdded > 0) {
-        fs.writeFileSync(SITEMAP_PATH, sm, 'utf8');
-        console.log(`✅ Added ${smAdded} missing URLs to sitemap.xml.`);
-    }
+
+    entries.sort((a, b) => parseFloat(b.priority) - parseFloat(a.priority) || a.loc.localeCompare(b.loc));
+
+    const xmlLines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    ];
+    entries.forEach(({ loc, priority, changefreq }) => {
+        xmlLines.push('  <url>');
+        xmlLines.push(`    <loc>${loc}</loc>`);
+        xmlLines.push(`    <lastmod>${nowIso}</lastmod>`);
+        xmlLines.push(`    <changefreq>${changefreq}</changefreq>`);
+        xmlLines.push(`    <priority>${priority}</priority>`);
+        xmlLines.push('  </url>');
+    });
+    xmlLines.push('</urlset>\n');
+
+    fs.writeFileSync(SITEMAP_PATH, xmlLines.join('\n'), 'utf8');
+    console.log(`✅ Generated clean sitemap.xml with ${entries.length} canonical URLs.`);
 }
 
 console.log(`✅ Updated ${sourceUpdated} source files in /html/`);
