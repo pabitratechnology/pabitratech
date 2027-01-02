@@ -71,22 +71,28 @@ async function sendCampaignEmail({ subject, html, recipients }) {
   let failedCount = 0;
   const errors = [];
 
-  for (const to of recipients) {
-    try {
-      await transporter.sendMail({
-        from: mailFrom,
-        to,
-        subject,
-        html
-      });
-      sentCount++;
-    } catch (err) {
-      failedCount++;
-      errors.push({ to, error: err.message });
-    }
+  // Send in small batches (10 at a time) so 100+ emails send reliably without SMTP throttling
+  const batchSize = 10;
+  for (let i = 0; i < recipients.length; i += batchSize) {
+    const batch = recipients.slice(i, i + batchSize);
+    await Promise.all(batch.map(async (to) => {
+      try {
+        const personalizedHtml = String(html).replace(/\{\{\s*email\s*\}\}/gi, esc(to));
+        await transporter.sendMail({
+          from: mailFrom,
+          to,
+          subject,
+          html: personalizedHtml
+        });
+        sentCount++;
+      } catch (err) {
+        failedCount++;
+        errors.push({ to, error: err.message });
+      }
+    }));
   }
 
-  return { ok: sentCount > 0, sentCount, failedCount, errors: errors.slice(0, 10) };
+  return { ok: sentCount > 0, sentCount, failedCount, errors: errors.slice(0, 15) };
 }
 
 module.exports = {

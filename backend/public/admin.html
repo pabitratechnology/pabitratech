@@ -68,12 +68,7 @@
       border-radius: 10px;
     }
     .btn-pt:hover { opacity: 0.94; color: #051326; }
-
-    /* Left Sidebar + Right Workspace Shell */
-    .pt-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    .pt-shell { display: flex; min-height: 100vh; }
     .pt-sidebar {
       width: 268px;
       flex-shrink: 0;
@@ -97,12 +92,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
       margin-bottom: 14px;
     }
-    .pt-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
+    .pt-nav-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .pt-nav-item {
       display: flex;
       align-items: center;
@@ -121,11 +111,7 @@
       transition: all 0.2s ease;
     }
     .pt-nav-item i { width: 18px; color: var(--accent); }
-    .pt-nav-item:hover {
-      background: rgba(0, 196, 255, 0.08);
-      border-color: rgba(0, 196, 255, 0.22);
-      color: #fff;
-    }
+    .pt-nav-item:hover { background: rgba(0, 196, 255, 0.08); border-color: rgba(0, 196, 255, 0.22); color: #fff; }
     .pt-nav-item.active {
       background: linear-gradient(135deg, rgba(0, 196, 255, 0.22), rgba(2, 132, 199, 0.14));
       border-color: var(--accent);
@@ -140,12 +126,7 @@
       background: rgba(0, 196, 255, 0.14);
       color: #7dd3fc;
     }
-    .pt-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .pt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .pt-topbar {
       background: rgba(9, 24, 50, 0.9);
       backdrop-filter: blur(14px);
@@ -159,22 +140,14 @@
       top: 0;
       z-index: 100;
     }
-    .pt-content {
-      padding: 24px;
-      flex: 1;
-    }
+    .pt-content { padding: 24px; flex: 1; }
     .pt-stat-card {
       background: var(--card2);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
     }
-    .pt-stat-card strong {
-      font-size: 1.65rem;
-      color: var(--accent);
-      display: block;
-      line-height: 1.1;
-    }
+    .pt-stat-card strong { font-size: 1.65rem; color: var(--accent); display: block; line-height: 1.1; }
     .pt-tiptap-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -204,21 +177,18 @@
       outline: none;
     }
     .pt-tiptap-editor .ProseMirror { outline: none; min-height: 210px; }
-    .table-dark-pt { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: rgba(255,255,255,0.08); }
-    .pt-sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 1040;
+    .pt-tiptap-editor img { max-width: 100%; border-radius: 10px; margin: 8px 0; }
+    .pt-cover-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(0,196,255,0.25);
     }
+    .table-dark-pt { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: rgba(255,255,255,0.08); }
+    .pt-sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1040; }
     @media (max-width: 991.98px) {
-      .pt-sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        transform: translateX(-100%);
-      }
+      .pt-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
       .pt-sidebar.open { transform: translateX(0); }
       .pt-sidebar-backdrop.open { display: block; }
       .pt-topbar { padding: 12px 16px; }
@@ -236,7 +206,7 @@
         <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" style="height:44px;width:auto;" class="mb-2" onerror="this.style.display='none'">
         <div><span class="badge rounded-pill px-3 py-1 mb-2" style="background:rgba(0,196,255,0.14);color:#00C4FF;border:1px solid rgba(0,196,255,0.3);font-size:0.7rem;">ENCRYPTED ADMIN PORTAL</span></div>
         <h1 class="h4 fw-bold text-white mb-1">Admin Control Center</h1>
-        <p class="small text-secondary mb-0">Manage Leads, Blogs (Tiptap), SEO Audits &amp; Campaigns</p>
+        <p class="small text-secondary mb-0">Manage Dashboard, Leads, Blogs (Tiptap + Photos), SEO &amp; Bulk Mail</p>
       </div>
       <form id="loginForm">
         <div class="mb-3">
@@ -280,20 +250,23 @@
       </div>
 
       <nav class="pt-nav-list" id="navTabs">
-        <button type="button" class="pt-nav-item active" data-tab="leads" data-title="Leads &amp; Form Submissions">
+        <button type="button" class="pt-nav-item active" data-tab="dashboard" data-title="Executive Dashboard">
+          <span><i class="fas fa-th-large me-2"></i>Dashboard</span>
+        </button>
+        <button type="button" class="pt-nav-item" data-tab="leads" data-title="Leads &amp; Form Submissions">
           <span><i class="fas fa-inbox me-2"></i>Leads &amp; Forms</span>
           <span class="pt-nav-count" id="badgeLeads">0</span>
         </button>
-        <button type="button" class="pt-nav-item" data-tab="blogs" data-title="Blog CMS (Tiptap Rich-Text Editor)">
-          <span><i class="fas fa-pen-nib me-2"></i>Blogs (Tiptap)</span>
+        <button type="button" class="pt-nav-item" data-tab="blogs" data-title="Blog CMS (Tiptap + Photo Upload)">
+          <span><i class="fas fa-pen-nib me-2"></i>Blogs &amp; Photos</span>
           <span class="pt-nav-count" id="badgeBlogs">0</span>
         </button>
         <button type="button" class="pt-nav-item" data-tab="seo" data-title="Live SEO Audit Analyzer">
           <span><i class="fas fa-search-plus me-2"></i>SEO Audit</span>
           <span class="pt-nav-count" id="badgeAudits">0</span>
         </button>
-        <button type="button" class="pt-nav-item" data-tab="campaigns" data-title="Nodemailer Email Campaigns">
-          <span><i class="fas fa-paper-plane me-2"></i>Mail Campaigns</span>
+        <button type="button" class="pt-nav-item" data-tab="campaigns" data-title="Bulk Mail &amp; Template Studio (100+ Mails)">
+          <span><i class="fas fa-paper-plane me-2"></i>Bulk Mail &amp; Templates</span>
           <span class="pt-nav-count" id="badgeCamps">0</span>
         </button>
         <button type="button" class="pt-nav-item" data-tab="newsletter" data-title="Newsletter Subscribers">
@@ -322,7 +295,7 @@
           <button type="button" id="sidebarToggle" class="btn btn-outline-info btn-sm d-lg-none" aria-label="Open menu">
             <i class="fas fa-bars"></i>
           </button>
-          <h1 class="h5 fw-bold text-white mb-0" id="activeTabTitle">Leads &amp; Form Submissions</h1>
+          <h1 class="h5 fw-bold text-white mb-0" id="activeTabTitle">Executive Dashboard</h1>
         </div>
         <div class="d-flex align-items-center gap-2">
           <button type="button" id="refreshAllBtn" class="btn btn-outline-info btn-sm rounded-pill px-3">
@@ -337,14 +310,43 @@
         <div class="row g-3 mb-4">
           <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stLeads">0</strong><small class="text-secondary">Total Leads</small></div></div>
           <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stNew">0</strong><small class="text-secondary">New Leads</small></div></div>
-          <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stAudits">0</strong><small class="text-secondary">SEO Audits</small></div></div>
+          <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stAudits">0</strong><small class="text-secondary">SEO Audits (Avg <span id="stAvgSeo">0</span>)</small></div></div>
           <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stBlogs">0</strong><small class="text-secondary">Blog Posts</small></div></div>
           <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stSubs">0</strong><small class="text-secondary">Subscribers</small></div></div>
-          <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stCamps">0</strong><small class="text-secondary">Campaigns</small></div></div>
+          <div class="col-6 col-md-4 col-xl-2"><div class="pt-stat-card"><strong id="stCamps">0</strong><small class="text-secondary">Bulk Campaigns</small></div></div>
         </div>
 
+        <!-- TAB: DASHBOARD OVERVIEW -->
+        <section id="tab-dashboard" class="pt-tab-pane">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="pt-card h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h2 class="h6 fw-bold text-white mb-0">Quick Actions</h2>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <button type="button" class="btn btn-pt btn-sm px-3 quick-nav" data-go="blogs"><i class="fas fa-plus me-1"></i>Write Blog + Upload Photo</button>
+                  <button type="button" class="btn btn-outline-info btn-sm px-3 quick-nav" data-go="campaigns"><i class="fas fa-paper-plane me-1"></i>Send 100+ Bulk Mail</button>
+                  <button type="button" class="btn btn-outline-warning btn-sm px-3 quick-nav" data-go="seo"><i class="fas fa-bolt me-1"></i>Run SEO Audit</button>
+                  <button type="button" class="btn btn-outline-light btn-sm px-3 quick-nav" data-go="leads"><i class="fas fa-inbox me-1"></i>View All Leads</button>
+                </div>
+                <h3 class="h6 fw-bold text-white mb-2">Recent Leads</h3>
+                <div id="dashRecentLeads" class="d-grid gap-2"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="pt-card h-100">
+                <h2 class="h6 fw-bold text-white mb-3">Leads by Form Source</h2>
+                <div id="dashSourceBars" class="d-grid gap-3 mb-4"></div>
+                <h3 class="h6 fw-bold text-white mb-2">Recent SEO Audits</h3>
+                <div id="dashRecentAudits" class="d-grid gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- TAB: LEADS -->
-        <section id="tab-leads" class="pt-tab-pane">
+        <section id="tab-leads" class="pt-tab-pane d-none">
           <div class="pt-card">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
               <h2 class="h6 fw-bold text-white mb-0">All Form Submissions</h2>
@@ -362,12 +364,12 @@
           </div>
         </section>
 
-        <!-- TAB: BLOGS (TIPTAP) -->
+        <!-- TAB: BLOGS (TIPTAP + PHOTO UPLOAD) -->
         <section id="tab-blogs" class="pt-tab-pane d-none">
           <div class="row g-4">
             <div class="col-xl-7">
               <div class="pt-card">
-                <h2 class="h6 fw-bold text-white mb-3"><i class="fas fa-pen-nib text-info me-2"></i>Write / Edit Blog Post (Tiptap)</h2>
+                <h2 class="h6 fw-bold text-white mb-3"><i class="fas fa-pen-nib text-info me-2"></i>Create / Edit Blog Details &amp; Photos</h2>
                 <form id="blogForm">
                   <input type="hidden" id="blogId">
                   <div class="row g-2 mb-2">
@@ -375,15 +377,42 @@
                     <div class="col-md-4"><label class="form-label small">Category</label><input type="text" id="blogCategory" class="form-control form-control-sm" value="Engineering & AI"></div>
                   </div>
                   <div class="row g-2 mb-2">
-                    <div class="col-md-6"><label class="form-label small">URL Slug (optional)</label><input type="text" id="blogSlug" class="form-control form-control-sm" placeholder="auto-from-title"></div>
-                    <div class="col-md-6"><label class="form-label small">Cover Image URL</label><input type="text" id="blogCover" class="form-control form-control-sm" value="/images/hero1.webp"></div>
+                    <div class="col-md-4"><label class="form-label small">URL Slug</label><input type="text" id="blogSlug" class="form-control form-control-sm" placeholder="auto-from-title"></div>
+                    <div class="col-md-4"><label class="form-label small">Author</label><input type="text" id="blogAuthor" class="form-control form-control-sm" value="Pabitra Technology"></div>
+                    <div class="col-md-4"><label class="form-label small">Read Time</label><input type="text" id="blogReadTime" class="form-control form-control-sm" value="6 min read"></div>
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-md-6"><label class="form-label small">SEO Meta Title</label><input type="text" id="blogMetaTitle" class="form-control form-control-sm" placeholder="Optional SEO title"></div>
+                    <div class="col-md-6"><label class="form-label small">Tags (comma-separated)</label><input type="text" id="blogTags" class="form-control form-control-sm" placeholder="AI, SEO, Odisha, Web"></div>
                   </div>
                   <div class="mb-2">
                     <label class="form-label small">SEO Meta Description</label>
                     <input type="text" id="blogMeta" class="form-control form-control-sm" maxlength="165" placeholder="120-160 character SEO summary">
                   </div>
+                  <div class="row g-2 align-items-center mb-3">
+                    <div class="col-md-7">
+                      <label class="form-label small">Cover Photo URL or Upload</label>
+                      <div class="input-group input-group-sm">
+                        <input type="text" id="blogCover" class="form-control" value="/images/hero1.webp">
+                        <label class="btn btn-outline-info mb-0" style="cursor:pointer;">
+                          <i class="fas fa-upload me-1"></i>Upload Photo
+                          <input type="file" id="blogCoverFile" accept="image/*" class="d-none">
+                        </label>
+                      </div>
+                      <small id="coverUploadStatus" class="text-secondary"></small>
+                    </div>
+                    <div class="col-md-5">
+                      <img id="blogCoverPreview" src="/images/hero1.webp" alt="Cover preview" class="pt-cover-preview" onerror="this.src='/images/hero1.webp'">
+                    </div>
+                  </div>
                   <div class="mb-3">
-                    <label class="form-label small">Article Content (Tiptap Rich-Text)</label>
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <label class="form-label small mb-0">Article Content (Tiptap Rich-Text)</label>
+                      <label class="btn btn-outline-warning btn-sm py-0 px-2 mb-0" style="cursor:pointer;font-size:0.75rem;">
+                        <i class="fas fa-image me-1"></i>Insert Photo into Article
+                        <input type="file" id="tiptapImageFile" accept="image/*" class="d-none">
+                      </label>
+                    </div>
                     <div class="pt-tiptap-toolbar" id="tiptapToolbar">
                       <button type="button" data-cmd="bold"><b>B</b></button>
                       <button type="button" data-cmd="italic"><i>I</i></button>
@@ -394,15 +423,22 @@
                       <button type="button" data-cmd="blockquote"><i class="fas fa-quote-right"></i></button>
                       <button type="button" data-cmd="codeBlock"><i class="fas fa-code"></i></button>
                       <button type="button" data-cmd="link"><i class="fas fa-link"></i></button>
+                      <button type="button" data-cmd="imageUrl"><i class="fas fa-photo-video"></i></button>
                       <button type="button" data-cmd="undo"><i class="fas fa-undo"></i></button>
                       <button type="button" data-cmd="redo"><i class="fas fa-redo"></i></button>
                     </div>
                     <div id="tiptapEditor" class="pt-tiptap-editor"></div>
                   </div>
                   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" id="blogPublished" checked>
-                      <label class="form-check-label small" for="blogPublished">Published</label>
+                    <div class="d-flex gap-3">
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="blogPublished" checked>
+                        <label class="form-check-label small" for="blogPublished">Published</label>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="blogFeatured">
+                        <label class="form-check-label small" for="blogFeatured">Featured</label>
+                      </div>
                     </div>
                     <div class="d-flex gap-2">
                       <button type="button" id="blogResetBtn" class="btn btn-outline-light btn-sm">New Draft</button>
@@ -415,10 +451,10 @@
             <div class="col-xl-5">
               <div class="pt-card h-100">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                  <h3 class="h6 fw-bold text-white mb-0">Saved Blog Articles (<span id="blogCountLabel">0</span>)</h3>
+                  <h3 class="h6 fw-bold text-white mb-0">All Blog Articles (<span id="blogCountLabel">0</span>)</h3>
                   <input type="search" id="blogSearch" class="form-control form-control-sm" placeholder="Search blogs..." style="max-width:170px;">
                 </div>
-                <div id="blogsList" class="d-grid gap-2" style="max-height:520px;overflow-y:auto;"></div>
+                <div id="blogsList" class="d-grid gap-2" style="max-height:620px;overflow-y:auto;"></div>
               </div>
             </div>
           </div>
@@ -446,42 +482,66 @@
           </div>
         </section>
 
-        <!-- TAB: EMAIL CAMPAIGNS -->
+        <!-- TAB: BULK EMAIL CAMPAIGNS & TEMPLATES -->
         <section id="tab-campaigns" class="pt-tab-pane d-none">
           <div class="row g-4">
             <div class="col-xl-7">
               <div class="pt-card">
-                <h2 class="h6 fw-bold text-white mb-3"><i class="fas fa-envelope-open-text text-info me-2"></i>Nodemailer Campaign Studio</h2>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h2 class="h6 fw-bold text-white mb-0"><i class="fas fa-envelope-open-text text-info me-2"></i>Bulk Mail Sender (100+ Emails) &amp; Template Builder</h2>
+                  <span class="badge bg-info text-dark" id="bulkCountBadge">0 emails ready</span>
+                </div>
                 <form id="campaignForm">
-                  <div class="mb-2">
-                    <label class="form-label small">Target Audience</label>
-                    <select id="campAudience" class="form-select form-select-sm">
-                      <option value="newsletter">Newsletter Subscribers</option>
-                      <option value="leads">All Submitted Leads</option>
-                      <option value="all">All Leads + Subscribers</option>
-                      <option value="custom">Custom Email List</option>
-                    </select>
+                  <div class="row g-2 mb-2">
+                    <div class="col-md-6">
+                      <label class="form-label small">Load Saved Template</label>
+                      <select id="campTemplateSelect" class="form-select form-select-sm">
+                        <option value="">-- Choose a Mail Template --</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small">Target Audience</label>
+                      <select id="campAudience" class="form-select form-select-sm">
+                        <option value="custom">Bulk Paste / Upload 100+ Emails</option>
+                        <option value="newsletter">Newsletter Subscribers</option>
+                        <option value="leads">All Submitted Leads</option>
+                        <option value="all">All Leads + Subscribers</option>
+                      </select>
+                    </div>
                   </div>
-                  <div class="mb-2 d-none" id="campCustomWrap">
-                    <label class="form-label small">Custom Emails (comma-separated)</label>
-                    <input type="text" id="campCustom" class="form-control form-control-sm" placeholder="client1@example.com, client2@example.com">
+                  <div class="mb-2" id="campCustomWrap">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <label class="form-label small mb-0">Paste 100+ Email Addresses (comma, space, or one per line)</label>
+                      <label class="btn btn-outline-info btn-sm py-0 px-2 mb-0" style="cursor:pointer;font-size:0.75rem;">
+                        <i class="fas fa-file-csv me-1"></i>Import CSV / TXT
+                        <input type="file" id="campCsvFile" accept=".csv,.txt" class="d-none">
+                      </label>
+                    </div>
+                    <textarea id="campCustom" class="form-control form-control-sm" rows="4" placeholder="client1@example.com&#10;client2@example.com&#10;...paste up to 100+ emails"></textarea>
                   </div>
                   <div class="mb-2">
                     <label class="form-label small">Email Subject</label>
                     <input type="text" id="campSubject" class="form-control form-control-sm" required placeholder="New Year 2027 Offer — 30% OFF Web & SEO">
                   </div>
                   <div class="mb-3">
-                    <label class="form-label small">HTML Email Body</label>
-                    <textarea id="campHtml" class="form-control form-control-sm" rows="6" required placeholder="<h2>Hello from Pabitra Technology</h2><p>...</p>"></textarea>
+                    <label class="form-label small">HTML Email Template Body <small class="text-secondary">(supports <code>{{email}}</code>)</small></label>
+                    <textarea id="campHtml" class="form-control form-control-sm" rows="6" required placeholder="<h2>Hello {{email}}</h2><p>...</p>"></textarea>
                   </div>
                   <div id="campStatus" class="small mb-2"></div>
-                  <button type="submit" class="btn btn-pt px-4"><i class="fas fa-paper-plane me-1"></i>Send Campaign via Nodemailer</button>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-pt px-4"><i class="fas fa-paper-plane me-1"></i>Send Bulk Mail Now</button>
+                    <button type="button" id="saveTemplateBtn" class="btn btn-outline-warning btn-sm px-3"><i class="fas fa-save me-1"></i>Save as Template</button>
+                  </div>
                 </form>
               </div>
             </div>
             <div class="col-xl-5">
-              <div class="pt-card h-100">
-                <h3 class="h6 fw-bold text-white mb-3">Campaign History</h3>
+              <div class="pt-card mb-4">
+                <h3 class="h6 fw-bold text-white mb-3">Saved Mail Templates</h3>
+                <div id="templatesList" class="d-grid gap-2"></div>
+              </div>
+              <div class="pt-card">
+                <h3 class="h6 fw-bold text-white mb-3">Bulk Campaign History</h3>
                 <div id="campaignsList" class="d-grid gap-2"></div>
               </div>
             </div>
@@ -538,6 +598,7 @@
     const $$ = (s) => [...document.querySelectorAll(s)];
     let tiptap = null;
     let cachedLeads = [];
+    let cachedTemplates = [];
 
     const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const defaultApi = location.port === '4100'
@@ -548,8 +609,12 @@
       const saved = localStorage.getItem('pt_admin_api_url');
       return (saved !== null ? saved : defaultApi).replace(/\/+$/, '');
     }
-    function getToken() {
-      return sessionStorage.getItem('pt_admin_token') || '';
+    function getToken() { return sessionStorage.getItem('pt_admin_token') || ''; }
+    function mediaUrl(u) {
+      if (!u) return '/images/hero1.webp';
+      if (/^https?:\/\//i.test(u)) return u;
+      if (u.startsWith('/uploads/')) return getApiBase() + u;
+      return u;
     }
 
     async function api(path, opts = {}) {
@@ -558,29 +623,43 @@
       const tok = getToken();
       if (tok) headers['Authorization'] = 'Bearer ' + tok;
       try {
-        const res = await fetch(base + path, {
-          credentials: 'include',
-          headers,
-          ...opts
-        });
+        const res = await fetch(base + path, { credentials: 'include', headers, ...opts });
         return await res.json();
       } catch (e) {
         return { ok: false, error: 'Cannot reach backend at ' + (base || location.origin) };
       }
     }
 
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageFile(file) {
+      const dataUrl = await readFileAsDataUrl(file);
+      return api('/api/admin/upload', {
+        method: 'POST',
+        body: JSON.stringify({ filename: file.name, dataUrl })
+      });
+    }
+
     async function initTiptap() {
       if (tiptap) return;
       const el = $('#tiptapEditor');
       try {
-        const [{ Editor }, { default: StarterKit }, { default: Link }] = await Promise.all([
+        const [{ Editor }, { default: StarterKit }, { default: Link }, { default: Image }] = await Promise.all([
           import('https://esm.sh/@tiptap/core@2.11.5'),
           import('https://esm.sh/@tiptap/starter-kit@2.11.5'),
-          import('https://esm.sh/@tiptap/extension-link@2.11.5')
+          import('https://esm.sh/@tiptap/extension-link@2.11.5'),
+          import('https://esm.sh/@tiptap/extension-image@2.11.5')
         ]);
         tiptap = new Editor({
           element: el,
-          extensions: [StarterKit, Link.configure({ openOnClick: false })],
+          extensions: [StarterKit, Link.configure({ openOnClick: false }), Image],
           content: '<p>Write your article content here...</p>'
         });
         $$('#tiptapToolbar button').forEach(btn => {
@@ -601,6 +680,9 @@
             else if (cmd === 'link') {
               const href = prompt('Enter URL:');
               if (href) c.setLink({ href }).run();
+            } else if (cmd === 'imageUrl') {
+              const src = prompt('Enter Image URL:');
+              if (src) c.setImage({ src }).run();
             }
           });
         });
@@ -610,27 +692,38 @@
       }
     }
 
-    function getEditorHtml() {
-      return tiptap ? tiptap.getHTML() : $('#tiptapEditor').innerHTML;
-    }
+    function getEditorHtml() { return tiptap ? tiptap.getHTML() : $('#tiptapEditor').innerHTML; }
     function setEditorHtml(html) {
       if (tiptap) tiptap.commands.setContent(html || '<p></p>');
       else $('#tiptapEditor').innerHTML = html || '<p></p>';
     }
 
+    function switchTab(tabName) {
+      const btn = $(`#navTabs .pt-nav-item[data-tab="${tabName}"]`);
+      if (!btn) return;
+      $$('#navTabs .pt-nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.pt-tab-pane').forEach(p => p.classList.add('d-none'));
+      $('#tab-' + tabName).classList.remove('d-none');
+      $('#activeTabTitle').innerHTML = btn.dataset.title || 'Admin';
+      closeMobileSidebar();
+    }
+
     async function loadAll() {
-      const [st, ld, bl, au, ca, sb] = await Promise.all([
+      const [st, ld, bl, au, ca, sb, tp] = await Promise.all([
         api('/api/admin/stats'),
         api('/api/admin/leads'),
         api('/api/admin/blogs'),
         api('/api/admin/audits'),
         api('/api/admin/campaigns'),
-        api('/api/admin/newsletter')
+        api('/api/admin/newsletter'),
+        api('/api/admin/templates')
       ]);
       if (st.ok) {
         $('#stLeads').textContent = st.stats.totalLeads;
         $('#stNew').textContent = st.stats.newLeads;
         $('#stAudits').textContent = st.stats.totalAudits;
+        $('#stAvgSeo').textContent = st.stats.avgSeoScore || 0;
         $('#stBlogs').textContent = st.stats.totalBlogs;
         $('#stSubs').textContent = st.stats.totalSubscribers;
         $('#stCamps').textContent = st.stats.totalCampaigns;
@@ -639,12 +732,36 @@
         $('#badgeAudits').textContent = st.stats.totalAudits;
         $('#badgeCamps').textContent = st.stats.totalCampaigns;
         $('#badgeSubs').textContent = st.stats.totalSubscribers;
+        renderDashboard(st.stats, ld.leads || [], au.audits || []);
       }
       if (ld.ok) { cachedLeads = ld.leads; renderLeads(); }
       if (bl.ok) renderBlogs(bl.blogs);
       if (au.ok) renderAudits(au.audits);
       if (ca.ok) renderCampaigns(ca.campaigns);
       if (sb.ok) renderSubscribers(sb.subscribers);
+      if (tp.ok) { cachedTemplates = tp.templates; renderTemplates(); }
+    }
+
+    function renderDashboard(stats, leads, audits) {
+      $('#dashRecentLeads').innerHTML = leads.slice(0, 4).map(l => `
+        <div class="p-2 px-3 rounded-3 d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <div><strong class="text-white small">${l.name || l.email || 'Lead'}</strong><div class="small text-secondary">${l.source || 'Form'} · ${l.phone || l.email || ''}</div></div>
+          <span class="badge bg-info text-dark">${l.status || 'New'}</span>
+        </div>`).join('') || '<p class="small text-secondary mb-0">No leads submitted yet.</p>';
+
+      const entries = Object.entries(stats.leadsBySource || {});
+      const max = Math.max(1, ...entries.map(e => e[1]));
+      $('#dashSourceBars').innerHTML = entries.map(([src, cnt]) => `
+        <div>
+          <div class="d-flex justify-content-between small mb-1"><span>${src}</span><strong class="text-info">${cnt}</strong></div>
+          <div class="progress" style="height:6px;background:rgba(255,255,255,0.08);"><div class="progress-bar bg-info" style="width:${Math.round(cnt/max*100)}%"></div></div>
+        </div>`).join('') || '<p class="small text-secondary mb-0">Source stats will appear once leads arrive.</p>';
+
+      $('#dashRecentAudits').innerHTML = audits.slice(0, 3).map(a => `
+        <div class="p-2 px-3 rounded-3 d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <small class="text-truncate me-2">${a.url}</small>
+          <span class="badge ${a.score>=85?'bg-success':'bg-warning text-dark'}">${a.score}/100</span>
+        </div>`).join('') || '<p class="small text-secondary mb-0">No audits run yet.</p>';
     }
 
     function renderLeads() {
@@ -691,13 +808,20 @@
           const b = blogs.find(x => x.id === btn.dataset.id);
           if (!b) return;
           $('#blogId').value = b.id;
-          $('#blogTitle').value = b.title;
-          $('#blogSlug').value = b.slug;
-          $('#blogCategory').value = b.category;
+          $('#blogTitle').value = b.title || '';
+          $('#blogSlug').value = b.slug || '';
+          $('#blogCategory').value = b.category || '';
+          $('#blogAuthor').value = b.author || 'Pabitra Technology';
+          $('#blogReadTime').value = b.readTime || '6 min read';
+          $('#blogMetaTitle').value = b.metaTitle || b.title || '';
+          $('#blogTags').value = b.tags || '';
           $('#blogCover').value = b.coverImage || '/images/hero1.webp';
+          $('#blogCoverPreview').src = mediaUrl(b.coverImage || '/images/hero1.webp');
           $('#blogMeta').value = b.metaDescription || '';
           $('#blogPublished').checked = b.published !== false;
+          $('#blogFeatured').checked = !!b.featured;
           setEditorHtml(b.contentHtml);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       });
       $$('.del-blog').forEach(btn => {
@@ -721,6 +845,32 @@
         </tr>`).join('') || '<tr><td colspan="6" class="text-center text-secondary py-4">No audits yet.</td></tr>';
     }
 
+    function renderTemplates() {
+      const sel = $('#campTemplateSelect');
+      sel.innerHTML = '<option value="">-- Choose a Mail Template --</option>' +
+        cachedTemplates.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+      $('#templatesList').innerHTML = cachedTemplates.map(t => `
+        <div class="p-2 px-3 rounded-3 d-flex justify-content-between align-items-center gap-2" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <div style="min-width:0;"><strong class="text-white small d-block text-truncate">${t.name}</strong><small class="text-secondary d-block text-truncate">${t.subject}</small></div>
+          <div class="d-flex gap-1 flex-shrink-0">
+            <button type="button" class="btn btn-outline-info btn-sm use-tpl" data-id="${t.id}">Use</button>
+            <button type="button" class="btn btn-outline-danger btn-sm del-tpl" data-id="${t.id}"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>`).join('');
+
+      $$('.use-tpl').forEach(b => b.onclick = () => {
+        const t = cachedTemplates.find(x => x.id === b.dataset.id);
+        if (!t) return;
+        $('#campSubject').value = t.subject;
+        $('#campHtml').value = t.html;
+      });
+      $$('.del-tpl').forEach(b => b.onclick = async () => {
+        if (!confirm('Delete template?')) return;
+        await api('/api/admin/templates/' + b.dataset.id, { method: 'DELETE' });
+        loadAll();
+      });
+    }
+
     function renderCampaigns(list) {
       $('#campaignsList').innerHTML = list.map(c => `
         <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
@@ -732,11 +882,22 @@
 
     function renderSubscribers(list) {
       $('#subsBody').innerHTML = list.map(s => `
-        <tr>
-          <td>${new Date(s.createdAt).toLocaleDateString()}</td>
-          <td>${s.email}</td>
-          <td>${s.source || 'Footer Newsletter'}</td>
-        </tr>`).join('') || '<tr><td colspan="3" class="text-center text-secondary py-4">No subscribers yet.</td></tr>';
+        <tr><td>${new Date(s.createdAt).toLocaleDateString()}</td><td>${s.email}</td><td>${s.source || 'Footer Newsletter'}</td></tr>
+      `).join('') || '<tr><td colspan="3" class="text-center text-secondary py-4">No subscribers yet.</td></tr>';
+    }
+
+    function parseBulkEmails(text) {
+      return [...new Set(String(text || '').split(/[\s,;]+/).map(e => e.trim().toLowerCase()).filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)))];
+    }
+
+    function updateBulkBadge() {
+      const aud = $('#campAudience').value;
+      if (aud === 'custom') {
+        const count = parseBulkEmails($('#campCustom').value).length;
+        $('#bulkCountBadge').textContent = `${count} email${count === 1 ? '' : 's'} ready`;
+      } else {
+        $('#bulkCountBadge').textContent = `Audience: ${aud}`;
+      }
     }
 
     function closeMobileSidebar() {
@@ -750,35 +911,75 @@
     });
     $('#sidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
-    $$('#navTabs .pt-nav-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $$('#navTabs .pt-nav-item').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        $$('.pt-tab-pane').forEach(p => p.classList.add('d-none'));
-        $('#tab-' + btn.dataset.tab).classList.remove('d-none');
-        $('#activeTabTitle').innerHTML = btn.dataset.title || 'Admin';
-        closeMobileSidebar();
-      });
-    });
+    $$('#navTabs .pt-nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    $$('.quick-nav').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.go)));
 
     const initialApi = getApiBase();
     $('#loginApiUrl').value = initialApi || location.origin;
     $('#settingsApiUrl').value = initialApi || location.origin;
-    $('#apiHint').textContent = isLocal ? 'Local backend: http://localhost:4100' : 'Live VPS backend: https://api.pabitratechnology.com (requires VPS deployment)';
-    if ($('#toggleApiBox')) {
-      $('#toggleApiBox').addEventListener('click', () => $('#apiBoxWrap').classList.toggle('d-none'));
-    }
-    if ($('#blogSearch')) {
-      $('#blogSearch').addEventListener('input', () => renderBlogs(window.__ptBlogs || []));
-    }
+    $('#apiHint').textContent = isLocal ? 'Local backend: http://localhost:4100' : 'Live VPS backend: https://api.pabitratechnology.com';
+    $('#toggleApiBox').addEventListener('click', () => $('#apiBoxWrap').classList.toggle('d-none'));
+    $('#blogSearch').addEventListener('input', () => renderBlogs(window.__ptBlogs || []));
+
+    $('#blogCover').addEventListener('input', () => {
+      $('#blogCoverPreview').src = mediaUrl($('#blogCover').value);
+    });
+    $('#blogCoverFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      $('#coverUploadStatus').textContent = 'Uploading photo...';
+      const r = await uploadImageFile(file);
+      if (r.ok) {
+        $('#blogCover').value = r.url;
+        $('#blogCoverPreview').src = mediaUrl(r.url);
+        $('#coverUploadStatus').textContent = 'Uploaded: ' + r.filename;
+      } else {
+        $('#coverUploadStatus').textContent = r.error || 'Upload failed';
+      }
+    });
+
+    $('#tiptapImageFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = await uploadImageFile(file);
+      if (r.ok) {
+        const full = mediaUrl(r.url);
+        if (tiptap) tiptap.chain().focus().setImage({ src: full }).run();
+        else $('#tiptapEditor').innerHTML += `<p><img src="${full}" alt=""></p>`;
+      } else {
+        alert(r.error || 'Image upload failed');
+      }
+    });
+
+    $('#campTemplateSelect').addEventListener('change', () => {
+      const t = cachedTemplates.find(x => x.id === $('#campTemplateSelect').value);
+      if (t) { $('#campSubject').value = t.subject; $('#campHtml').value = t.html; }
+    });
+    $('#campCustom').addEventListener('input', updateBulkBadge);
+    $('#campCsvFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const emails = parseBulkEmails(text);
+      $('#campCustom').value = emails.join('\n');
+      updateBulkBadge();
+    });
+    $('#saveTemplateBtn').addEventListener('click', async () => {
+      const name = prompt('Template Name:');
+      if (!name) return;
+      const r = await api('/api/admin/templates', {
+        method: 'POST',
+        body: JSON.stringify({ name, subject: $('#campSubject').value, html: $('#campHtml').value })
+      });
+      if (r.ok) loadAll();
+      else alert(r.error || 'Could not save template');
+    });
 
     $('#loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('#loginErr').classList.add('d-none');
       const enteredApi = ($('#loginApiUrl').value || '').trim().replace(/\/+$/, '');
-      if (enteredApi && enteredApi !== location.origin) {
-        localStorage.setItem('pt_admin_api_url', enteredApi);
-      }
+      if (enteredApi && enteredApi !== location.origin) localStorage.setItem('pt_admin_api_url', enteredApi);
       const r = await api('/api/admin/login', {
         method: 'POST',
         body: JSON.stringify({ username: $('#loginUser').value, password: $('#loginPass').value })
@@ -805,18 +1006,14 @@
 
     $('#refreshAllBtn').addEventListener('click', loadAll);
     $('#saveApiUrlBtn').addEventListener('click', () => {
-      const val = ($('#settingsApiUrl').value || '').trim().replace(/\/+$/, '');
-      localStorage.setItem('pt_admin_api_url', val);
+      localStorage.setItem('pt_admin_api_url', ($('#settingsApiUrl').value || '').trim().replace(/\/+$/, ''));
       location.reload();
     });
 
     $('#leadSearch').addEventListener('input', renderLeads);
     $('#leadsBody').addEventListener('change', async (e) => {
       if (e.target.classList.contains('lead-status')) {
-        await api('/api/admin/leads/' + e.target.dataset.id, {
-          method: 'PATCH',
-          body: JSON.stringify({ status: e.target.value })
-        });
+        await api('/api/admin/leads/' + e.target.dataset.id, { method: 'PATCH', body: JSON.stringify({ status: e.target.value }) });
         loadAll();
       }
     });
@@ -844,9 +1041,14 @@
         title: $('#blogTitle').value,
         slug: $('#blogSlug').value,
         category: $('#blogCategory').value,
+        author: $('#blogAuthor').value,
+        readTime: $('#blogReadTime').value,
+        metaTitle: $('#blogMetaTitle').value,
+        tags: $('#blogTags').value,
         coverImage: $('#blogCover').value,
         metaDescription: $('#blogMeta').value,
         published: $('#blogPublished').checked,
+        featured: $('#blogFeatured').checked,
         contentHtml: getEditorHtml()
       };
       await api(id ? '/api/admin/blogs/' + id : '/api/admin/blogs', {
@@ -855,6 +1057,7 @@
       });
       $('#blogId').value = '';
       $('#blogForm').reset();
+      $('#blogCoverPreview').src = '/images/hero1.webp';
       setEditorHtml('<p></p>');
       loadAll();
     });
@@ -862,6 +1065,7 @@
     $('#blogResetBtn').addEventListener('click', () => {
       $('#blogId').value = '';
       $('#blogForm').reset();
+      $('#blogCoverPreview').src = '/images/hero1.webp';
       setEditorHtml('<p></p>');
     });
 
@@ -870,14 +1074,8 @@
       const box = $('#seoLatestBox');
       box.classList.remove('d-none');
       box.innerHTML = '<div class="small text-info">Running live SEO Audit...</div>';
-      const r = await api('/api/admin/seo-audit', {
-        method: 'POST',
-        body: JSON.stringify({ url: $('#seoUrlInput').value })
-      });
-      if (!r.ok) {
-        box.innerHTML = `<div class="alert alert-danger py-2 small">${r.error}</div>`;
-        return;
-      }
+      const r = await api('/api/admin/seo-audit', { method: 'POST', body: JSON.stringify({ url: $('#seoUrlInput').value }) });
+      if (!r.ok) { box.innerHTML = `<div class="alert alert-danger py-2 small">${r.error}</div>`; return; }
       const a = r.audit;
       box.innerHTML = `<div class="p-3 rounded-3" style="background:rgba(0,196,255,0.08);border:1px solid rgba(0,196,255,0.28);">
         <strong>Score: ${a.score}/100</strong> · TTFB: ${a.ttfbMs}ms · HTTPS: ${a.parameters.https?'Yes':'No'} · Schema: ${a.parameters.schemaCount}
@@ -888,11 +1086,12 @@
 
     $('#campAudience').addEventListener('change', () => {
       $('#campCustomWrap').classList.toggle('d-none', $('#campAudience').value !== 'custom');
+      updateBulkBadge();
     });
 
     $('#campaignForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      $('#campStatus').innerHTML = '<span class="text-info">Sending via Nodemailer...</span>';
+      $('#campStatus').innerHTML = '<span class="text-info">Sending bulk mail via Nodemailer...</span>';
       const r = await api('/api/admin/campaigns/send', {
         method: 'POST',
         body: JSON.stringify({
@@ -903,7 +1102,7 @@
         })
       });
       $('#campStatus').innerHTML = r.ok
-        ? `<span class="text-success">Sent ${r.result.sentCount} email(s)!</span>`
+        ? `<span class="text-success">Sent ${r.result.sentCount} email(s) cleanly!</span>`
         : `<span class="text-warning">${r.result?.error || r.error || 'Failed to send'}</span>`;
       loadAll();
     });
@@ -914,9 +1113,7 @@
         method: 'POST',
         body: JSON.stringify({ currentPassword: $('#curPass').value, newPassword: $('#newPass').value })
       });
-      $('#passStatus').innerHTML = r.ok
-        ? `<span class="text-success">${r.message}</span>`
-        : `<span class="text-danger">${r.error}</span>`;
+      $('#passStatus').innerHTML = r.ok ? `<span class="text-success">${r.message}</span>` : `<span class="text-danger">${r.error}</span>`;
       if (r.ok) $('#passForm').reset();
     });
 

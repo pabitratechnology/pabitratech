@@ -1,5 +1,7 @@
 require('dotenv').config();
+const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -45,8 +47,12 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json({ limit: '2mb' }));
-app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+app.use(express.json({ limit: '12mb' }));
+app.use(express.urlencoded({ extended: true, limit: '12mb' }));
+
+const UPLOAD_DIR = path.join(__dirname, 'uploads');
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+app.use('/uploads', express.static(UPLOAD_DIR));
 
 // Health Check
 app.get('/api/health', (req, res) => {
@@ -203,17 +209,46 @@ app.get('/api/admin/stats', requireAdmin, (req, res) => {
   const blogs = readCollection('blogs', []);
   const newsletter = readCollection('newsletter', []);
   const campaigns = readCollection('campaigns', []);
+  const scored = audits.filter(a => typeof a.score === 'number');
+  const avgSeoScore = scored.length ? Math.round(scored.reduce((s, a) => s + a.score, 0) / scored.length) : 0;
+  const leadsBySource = {};
+  leads.forEach(l => {
+    const src = l.source || 'Website Form';
+    leadsBySource[src] = (leadsBySource[src] || 0) + 1;
+  });
   res.json({
     ok: true,
     stats: {
       totalLeads: leads.length,
       newLeads: leads.filter(l => l.status === 'New').length,
       totalAudits: audits.length,
+      avgSeoScore,
       totalBlogs: blogs.length,
+      publishedBlogs: blogs.filter(b => b.published !== false).length,
       totalSubscribers: newsletter.length,
-      totalCampaigns: campaigns.length
+      totalCampaigns: campaigns.length,
+      leadsBySource
     }
   });
+});
+
+// Photo Upload Endpoint (base64 dataUrl -> /uploads/<file>)
+app.post('/api/admin/upload', requireAdmin, (req, res) => {
+  try {
+    const { filename, dataUrl } = req.body || {};
+    const m = String(dataUrl || '').match(/^data:(image\/(?:png|jpeg|jpg|webp|gif));base64,([A-Za-z0-9+/=]+)$/i);
+    if (!m) {
+      return res.status(400).json({ ok: false, error: 'Valid PNG, JPG, WebP, or GIF image is required.' });
+    }
+    const extMap = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
+    const ext = extMap[m[1].toLowerCase()] || 'png';
+    const safeBase = String(filename || 'upload').replace(/[^a-z0-9_-]/gi, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'image';
+    const outName = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${safeBase}.${ext}`;
+    fs.writeFileSync(path.join(UPLOAD_DIR, outName), Buffer.from(m[2], 'base64'));
+    res.status(201).json({ ok: true, url: `/uploads/${outName}`, filename: outName });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 app.get('/api/admin/leads', requireAdmin, (req, res) => {
@@ -266,11 +301,15 @@ app.post('/api/admin/blogs', requireAdmin, (req, res) => {
     title: String(b.title),
     slug,
     category: String(b.category || 'Engineering & Growth'),
+    metaTitle: String(b.metaTitle || b.title),
     metaDescription: String(b.metaDescription || ''),
+    tags: String(b.tags || ''),
+    readTime: String(b.readTime || '5 min read'),
     coverImage: String(b.coverImage || '/images/hero1.webp'),
     contentHtml: String(b.contentHtml || ''),
     published: b.published !== false,
-    author: req.admin.username
+    featured: !!b.featured,
+    author: String(b.author || req.admin.username)
   });
   res.status(201).json({ ok: true, blog });
 });
@@ -281,10 +320,15 @@ app.put('/api/admin/blogs/:id', requireAdmin, (req, res) => {
     title: b.title,
     slug: b.slug,
     category: b.category,
+    metaTitle: b.metaTitle,
     metaDescription: b.metaDescription,
+    tags: b.tags,
+    readTime: b.readTime,
     coverImage: b.coverImage,
     contentHtml: b.contentHtml,
-    published: b.published
+    published: b.published,
+    featured: !!b.featured,
+    author: b.author
   });
   if (!updated) return res.status(404).json({ ok: false, error: 'Blog post not found' });
   res.json({ ok: true, blog: updated });
@@ -300,6 +344,50 @@ app.get('/api/admin/newsletter', requireAdmin, (req, res) => {
 
 app.get('/api/admin/campaigns', requireAdmin, (req, res) => {
   res.json({ ok: true, campaigns: readCollection('campaigns', []) });
+});
+
+// Mail Templates CRUD
+const DEFAULT_TEMPLATES = [
+  {
+    id: 'tpl-ny2027',
+    name: 'New Year 2027 Offer (30% OFF)',
+    subject: 'Happy New Year 2027! Get 30% OFF Website & SEO Services — Pabitra Technology',
+    html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;"><div style="background:#0A192F;color:#fff;padding:24px;"><h2 style="margin:0;color:#00C4FF;">New Year 2027 Special — 30% OFF</h2><p style="margin:6px 0 0;color:#cbd5e1;">Hi {{email}}, celebrate 2 Years of Pabitra Technology with 30% OFF custom Websites, SEO &amp; CRM!</p></div><div style="padding:24px;color:#1e293b;"><p>Upgrade your digital presence with 90+ PageSpeed engineering and ROI-driven SEO.</p><p><a href="https://pabitratechnology.com/contact/" style="display:inline-block;background:#00C4FF;color:#051326;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none;">Claim 30% OFF Now →</a></p></div></div>'
+  },
+  {
+    id: 'tpl-seo-audit',
+    name: 'Free Website & SEO Audit Invite',
+    subject: 'Free 24-Hour Website Speed & SEO Audit for Your Business',
+    html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="color:#0A192F;">Is Your Website Losing Google Traffic?</h2><p>Hello {{email}}, our Bhubaneswar engineering team is offering a complimentary Core Web Vitals, Technical SEO &amp; Security audit.</p><p><a href="https://pabitratechnology.com/contact/" style="display:inline-block;background:#0A192F;color:#00C4FF;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">Request Free Audit</a></p></div>'
+  },
+  {
+    id: 'tpl-travel-crm',
+    name: 'Travel & Hotel CRM Demo Invite',
+    subject: 'Automate Itineraries, Hotel Tariffs & WhatsApp Follow-Ups',
+    html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="color:#0A192F;">Pabitra Travel &amp; Hotel CRM Suite</h2><p>Manage tour inquiries, 1-click PDF itineraries, cab dispatch, and GST invoicing in one dashboard.</p><p><a href="https://pabitratechnology.com/services/crm/" style="display:inline-block;background:#f59e0b;color:#051326;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">Book Live Demo</a></p></div>'
+  }
+];
+
+app.get('/api/admin/templates', requireAdmin, (req, res) => {
+  let list = readCollection('templates', []);
+  if (list.length === 0) {
+    writeCollection('templates', DEFAULT_TEMPLATES);
+    list = DEFAULT_TEMPLATES;
+  }
+  res.json({ ok: true, templates: list });
+});
+
+app.post('/api/admin/templates', requireAdmin, (req, res) => {
+  const { name, subject, html } = req.body || {};
+  if (!name || !subject || !html) {
+    return res.status(400).json({ ok: false, error: 'Template name, subject, and HTML are required.' });
+  }
+  const tpl = appendItem('templates', { name: String(name), subject: String(subject), html: String(html) });
+  res.status(201).json({ ok: true, template: tpl });
+});
+
+app.delete('/api/admin/templates/:id', requireAdmin, (req, res) => {
+  res.json({ ok: deleteItem('templates', req.params.id) });
 });
 
 app.post('/api/admin/campaigns/send', requireAdmin, async (req, res) => {
