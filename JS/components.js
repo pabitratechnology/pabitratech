@@ -947,8 +947,6 @@
         initNewsletterForm();
         initInlineInquiryForms();
         initQuickChatWidget();
-        initFestiveModal();
-        initNewYearEffects();
     }
 
     if (document.readyState === 'loading') {

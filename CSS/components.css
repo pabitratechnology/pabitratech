@@ -1576,16 +1576,7 @@ html[data-theme="light"] .logo-light { display: block; }
     .pt-ornament,
     .pt-tree-star { animation: none !important; display: none; }
 }
-.pt-float-wa::after {
-    content: '🎄';
-    position: absolute;
-    bottom: -2px;
-    left: -2px;
-    font-size: 0.82rem;
-    line-height: 1;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
-    pointer-events: none;
-}
+/* Removed festive tree icon on WhatsApp button */
 @media (max-width: 767.98px) {
     .pt-floating-actions {
         right: 10px !important;
