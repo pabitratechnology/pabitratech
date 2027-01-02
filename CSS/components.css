@@ -2029,6 +2029,10 @@ html[data-theme="light"] #mainNavbar .mega-dropdown:hover > .nav-link-custom {
     padding: 10px 14px;
     font-size: 0.88rem;
 }
+.pt-inline-inquiry-form .form-select option {
+    background: #091832;
+    color: #e6f0ff;
+}
 .pt-inline-inquiry-form .form-control::placeholder { color: #64748b; }
 .pt-inline-inquiry-form .form-control:focus,
 .pt-inline-inquiry-form .form-select:focus {
