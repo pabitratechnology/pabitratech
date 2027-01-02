@@ -16,12 +16,14 @@ const {
 } = require('./lib/auth');
 const { sendLeadNotification, sendCampaignEmail } = require('./lib/mailer');
 const { runSeoAudit } = require('./lib/seoAudit');
+const { ensureSeedBlogs } = require('./lib/seedBlogs');
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '4100', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 
 ensureInitialAdmin();
+ensureSeedBlogs();
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')

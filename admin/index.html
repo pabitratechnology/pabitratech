@@ -233,16 +233,12 @@
   <div id="loginView" class="pt-login-wrap">
     <div class="pt-card pt-login-box">
       <div class="text-center mb-4">
-        <span class="badge rounded-pill px-3 py-2 mb-2" style="background:rgba(0,196,255,0.14);color:#00C4FF;border:1px solid rgba(0,196,255,0.3);">ENCRYPTED ADMIN PORTAL</span>
-        <h1 class="h4 fw-bold text-white mb-1">Pabitra Technology</h1>
-        <p class="small text-secondary mb-0">Sign in to manage Leads, Blogs (Tiptap), SEO Audits &amp; Email Campaigns</p>
+        <img src="/images/pabitra-logo-dark.webp" alt="Pabitra Technology" style="height:44px;width:auto;" class="mb-2" onerror="this.style.display='none'">
+        <div><span class="badge rounded-pill px-3 py-1 mb-2" style="background:rgba(0,196,255,0.14);color:#00C4FF;border:1px solid rgba(0,196,255,0.3);font-size:0.7rem;">ENCRYPTED ADMIN PORTAL</span></div>
+        <h1 class="h4 fw-bold text-white mb-1">Admin Control Center</h1>
+        <p class="small text-secondary mb-0">Manage Leads, Blogs (Tiptap), SEO Audits &amp; Campaigns</p>
       </div>
       <form id="loginForm">
-        <div class="mb-3">
-          <label class="form-label small fw-semibold" for="loginApiUrl">Backend API URL</label>
-          <input type="url" id="loginApiUrl" class="form-control form-control-sm" placeholder="https://api.pabitratechnology.com">
-          <small class="text-secondary" id="apiHint"></small>
-        </div>
         <div class="mb-3">
           <label class="form-label small fw-semibold" for="loginUser">Username</label>
           <input type="text" id="loginUser" class="form-control" value="admin" required autocomplete="username">
@@ -250,6 +246,16 @@
         <div class="mb-3">
           <label class="form-label small fw-semibold" for="loginPass">Password</label>
           <input type="password" id="loginPass" class="form-control" placeholder="Enter admin password" required autocomplete="current-password">
+        </div>
+        <div class="mb-3">
+          <button type="button" id="toggleApiBox" class="btn btn-link btn-sm text-info p-0 text-decoration-none">
+            <i class="fas fa-cog me-1"></i>Backend Connection Settings
+          </button>
+          <div id="apiBoxWrap" class="mt-2 d-none">
+            <label class="form-label small text-secondary" for="loginApiUrl">Backend API URL</label>
+            <input type="url" id="loginApiUrl" class="form-control form-control-sm" placeholder="https://api.pabitratechnology.com">
+            <small class="text-secondary d-block mt-1" id="apiHint"></small>
+          </div>
         </div>
         <div id="loginErr" class="alert alert-danger py-2 small d-none"></div>
         <button type="submit" class="btn btn-pt w-100 py-2">
@@ -408,8 +414,11 @@
             </div>
             <div class="col-xl-5">
               <div class="pt-card h-100">
-                <h3 class="h6 fw-bold text-white mb-3">Saved Blog Articles</h3>
-                <div id="blogsList" class="d-grid gap-2"></div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <h3 class="h6 fw-bold text-white mb-0">Saved Blog Articles (<span id="blogCountLabel">0</span>)</h3>
+                  <input type="search" id="blogSearch" class="form-control form-control-sm" placeholder="Search blogs..." style="max-width:170px;">
+                </div>
+                <div id="blogsList" class="d-grid gap-2" style="max-height:520px;overflow-y:auto;"></div>
               </div>
             </div>
           </div>
@@ -658,19 +667,24 @@
     }
 
     function renderBlogs(blogs) {
-      $('#blogsList').innerHTML = blogs.map(b => `
+      window.__ptBlogs = blogs;
+      const q = ($('#blogSearch') ? $('#blogSearch').value : '').trim().toLowerCase();
+      const filtered = blogs.filter(b => !q || (b.title + ' ' + b.slug + ' ' + b.category).toLowerCase().includes(q));
+      if ($('#blogCountLabel')) $('#blogCountLabel').textContent = filtered.length;
+      $('#blogsList').innerHTML = filtered.map(b => `
         <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
           <div class="d-flex justify-content-between align-items-start gap-2">
-            <div>
-              <strong class="text-white d-block">${b.title}</strong>
-              <small class="text-info">/${b.slug}/ · ${b.category}</small>
+            <div style="min-width:0;">
+              <strong class="text-white d-block text-truncate">${b.title}</strong>
+              <small class="text-info">/blog/${b.slug}/ · ${b.category || 'Tech'}</small>
             </div>
-            <div class="d-flex gap-1">
+            <div class="d-flex gap-1 flex-shrink-0">
+              <a href="/blog/${b.slug}/" target="_blank" class="btn btn-outline-light btn-sm" title="View Live"><i class="fas fa-external-link-alt"></i></a>
               <button class="btn btn-outline-info btn-sm edit-blog" data-id="${b.id}">Edit</button>
               <button class="btn btn-outline-danger btn-sm del-blog" data-id="${b.id}"><i class="fas fa-trash"></i></button>
             </div>
           </div>
-        </div>`).join('') || '<p class="small text-secondary">No dynamic blog posts yet.</p>';
+        </div>`).join('') || '<p class="small text-secondary">No matching blog posts.</p>';
 
       $$('.edit-blog').forEach(btn => {
         btn.onclick = () => {
@@ -750,7 +764,13 @@
     const initialApi = getApiBase();
     $('#loginApiUrl').value = initialApi || location.origin;
     $('#settingsApiUrl').value = initialApi || location.origin;
-    $('#apiHint').textContent = isLocal ? 'Local backend default: http://localhost:4100' : 'Live VPS backend: https://api.pabitratechnology.com';
+    $('#apiHint').textContent = isLocal ? 'Local backend: http://localhost:4100' : 'Live VPS backend: https://api.pabitratechnology.com (requires VPS deployment)';
+    if ($('#toggleApiBox')) {
+      $('#toggleApiBox').addEventListener('click', () => $('#apiBoxWrap').classList.toggle('d-none'));
+    }
+    if ($('#blogSearch')) {
+      $('#blogSearch').addEventListener('input', () => renderBlogs(window.__ptBlogs || []));
+    }
 
     $('#loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
