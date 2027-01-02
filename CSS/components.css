@@ -2343,3 +2343,125 @@ html[data-theme="light"] .pt-logo-orbit {
 @media (max-width: 767.98px) {
     .pt-gift-offer-card { right: 12px; bottom: 84px; }
 }
+
+/* ================================================================
+   OUR SERVICE LOCATIONS — 4-COLUMN PILL GRID (MATCHING REFERENCE)
+   ================================================================ */
+.pt-svc-locs-section {
+    padding: 4.5rem 0;
+    background: radial-gradient(circle at 20% 20%, rgba(0, 196, 255, 0.08), transparent 45%), #071326;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pt-svc-locs-kicker {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+.pt-svc-locs-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+.pt-svc-locs-title span {
+    color: #4aa3d8;
+}
+.pt-svc-locs-bar {
+    width: 92px;
+    height: 3px;
+    margin: 0 auto 2.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0b2545 0%, #38bdf8 45%, #ec4899 78%, #facc15 100%);
+}
+.pt-svc-loc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.pt-svc-loc-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    background: linear-gradient(135deg, rgba(16, 37, 72, 0.92), rgba(10, 25, 50, 0.96));
+    border: 1px solid rgba(0, 196, 255, 0.18);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    color: #e6f0ff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.pt-svc-loc-pill:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 196, 255, 0.55);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42), 0 0 20px rgba(0, 196, 255, 0.16);
+    color: #ffffff;
+}
+.pt-svc-loc-pin {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.pt-svc-loc-pin::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #3b8cc4;
+    opacity: 0.9;
+    transition: transform 0.28s ease;
+}
+.pt-svc-loc-pin-inner {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #06254b;
+    border: 1.5px solid rgba(125, 211, 252, 0.45);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.pt-svc-loc-pill:hover .pt-svc-loc-pin::before {
+    transform: translate(-2px, -1px) scale(1.06);
+}
+html[data-theme="light"] .pt-svc-locs-section {
+    background: #f8fafc;
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+html[data-theme="light"] .pt-svc-locs-title { color: #0f172a; }
+html[data-theme="light"] .pt-svc-loc-pill {
+    background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
+    border-color: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+html[data-theme="light"] .pt-svc-loc-pill:hover {
+    border-color: #3b8cc4;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    color: #06254b;
+}
+@media (max-width: 1199.98px) {
+    .pt-svc-loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .pt-svc-locs-section { padding: 3rem 0; }
+    .pt-svc-loc-grid { grid-template-columns: 1fr; gap: 12px; }
+}

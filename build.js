@@ -137,6 +137,14 @@ try {
     });
 } catch (e) {}
 
+// Auto-register 16 Major Indian City Location pages from scripts/locations16_data.js
+try {
+    const loc16 = require('./scripts/locations16_data');
+    loc16.forEach(item => {
+        FILE_MAP[`${item.slug}.html`] = `${item.slug}/index.html`;
+    });
+} catch (e) {}
+
 if (!fs.existsSync(HEADER_PATH) || !fs.existsSync(FOOTER_PATH)) {
     console.error('Error: header.html or footer.html not found in /components/ directory.');
     process.exit(1);
