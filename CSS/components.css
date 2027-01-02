@@ -754,7 +754,7 @@ body { padding-top: 110px; }
         display: block !important;
         opacity: 1 !important;
         visibility: visible !important;
-        max-height: 2000px !important;
+        max-height: none !important;
         overflow: visible !important;
         padding: 0.4rem !important;
     }
@@ -765,7 +765,7 @@ body { padding-top: 110px; }
         display: block !important;
         opacity: 1 !important;
         visibility: visible !important;
-        max-height: 2000px !important;
+        max-height: none !important;
         overflow: visible !important;
     }
     .simple-menu-grid { grid-template-columns: 1fr !important; }
@@ -1699,6 +1699,14 @@ html[data-theme="light"] #mainNavbar .mega-dropdown:hover > .nav-link-custom {
     background: rgba(0, 196, 255, 0.22);
     transform: scale(1.06);
 }
+#mainNavbar .simple-menu::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 0;
+    right: 0;
+    height: 16px;
+}
 #mainNavbar .mega-menu-panel {
     background: rgba(8, 20, 42, 0.98) !important;
     backdrop-filter: blur(28px);
@@ -1706,6 +1714,22 @@ html[data-theme="light"] #mainNavbar .mega-dropdown:hover > .nav-link-custom {
     border-top: 2px solid #00C4FF !important;
     border-bottom: 1px solid rgba(0, 196, 255, 0.2) !important;
     box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68) !important;
+    max-height: calc(100vh - 82px);
+    overflow-y: auto;
+}
+#mainNavbar .mega-menu-panel::before {
+    content: '';
+    position: absolute;
+    top: -26px;
+    left: 0;
+    right: 0;
+    height: 26px;
+}
+@media (min-width: 1200px) {
+    .mega-dropdown.open .mega-menu-panel { display: block; }
+    .mega-dropdown.open .chevron-icon { transform: rotate(180deg); color: #00C4FF; }
+    .simple-dropdown.open .simple-menu { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    .simple-dropdown.open .chevron-icon { transform: rotate(180deg); color: #00C4FF; }
 }
 #mainNavbar .nav-cta-btn {
     background: linear-gradient(135deg, #00C4FF 0%, #0ea5e9 100%) !important;

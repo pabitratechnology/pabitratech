@@ -128,22 +128,50 @@
             }
         }
 
-        // Tap to open simple dropdowns & mega menu on mobile devices
+        // Tap to toggle simple dropdowns & mega menu on mobile (< 1200px)
         document.querySelectorAll('.simple-dropdown > .nav-link-custom, .mega-dropdown > .nav-link-custom').forEach(function (link) {
             link.addEventListener('click', function (e) {
+                const parent = this.closest('.nav-item');
+                if (!parent) return;
+
                 if (window.innerWidth < 1200) {
-                    const parent = this.closest('.nav-item');
+                    e.preventDefault();
                     const isOpen = parent.classList.contains('open');
-
-                    // Close other open ones
                     document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
-
-                    if (!isOpen) {
-                        e.preventDefault();
-                        parent.classList.add('open');
-                    }
+                    if (!isOpen) parent.classList.add('open');
                 }
             });
+        });
+
+        // Desktop hover-intent for smooth dropdown & mega-menu interaction (>= 1200px)
+        const desktopDropdowns = document.querySelectorAll('#mainNavbar .simple-dropdown, #mainNavbar .mega-dropdown');
+        desktopDropdowns.forEach(function (item) {
+            let closeTimer = null;
+            item.addEventListener('mouseenter', function () {
+                if (window.innerWidth < 1200) return;
+                clearTimeout(closeTimer);
+                desktopDropdowns.forEach(other => {
+                    if (other !== item) other.classList.remove('open');
+                });
+                item.classList.add('open');
+            });
+            item.addEventListener('mouseleave', function () {
+                if (window.innerWidth < 1200) return;
+                closeTimer = setTimeout(function () {
+                    item.classList.remove('open');
+                }, 180);
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#mainNavbar .simple-dropdown, #mainNavbar .mega-dropdown')) {
+                document.querySelectorAll('#mainNavbar .nav-item.open').forEach(i => i.classList.remove('open'));
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('#mainNavbar .nav-item.open').forEach(i => i.classList.remove('open'));
+            }
         });
     }
 
