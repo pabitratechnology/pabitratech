@@ -936,6 +936,64 @@
         rafId = requestAnimationFrame(tick);
     }
 
+    // ── 9. Inner Pages Hero Upgrade (Non-Home .lp-hero Orbit + Metrics) ─────
+    function initInnerHeroDesign() {
+        // Explicitly skip the Home page hero
+        if (document.querySelector('.hero-section')) return;
+        const lpHero = document.querySelector('.lp-hero');
+        if (!lpHero) return;
+
+        const container = lpHero.querySelector('.container');
+        if (container && !lpHero.querySelector('.pt-hero-metrics-strip')) {
+            const strip = document.createElement('div');
+            strip.className = 'pt-hero-metrics-strip';
+            strip.innerHTML =
+                '<div class="pt-hero-metric-item"><strong>100+</strong><span>Production deployments across web, CRM, SEO &amp; mobile</span></div>' +
+                '<div class="pt-hero-metric-item"><strong>99.9%</strong><span>Cloud uptime SLA with Cloudflare WAF &amp; automated backups</span></div>' +
+                '<div class="pt-hero-metric-item"><strong>2.5x</strong><span>Average organic traffic &amp; conversion lift for clients</span></div>';
+            container.appendChild(strip);
+        }
+
+        const visualCol = lpHero.querySelector('.lp-hero-visual');
+        if (visualCol && !lpHero.querySelector('.pt-hero-orbit-card')) {
+            const stages = [
+                { key: 'Assess', icon: 'fa-search', desc: 'Technical SEO, UX funnel &amp; architecture audit before writing code.' },
+                { key: 'Build', icon: 'fa-code', desc: 'Clean modular engineering with 90+ Core Web Vitals and API sync.' },
+                { key: 'Deploy', icon: 'fa-rocket', desc: 'Zero-downtime cloud launch with SSL, CDN &amp; schema validation.' },
+                { key: 'Operate', icon: 'fa-cogs', desc: 'Automated monitoring, CRM/WhatsApp workflows &amp; security patching.' },
+                { key: 'Optimize', icon: 'fa-chart-line', desc: 'AI-driven conversion testing and continuous organic growth scaling.' }
+            ];
+            const card = document.createElement('div');
+            card.className = 'pt-hero-orbit-card mt-3';
+            card.innerHTML =
+                '<div class="pt-orbit-ring">' +
+                    stages.map((s, idx) =>
+                        '<button type="button" class="pt-orbit-node' + (idx === 4 ? ' active' : '') + '" data-stage="' + idx + '">' +
+                            '<i class="fas ' + s.icon + '" aria-hidden="true"></i><span>' + s.key + '</span>' +
+                        '</button>'
+                    ).join('') +
+                    '<div class="pt-orbit-core">' +
+                        '<strong id="ptOrbitLabel">OPTIMIZE · AI + DATA AT THE CORE</strong>' +
+                        '<p id="ptOrbitDesc">' + stages[4].desc + '</p>' +
+                    '</div>' +
+                '</div>';
+            visualCol.parentNode.appendChild(card);
+
+            const btns = card.querySelectorAll('.pt-orbit-node');
+            const lbl = card.querySelector('#ptOrbitLabel');
+            const dsc = card.querySelector('#ptOrbitDesc');
+            let cur = 4;
+            function setStage(idx) {
+                cur = idx;
+                btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+                lbl.textContent = stages[idx].key.toUpperCase() + ' · AI + DATA AT THE CORE';
+                dsc.innerHTML = stages[idx].desc;
+            }
+            btns.forEach((b, i) => b.addEventListener('click', () => setStage(i)));
+            setInterval(() => setStage((cur + 1) % stages.length), 3600);
+        }
+    }
+
     // Initialize all components once the HTML is ready in DOM
     function initAll() {
         initHeaderScroll();
@@ -947,6 +1005,7 @@
         initNewsletterForm();
         initInlineInquiryForms();
         initQuickChatWidget();
+        initInnerHeroDesign();
     }
 
     if (document.readyState === 'loading') {
