@@ -275,14 +275,17 @@
     }
 
     window.PTSubmitForm = async function (payload) {
-        const isLocalNode = location.hostname === 'localhost' && location.port === '8080';
+        const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const backendBase = window.PT_BACKEND_URL || (isLocalhost ? 'http://localhost:4100' : 'https://api.pabitratechnology.com');
         const endpoints = [];
         if (window.PT_MAIL_ENDPOINT) {
             endpoints.push({ url: window.PT_MAIL_ENDPOINT, type: 'node' });
-        } else if (isLocalNode) {
+        }
+        endpoints.push({ url: `${backendBase}/api/leads`, type: 'backend' });
+        if (isLocalhost && location.port === '8080') {
             endpoints.push({ url: '/api/send-mail', type: 'node' });
         }
-        // Frontend-only (GitHub Pages / static hosting): zero-backend FormSubmit AJAX -> analyticspabitratech@gmail.com
+        // Fallback: zero-backend FormSubmit AJAX -> analyticspabitratech@gmail.com
         endpoints.push({ url: 'https://formsubmit.co/ajax/analyticspabitratech@gmail.com', type: 'formsubmit' });
 
         for (const ep of endpoints) {
@@ -294,7 +297,7 @@
                         _template: 'table',
                         _captcha: 'false'
                     }
-                    : payload;
+                    : { ...payload, source: payload.formType || payload.source || 'Website Form' };
 
                 let fetchOpts;
                 if (ep.type === 'formsubmit') {

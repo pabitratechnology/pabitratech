@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pabitra Technology — Admin Control Center</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #071326;
+      --card: #0e203d;
+      --card2: #12294d;
+      --accent: #00C4FF;
+      --gold: #f5cb69;
+      --border: rgba(0, 196, 255, 0.2);
+      --text: #e6f0ff;
+      --muted: #94a3b8;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .pt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.32);
+    }
+    .pt-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at 20% 20%, rgba(0,196,255,0.14), transparent 45%), var(--bg);
+    }
+    .pt-login-box {
+      width: 100%;
+      max-width: 420px;
+      border-top: 3px solid var(--accent);
+    }
+    .form-control, .form-select {
+      background: rgba(6, 15, 31, 0.9);
+      border: 1px solid rgba(0, 196, 255, 0.28);
+      color: #fff;
+      border-radius: 10px;
+    }
+    .form-control:focus, .form-select:focus {
+      background: rgba(6, 15, 31, 0.98);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,196,255,0.18);
+      color: #fff;
+    }
+    .btn-pt {
+      background: linear-gradient(135deg, #00C4FF, #0284c7);
+      color: #051326;
+      font-weight: 700;
+      border: 0;
+      border-radius: 10px;
+    }
+    .btn-pt:hover { opacity: 0.94; color: #051326; }
+    .pt-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pt-tab-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pt-tab-btn.active, .pt-tab-btn:hover {
+      background: rgba(0,196,255,0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pt-stat-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .pt-stat-card strong {
+      font-size: 1.65rem;
+      color: var(--accent);
+      display: block;
+      line-height: 1.1;
+    }
+    .pt-tiptap-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(6, 15, 31, 0.95);
+      border: 1px solid rgba(0,196,255,0.28);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+    }
+    .pt-tiptap-toolbar button {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .pt-tiptap-toolbar button.is-active {
+      background: var(--accent);
+      color: #051326;
+      font-weight: 700;
+    }
+    .pt-tiptap-editor {
+      min-height: 240px;
+      padding: 14px;
+      background: rgba(6, 15, 31, 0.85);
+      border: 1px solid rgba(0,196,255,0.28);
+      border-radius: 0 0 10px 10px;
+      color: #e6f0ff;
+      outline: none;
+    }
+    .pt-tiptap-editor .ProseMirror { outline: none; min-height: 210px; }
+    .table-dark-pt { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: rgba(255,255,255,0.08); }
+    @media (max-width: 767.98px) {
+      .pt-card { padding: 14px; }
+      .pt-tab-btn { padding: 6px 12px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="pt-login-wrap">
+    <div class="pt-card pt-login-box">
+      <div class="text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2" style="background:rgba(0,196,255,0.14);color:#00C4FF;border:1px solid rgba(0,196,255,0.3);">ENCRYPTED ADMIN PORTAL</span>
+        <h1 class="h4 fw-bold text-white mb-1">Pabitra Technology</h1>
+        <p class="small text-secondary mb-0">Sign in to manage Leads, Blogs (Tiptap), SEO Audits &amp; Email Campaigns</p>
+      </div>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="loginUser">Username</label>
+          <input type="text" id="loginUser" class="form-control" value="admin" required autocomplete="username">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="loginPass">Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="Enter admin password" required autocomplete="current-password">
+        </div>
+        <div id="loginErr" class="alert alert-danger py-2 small d-none"></div>
+        <button type="submit" class="btn btn-pt w-100 py-2">
+          <i class="fas fa-lock me-2"></i>Unlock Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="appView" class="d-none">
+    <header class="border-bottom border-secondary border-opacity-25 py-3" style="background:rgba(10,25,47,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);">
+      <div class="container-fluid px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-shield-alt text-info fs-5"></i>
+          <div>
+            <strong class="text-white d-block lh-1">Pabitra Admin</strong>
+            <small class="text-secondary" id="adminUserLabel">Signed in</small>
+          </div>
+        </div>
+        <div class="pt-nav-pills" id="navTabs">
+          <button type="button" class="pt-tab-btn active" data-tab="leads"><i class="fas fa-inbox me-1"></i>Leads</button>
+          <button type="button" class="pt-tab-btn" data-tab="blogs"><i class="fas fa-pen-nib me-1"></i>Blogs (Tiptap)</button>
+          <button type="button" class="pt-tab-btn" data-tab="seo"><i class="fas fa-search-plus me-1"></i>SEO Audit</button>
+          <button type="button" class="pt-tab-btn" data-tab="campaigns"><i class="fas fa-paper-plane me-1"></i>Mail Campaigns</button>
+          <button type="button" class="pt-tab-btn" data-tab="security"><i class="fas fa-key me-1"></i>Security</button>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+          <i class="fas fa-sign-out-alt me-1"></i>Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="container-fluid px-3 px-md-4 py-4">
+      <!-- Stats Row -->
+      <div class="row g-3 mb-4" id="statsRow">
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stLeads">0</strong><small class="text-secondary">Total Leads</small></div></div>
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stNew">0</strong><small class="text-secondary">New Leads</small></div></div>
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stAudits">0</strong><small class="text-secondary">SEO Audits</small></div></div>
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stBlogs">0</strong><small class="text-secondary">Blog Posts</small></div></div>
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stSubs">0</strong><small class="text-secondary">Subscribers</small></div></div>
+        <div class="col-6 col-md-4 col-lg-2"><div class="pt-stat-card"><strong id="stCamps">0</strong><small class="text-secondary">Campaigns</small></div></div>
+      </div>
+
+      <!-- TAB 1: LEADS -->
+      <section id="tab-leads" class="pt-tab-pane">
+        <div class="pt-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="h5 fw-bold text-white mb-0">Form Submissions &amp; Leads</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="search" id="leadSearch" class="form-control form-control-sm" placeholder="Search name, email, phone..." style="max-width:220px;">
+              <button type="button" id="exportCsvBtn" class="btn btn-outline-info btn-sm"><i class="fas fa-download me-1"></i>Export CSV</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark-pt table-hover align-middle small">
+              <thead><tr><th>Date</th><th>Source</th><th>Contact</th><th>Service / URL</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="leadsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BLOGS (TIPTAP) -->
+      <section id="tab-blogs" class="pt-tab-pane d-none">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="pt-card">
+              <h2 class="h5 fw-bold text-white mb-3"><i class="fas fa-pen-nib text-info me-2"></i>Write / Edit Blog Post (Tiptap Editor)</h2>
+              <form id="blogForm">
+                <input type="hidden" id="blogId">
+                <div class="row g-2 mb-2">
+                  <div class="col-md-8"><label class="form-label small">Article Title</label><input type="text" id="blogTitle" class="form-control form-control-sm" required></div>
+                  <div class="col-md-4"><label class="form-label small">Category</label><input type="text" id="blogCategory" class="form-control form-control-sm" value="Engineering & AI"></div>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-6"><label class="form-label small">URL Slug (optional)</label><input type="text" id="blogSlug" class="form-control form-control-sm" placeholder="auto-from-title"></div>
+                  <div class="col-md-6"><label class="form-label small">Cover Image URL</label><input type="text" id="blogCover" class="form-control form-control-sm" value="/images/hero1.webp"></div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small">SEO Meta Description</label>
+                  <input type="text" id="blogMeta" class="form-control form-control-sm" maxlength="165" placeholder="120-160 character SEO summary">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small">Article Content (Tiptap Rich-Text)</label>
+                  <div class="pt-tiptap-toolbar" id="tiptapToolbar">
+                    <button type="button" data-cmd="bold"><b>B</b></button>
+                    <button type="button" data-cmd="italic"><i>I</i></button>
+                    <button type="button" data-cmd="h2">H2</button>
+                    <button type="button" data-cmd="h3">H3</button>
+                    <button type="button" data-cmd="bulletList"><i class="fas fa-list-ul"></i></button>
+                    <button type="button" data-cmd="orderedList"><i class="fas fa-list-ol"></i></button>
+                    <button type="button" data-cmd="blockquote"><i class="fas fa-quote-right"></i></button>
+                    <button type="button" data-cmd="codeBlock"><i class="fas fa-code"></i></button>
+                    <button type="button" data-cmd="link"><i class="fas fa-link"></i></button>
+                    <button type="button" data-cmd="undo"><i class="fas fa-undo"></i></button>
+                    <button type="button" data-cmd="redo"><i class="fas fa-redo"></i></button>
+                  </div>
+                  <div id="tiptapEditor" class="pt-tiptap-editor"></div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="blogPublished" checked>
+                    <label class="form-check-label small" for="blogPublished">Published</label>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" id="blogResetBtn" class="btn btn-outline-light btn-sm">New Draft</button>
+                    <button type="submit" class="btn btn-pt btn-sm px-4">Save Blog Post</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="pt-card h-100">
+              <h3 class="h6 fw-bold text-white mb-3">Saved Blog Articles</h3>
+              <div id="blogsList" class="d-grid gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SEO AUDIT -->
+      <section id="tab-seo" class="pt-tab-pane d-none">
+        <div class="pt-card mb-4">
+          <h2 class="h5 fw-bold text-white mb-2">Live SEO Audit Analyzer</h2>
+          <p class="small text-secondary mb-3">Analyze HTTPS, TTFB, Title, Meta Description, Canonical, H1, Viewport, Open Graph, JSON-LD Schema, and Image Alts.</p>
+          <form id="seoAuditForm" class="d-flex flex-wrap gap-2">
+            <input type="url" id="seoUrlInput" class="form-control" style="max-width:460px;" placeholder="https://pabitratechnology.com/" required>
+            <button type="submit" class="btn btn-pt px-4"><i class="fas fa-bolt me-1"></i>Run SEO Audit</button>
+          </form>
+          <div id="seoLatestBox" class="mt-3 d-none"></div>
+        </div>
+        <div class="pt-card">
+          <h3 class="h6 fw-bold text-white mb-3">Recent SEO Audit Reports</h3>
+          <div class="table-responsive">
+            <table class="table table-dark-pt table-hover small">
+              <thead><tr><th>Date</th><th>URL</th><th>Score</th><th>TTFB</th><th>Title / Canonical / Schema</th><th>Issues</th></tr></thead>
+              <tbody id="auditsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: EMAIL CAMPAIGNS -->
+      <section id="tab-campaigns" class="pt-tab-pane d-none">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="pt-card">
+              <h2 class="h5 fw-bold text-white mb-3"><i class="fas fa-envelope-open-text text-info me-2"></i>Nodemailer Campaign Studio</h2>
+              <form id="campaignForm">
+                <div class="mb-2">
+                  <label class="form-label small">Target Audience</label>
+                  <select id="campAudience" class="form-select form-select-sm">
+                    <option value="newsletter">Newsletter Subscribers</option>
+                    <option value="leads">All Submitted Leads</option>
+                    <option value="all">All Leads + Subscribers</option>
+                    <option value="custom">Custom Email List</option>
+                  </select>
+                </div>
+                <div class="mb-2 d-none" id="campCustomWrap">
+                  <label class="form-label small">Custom Emails (comma-separated)</label>
+                  <input type="text" id="campCustom" class="form-control form-control-sm" placeholder="client1@example.com, client2@example.com">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small">Email Subject</label>
+                  <input type="text" id="campSubject" class="form-control form-control-sm" required placeholder="New Year 2027 Offer — 30% OFF Web & SEO">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small">HTML Email Body</label>
+                  <textarea id="campHtml" class="form-control form-control-sm" rows="6" required placeholder="<h2>Hello from Pabitra Technology</h2><p>...</p>"></textarea>
+                </div>
+                <div id="campStatus" class="small mb-2"></div>
+                <button type="submit" class="btn btn-pt px-4"><i class="fas fa-paper-plane me-1"></i>Send Campaign via Nodemailer</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="pt-card h-100">
+              <h3 class="h6 fw-bold text-white mb-3">Campaign History</h3>
+              <div id="campaignsList" class="d-grid gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SECURITY -->
+      <section id="tab-security" class="pt-tab-pane d-none">
+        <div class="pt-card" style="max-width:480px;">
+          <h2 class="h5 fw-bold text-white mb-2">Change Encrypted Admin Password</h2>
+          <p class="small text-secondary mb-3">Passwords are salted and hashed with Node <code>crypto.scryptSync</code>.</p>
+          <form id="passForm">
+            <div class="mb-2"><label class="form-label small">Current Password</label><input type="password" id="curPass" class="form-control form-control-sm" required></div>
+            <div class="mb-3"><label class="form-label small">New Password (min 8 chars)</label><input type="password" id="newPass" class="form-control form-control-sm" minlength="8" required></div>
+            <div id="passStatus" class="small mb-2"></div>
+            <button type="submit" class="btn btn-pt btn-sm px-4">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    let tiptap = null;
+    let cachedLeads = [];
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts
+      });
+      return res.json();
+    }
+
+    async function initTiptap() {
+      const el = $('#tiptapEditor');
+      try {
+        const [{ Editor }, { default: StarterKit }, { default: Link }] = await Promise.all([
+          import('https://esm.sh/@tiptap/core@2.11.5'),
+          import('https://esm.sh/@tiptap/starter-kit@2.11.5'),
+          import('https://esm.sh/@tiptap/extension-link@2.11.5')
+        ]);
+        tiptap = new Editor({
+          element: el,
+          extensions: [StarterKit, Link.configure({ openOnClick: false })],
+          content: '<p>Write your article content here...</p>'
+        });
+        $$('#tiptapToolbar button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!tiptap) return;
+            const cmd = btn.getAttribute('data-cmd');
+            const c = tiptap.chain().focus();
+            if (cmd === 'bold') c.toggleBold().run();
+            else if (cmd === 'italic') c.toggleItalic().run();
+            else if (cmd === 'h2') c.toggleHeading({ level: 2 }).run();
+            else if (cmd === 'h3') c.toggleHeading({ level: 3 }).run();
+            else if (cmd === 'bulletList') c.toggleBulletList().run();
+            else if (cmd === 'orderedList') c.toggleOrderedList().run();
+            else if (cmd === 'blockquote') c.toggleBlockquote().run();
+            else if (cmd === 'codeBlock') c.toggleCodeBlock().run();
+            else if (cmd === 'undo') c.undo().run();
+            else if (cmd === 'redo') c.redo().run();
+            else if (cmd === 'link') {
+              const href = prompt('Enter URL:');
+              if (href) c.setLink({ href }).run();
+            }
+          });
+        });
+      } catch (e) {
+        el.contentEditable = 'true';
+        el.innerHTML = '<p>Write your article content here...</p>';
+      }
+    }
+
+    function getEditorHtml() {
+      return tiptap ? tiptap.getHTML() : $('#tiptapEditor').innerHTML;
+    }
+    function setEditorHtml(html) {
+      if (tiptap) tiptap.commands.setContent(html || '<p></p>');
+      else $('#tiptapEditor').innerHTML = html || '<p></p>';
+    }
+
+    async function loadAll() {
+      const [st, ld, bl, au, ca] = await Promise.all([
+        api('/api/admin/stats'),
+        api('/api/admin/leads'),
+        api('/api/admin/blogs'),
+        api('/api/admin/audits'),
+        api('/api/admin/campaigns')
+      ]);
+      if (st.ok) {
+        $('#stLeads').textContent = st.stats.totalLeads;
+        $('#stNew').textContent = st.stats.newLeads;
+        $('#stAudits').textContent = st.stats.totalAudits;
+        $('#stBlogs').textContent = st.stats.totalBlogs;
+        $('#stSubs').textContent = st.stats.totalSubscribers;
+        $('#stCamps').textContent = st.stats.totalCampaigns;
+      }
+      if (ld.ok) { cachedLeads = ld.leads; renderLeads(); }
+      if (bl.ok) renderBlogs(bl.blogs);
+      if (au.ok) renderAudits(au.audits);
+      if (ca.ok) renderCampaigns(ca.campaigns);
+    }
+
+    function renderLeads() {
+      const q = ($('#leadSearch').value || '').toLowerCase();
+      const rows = cachedLeads.filter(l => !q || JSON.stringify(l).toLowerCase().includes(q));
+      $('#leadsBody').innerHTML = rows.map(l => `
+        <tr>
+          <td class="text-nowrap">${new Date(l.createdAt).toLocaleDateString()}</td>
+          <td><span class="badge bg-info text-dark">${l.source || 'Form'}</span></td>
+          <td><strong>${l.name || '-'}</strong><br><small>${l.email || ''} ${l.phone || ''}</small></td>
+          <td>${l.service || '-'}<br><small class="text-info">${l.websiteUrl || ''}</small></td>
+          <td style="max-width:220px;">${l.message || '-'}</td>
+          <td>
+            <select class="form-select form-select-sm lead-status" data-id="${l.id}">
+              ${['New','Contacted','Won','Closed'].map(s => `<option ${l.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-outline-danger btn-sm del-lead" data-id="${l.id}"><i class="fas fa-trash"></i></button></td>
+        </tr>`).join('') || '<tr><td colspan="7" class="text-center text-secondary py-4">No leads yet.</td></tr>';
+    }
+
+    function renderBlogs(blogs) {
+      $('#blogsList').innerHTML = blogs.map(b => `
+        <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <strong class="text-white d-block">${b.title}</strong>
+              <small class="text-info">/${b.slug}/ · ${b.category}</small>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-info btn-sm edit-blog" data-id="${b.id}">Edit</button>
+              <button class="btn btn-outline-danger btn-sm del-blog" data-id="${b.id}"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>`).join('') || '<p class="small text-secondary">No dynamic blog posts yet.</p>';
+
+      $$('.edit-blog').forEach(btn => {
+        btn.onclick = () => {
+          const b = blogs.find(x => x.id === btn.dataset.id);
+          if (!b) return;
+          $('#blogId').value = b.id;
+          $('#blogTitle').value = b.title;
+          $('#blogSlug').value = b.slug;
+          $('#blogCategory').value = b.category;
+          $('#blogCover').value = b.coverImage || '/images/hero1.webp';
+          $('#blogMeta').value = b.metaDescription || '';
+          $('#blogPublished').checked = b.published !== false;
+          setEditorHtml(b.contentHtml);
+        };
+      });
+      $$('.del-blog').forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm('Delete this blog post?')) return;
+          await api('/api/admin/blogs/' + btn.dataset.id, { method: 'DELETE' });
+          loadAll();
+        };
+      });
+    }
+
+    function renderAudits(audits) {
+      $('#auditsBody').innerHTML = audits.map(a => `
+        <tr>
+          <td>${new Date(a.createdAt).toLocaleDateString()}</td>
+          <td>${a.url}</td>
+          <td><span class="badge ${a.score>=85?'bg-success':'bg-warning text-dark'}">${a.score}/100</span></td>
+          <td>${a.ttfbMs} ms</td>
+          <td>Title: ${a.parameters?.titleLength||0}c · Canon: ${a.parameters?.canonical?'Yes':'No'} · Schema: ${a.parameters?.schemaCount||0}</td>
+          <td>${(a.issues||[]).join('; ') || 'All core checks passed'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="text-center text-secondary py-4">No audits yet.</td></tr>';
+    }
+
+    function renderCampaigns(list) {
+      $('#campaignsList').innerHTML = list.map(c => `
+        <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <strong class="text-white d-block">${c.subject}</strong>
+          <small class="text-secondary">Audience: ${c.audience} · Sent: ${c.sentCount}/${c.recipientCount}</small>
+          ${c.error ? `<div class="small text-warning mt-1">${c.error}</div>` : ''}
+        </div>`).join('') || '<p class="small text-secondary">No campaigns sent yet.</p>';
+    }
+
+    // Event bindings
+    $$('#navTabs .pt-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#navTabs .pt-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        $$('.pt-tab-pane').forEach(p => p.classList.add('d-none'));
+        $('#tab-' + btn.dataset.tab).classList.remove('d-none');
+      });
+    });
+
+    $('#loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('#loginErr').classList.add('d-none');
+      const r = await api('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username: $('#loginUser').value, password: $('#loginPass').value })
+      });
+      if (!r.ok) {
+        $('#loginErr').textContent = r.error || 'Login failed';
+        $('#loginErr').classList.remove('d-none');
+        return;
+      }
+      $('#loginView').classList.add('d-none');
+      $('#appView').classList.remove('d-none');
+      $('#adminUserLabel').textContent = `Signed in as ${r.admin.username}`;
+      initTiptap();
+      loadAll();
+    });
+
+    $('#logoutBtn').addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST' });
+      location.reload();
+    });
+
+    $('#leadSearch').addEventListener('input', renderLeads);
+    $('#leadsBody').addEventListener('change', async (e) => {
+      if (e.target.classList.contains('lead-status')) {
+        await api('/api/admin/leads/' + e.target.dataset.id, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: e.target.value })
+        });
+        loadAll();
+      }
+    });
+    $('#leadsBody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.del-lead');
+      if (btn && confirm('Delete this lead?')) {
+        await api('/api/admin/leads/' + btn.dataset.id, { method: 'DELETE' });
+        loadAll();
+      }
+    });
+
+    $('#exportCsvBtn').addEventListener('click', () => {
+      const cols = ['createdAt','source','name','email','phone','service','websiteUrl','message','status'];
+      const csv = [cols.join(',')].concat(cachedLeads.map(l => cols.map(c => '"' + String(l[c]||'').replace(/"/g,'""') + '"').join(','))).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'pabitratech-leads.csv';
+      a.click();
+    });
+
+    $('#blogForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('#blogId').value;
+      const payload = {
+        title: $('#blogTitle').value,
+        slug: $('#blogSlug').value,
+        category: $('#blogCategory').value,
+        coverImage: $('#blogCover').value,
+        metaDescription: $('#blogMeta').value,
+        published: $('#blogPublished').checked,
+        contentHtml: getEditorHtml()
+      };
+      await api(id ? '/api/admin/blogs/' + id : '/api/admin/blogs', {
+        method: id ? 'PUT' : 'POST',
+        body: JSON.stringify(payload)
+      });
+      $('#blogId').value = '';
+      $('#blogForm').reset();
+      setEditorHtml('<p></p>');
+      loadAll();
+    });
+
+    $('#blogResetBtn').addEventListener('click', () => {
+      $('#blogId').value = '';
+      $('#blogForm').reset();
+      setEditorHtml('<p></p>');
+    });
+
+    $('#seoAuditForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = $('#seoLatestBox');
+      box.classList.remove('d-none');
+      box.innerHTML = '<div class="small text-info">Running live SEO Audit...</div>';
+      const r = await api('/api/admin/seo-audit', {
+        method: 'POST',
+        body: JSON.stringify({ url: $('#seoUrlInput').value })
+      });
+      if (!r.ok) {
+        box.innerHTML = `<div class="alert alert-danger py-2 small">${r.error}</div>`;
+        return;
+      }
+      const a = r.audit;
+      box.innerHTML = `<div class="p-3 rounded-3" style="background:rgba(0,196,255,0.08);border:1px solid rgba(0,196,255,0.28);">
+        <strong>Score: ${a.score}/100</strong> · TTFB: ${a.ttfbMs}ms · HTTPS: ${a.parameters.https?'Yes':'No'} · Schema: ${a.parameters.schemaCount}
+        <div class="small text-secondary mt-1">Issues: ${(a.issues||[]).join(' | ') || 'None'}</div>
+      </div>`;
+      loadAll();
+    });
+
+    $('#campAudience').addEventListener('change', () => {
+      $('#campCustomWrap').classList.toggle('d-none', $('#campAudience').value !== 'custom');
+    });
+
+    $('#campaignForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('#campStatus').innerHTML = '<span class="text-info">Sending via Nodemailer...</span>';
+      const r = await api('/api/admin/campaigns/send', {
+        method: 'POST',
+        body: JSON.stringify({
+          audience: $('#campAudience').value,
+          customEmails: $('#campCustom').value,
+          subject: $('#campSubject').value,
+          html: $('#campHtml').value
+        })
+      });
+      $('#campStatus').innerHTML = r.ok
+        ? `<span class="text-success">Sent ${r.result.sentCount} email(s)!</span>`
+        : `<span class="text-warning">${r.result?.error || r.error || 'Failed to send'}</span>`;
+      loadAll();
+    });
+
+    $('#passForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await api('/api/admin/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword: $('#curPass').value, newPassword: $('#newPass').value })
+      });
+      $('#passStatus').innerHTML = r.ok
+        ? `<span class="text-success">${r.message}</span>`
+        : `<span class="text-danger">${r.error}</span>`;
+      if (r.ok) $('#passForm').reset();
+    });
+
+    // Auto-check session on load
+    (async () => {
+      const me = await api('/api/admin/me');
+      if (me.ok) {
+        $('#loginView').classList.add('d-none');
+        $('#appView').classList.remove('d-none');
+        $('#adminUserLabel').textContent = `Signed in as ${me.admin.username}`;
+        initTiptap();
+        loadAll();
+      }
+    })();
+  </script>
+</body>
+</html>
