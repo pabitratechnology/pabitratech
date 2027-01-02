@@ -194,7 +194,21 @@
       border-radius: 10px;
       border: 1px solid rgba(0,196,255,0.25);
     }
-    .table-dark-pt { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: rgba(255,255,255,0.08); }
+    .table-dark-pt {
+      --bs-table-bg: transparent;
+      --bs-table-color: #e2e8f0;
+      --bs-table-border-color: rgba(255,255,255,0.08);
+      --bs-table-hover-bg: rgba(0, 196, 255, 0.09);
+      --bs-table-hover-color: #ffffff;
+      --bs-table-active-bg: rgba(0, 196, 255, 0.14);
+      --bs-table-active-color: #ffffff;
+    }
+    .table-dark-pt tbody tr:hover > td,
+    .table-dark-pt tbody tr:active > td,
+    .table-dark-pt tbody tr:focus-within > td {
+      background-color: rgba(0, 196, 255, 0.09) !important;
+      color: #ffffff !important;
+    }
     .pt-sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1040; }
     @media (max-width: 991.98px) {
       .pt-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
