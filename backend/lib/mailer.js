@@ -1,15 +1,27 @@
 const nodemailer = require('nodemailer');
+const { readCollection } = require('./store');
+
+function getSmtpConfig() {
+  const saved = readCollection('smtp', null);
+  const host = (saved && saved.host) || process.env.SMTP_HOST || 'smtp.gmail.com';
+  const port = parseInt((saved && saved.port) || process.env.SMTP_PORT || '465', 10);
+  const secure = saved && saved.secure !== undefined ? !!saved.secure : String(process.env.SMTP_SECURE || 'true') === 'true';
+  const user = ((saved && saved.user) || process.env.SMTP_USER || '').trim();
+  const pass = ((saved && saved.pass) || process.env.SMTP_PASS || '').trim();
+  const mailTo = ((saved && saved.mailTo) || process.env.MAIL_TO || user || 'analyticspabitratech@gmail.com').trim();
+  const mailFrom = (saved && saved.mailFrom) || process.env.MAIL_FROM || (user ? `"Pabitra Technology" <${user}>` : '');
+  return { host, port, secure, user, pass, mailTo, mailFrom };
+}
 
 function getTransporter() {
-  const user = (process.env.SMTP_USER || '').trim();
-  const pass = (process.env.SMTP_PASS || '').trim();
-  if (!user || !pass) return null;
+  const cfg = getSmtpConfig();
+  if (!cfg.user || !cfg.pass) return null;
 
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: parseInt(process.env.SMTP_PORT || '465', 10),
-    secure: String(process.env.SMTP_SECURE || 'true') === 'true',
-    auth: { user, pass }
+    host: cfg.host,
+    port: cfg.port,
+    secure: cfg.secure,
+    auth: { user: cfg.user, pass: cfg.pass }
   });
 }
 
@@ -23,11 +35,12 @@ function esc(str) {
 async function sendLeadNotification(lead) {
   const transporter = getTransporter();
   if (!transporter) {
-    return { sent: false, skipped: true, reason: 'SMTP_PASS not configured in backend/.env' };
+    return { sent: false, skipped: true, reason: 'SMTP App Password not configured yet. Set it under Security & API in Admin.' };
   }
 
-  const mailTo = process.env.MAIL_TO || 'analyticspabitratech@gmail.com';
-  const mailFrom = process.env.MAIL_FROM || `"Pabitra Technology" <${process.env.SMTP_USER}>`;
+  const cfg = getSmtpConfig();
+  const mailTo = cfg.mailTo;
+  const mailFrom = cfg.mailFrom;
   const subject = `[New ${lead.source || 'Website'} Lead] ${lead.name || lead.email || lead.phone || 'Inquiry'} — Pabitra Technology`;
 
   const rows = Object.entries(lead)
@@ -63,10 +76,10 @@ async function sendLeadNotification(lead) {
 async function sendCampaignEmail({ subject, html, recipients }) {
   const transporter = getTransporter();
   if (!transporter) {
-    return { ok: false, sentCount: 0, failedCount: recipients.length, error: 'SMTP_PASS not configured in backend/.env' };
+    return { ok: false, sentCount: 0, failedCount: recipients.length, error: 'SMTP App Password not configured yet. Add it under Security & API in Admin.' };
   }
 
-  const mailFrom = process.env.MAIL_FROM || `"Pabitra Technology" <${process.env.SMTP_USER}>`;
+  const mailFrom = getSmtpConfig().mailFrom;
   let sentCount = 0;
   let failedCount = 0;
   const errors = [];
@@ -96,6 +109,7 @@ async function sendCampaignEmail({ subject, html, recipients }) {
 }
 
 module.exports = {
+  getSmtpConfig,
   sendLeadNotification,
   sendCampaignEmail
 };

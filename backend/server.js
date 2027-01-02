@@ -16,7 +16,7 @@ const {
   setSessionCookie,
   clearSessionCookie
 } = require('./lib/auth');
-const { sendLeadNotification, sendCampaignEmail } = require('./lib/mailer');
+const { getSmtpConfig, sendLeadNotification, sendCampaignEmail } = require('./lib/mailer');
 const { runSeoAudit } = require('./lib/seoAudit');
 const { ensureSeedBlogs } = require('./lib/seedBlogs');
 
@@ -388,6 +388,36 @@ app.post('/api/admin/templates', requireAdmin, (req, res) => {
 
 app.delete('/api/admin/templates/:id', requireAdmin, (req, res) => {
   res.json({ ok: deleteItem('templates', req.params.id) });
+});
+
+app.get('/api/admin/smtp', requireAdmin, (req, res) => {
+  const cfg = getSmtpConfig();
+  res.json({
+    ok: true,
+    smtp: {
+      host: cfg.host,
+      port: cfg.port,
+      secure: cfg.secure,
+      user: cfg.user,
+      mailTo: cfg.mailTo,
+      hasPass: Boolean(cfg.pass)
+    }
+  });
+});
+
+app.post('/api/admin/smtp', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const existing = getSmtpConfig();
+  const next = {
+    host: String(b.host || existing.host || 'smtp.gmail.com').trim(),
+    port: parseInt(b.port || existing.port || '465', 10),
+    secure: b.secure !== undefined ? Boolean(b.secure) : existing.secure,
+    user: String(b.user || existing.user || '').trim(),
+    pass: b.pass ? String(b.pass).replace(/\s+/g, '') : existing.pass,
+    mailTo: String(b.mailTo || existing.mailTo || '').trim()
+  };
+  writeCollection('smtp', next);
+  res.json({ ok: true, hasPass: Boolean(next.pass), message: 'SMTP settings saved.' });
 });
 
 app.post('/api/admin/campaigns/send', requireAdmin, async (req, res) => {

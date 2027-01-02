@@ -577,6 +577,21 @@
               </div>
             </div>
             <div class="col-md-6">
+              <div class="pt-card mb-4">
+                <h2 class="h6 fw-bold text-white mb-2">Nodemailer / Gmail SMTP Settings</h2>
+                <p class="small text-secondary mb-3">Enter your 16-character Gmail App Password to enable instant form emails and 100+ bulk mail campaigns.</p>
+                <form id="smtpForm">
+                  <div class="row g-2 mb-2">
+                    <div class="col-8"><label class="form-label small">SMTP Host</label><input type="text" id="smtpHost" class="form-control form-control-sm" value="smtp.gmail.com"></div>
+                    <div class="col-4"><label class="form-label small">Port</label><input type="number" id="smtpPort" class="form-control form-control-sm" value="465"></div>
+                  </div>
+                  <div class="mb-2"><label class="form-label small">Sender Gmail (`SMTP_USER`)</label><input type="email" id="smtpUser" class="form-control form-control-sm" value="analyticspabitratech@gmail.com"></div>
+                  <div class="mb-2"><label class="form-label small">Gmail App Password (`SMTP_PASS`) <span id="smtpPassBadge" class="badge bg-warning text-dark">Not Set</span></label><input type="password" id="smtpPass" class="form-control form-control-sm" placeholder="16-char Gmail App Password (leave blank to keep)"></div>
+                  <div class="mb-3"><label class="form-label small">Receive Lead Alerts At (`MAIL_TO`)</label><input type="email" id="smtpMailTo" class="form-control form-control-sm" value="analyticspabitratech@gmail.com"></div>
+                  <div id="smtpStatus" class="small mb-2"></div>
+                  <button type="submit" class="btn btn-pt btn-sm px-4">Save SMTP Settings</button>
+                </form>
+              </div>
               <div class="pt-card">
                 <h2 class="h6 fw-bold text-white mb-2">Backend API Connection</h2>
                 <p class="small text-secondary mb-3">Point this Admin Panel to your local or live VPS backend URL.</p>
@@ -710,15 +725,24 @@
     }
 
     async function loadAll() {
-      const [st, ld, bl, au, ca, sb, tp] = await Promise.all([
+      const [st, ld, bl, au, ca, sb, tp, sm] = await Promise.all([
         api('/api/admin/stats'),
         api('/api/admin/leads'),
         api('/api/admin/blogs'),
         api('/api/admin/audits'),
         api('/api/admin/campaigns'),
         api('/api/admin/newsletter'),
-        api('/api/admin/templates')
+        api('/api/admin/templates'),
+        api('/api/admin/smtp')
       ]);
+      if (sm && sm.ok && sm.smtp) {
+        $('#smtpHost').value = sm.smtp.host || 'smtp.gmail.com';
+        $('#smtpPort').value = sm.smtp.port || 465;
+        $('#smtpUser').value = sm.smtp.user || '';
+        $('#smtpMailTo').value = sm.smtp.mailTo || '';
+        $('#smtpPassBadge').textContent = sm.smtp.hasPass ? 'Configured' : 'Not Set';
+        $('#smtpPassBadge').className = sm.smtp.hasPass ? 'badge bg-success' : 'badge bg-warning text-dark';
+      }
       if (st.ok) {
         $('#stLeads').textContent = st.stats.totalLeads;
         $('#stNew').textContent = st.stats.newLeads;
@@ -1115,6 +1139,22 @@
       });
       $('#passStatus').innerHTML = r.ok ? `<span class="text-success">${r.message}</span>` : `<span class="text-danger">${r.error}</span>`;
       if (r.ok) $('#passForm').reset();
+    });
+
+    $('#smtpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await api('/api/admin/smtp', {
+        method: 'POST',
+        body: JSON.stringify({
+          host: $('#smtpHost').value,
+          port: $('#smtpPort').value,
+          user: $('#smtpUser').value,
+          pass: $('#smtpPass').value,
+          mailTo: $('#smtpMailTo').value
+        })
+      });
+      $('#smtpStatus').innerHTML = r.ok ? `<span class="text-success">${r.message}</span>` : `<span class="text-danger">${r.error}</span>`;
+      if (r.ok) { $('#smtpPass').value = ''; loadAll(); }
     });
 
     (async () => {
