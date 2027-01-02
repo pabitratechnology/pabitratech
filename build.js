@@ -335,6 +335,10 @@ htmlFiles.forEach(filePath => {
     content = content.replace(/src=["']\/JS\/components\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/components.js?v=20270102d"');
     content = content.replace(/src=["']\/JS\/main\.js(?:\?v=[^"']*)?["']/gi, 'src="/JS/main.js?v=20261226b"');
 
+    // Normalize relative sitemap.xml & contact.html links so clean-URL subpages never 404
+    content = content.replace(/href=(["'])sitemap\.xml\1/gi, 'href=$1/sitemap.xml$1');
+    content = content.replace(/href=(["'])contact\.html(\?[^"']*)?\1/gi, 'href=$1/contact/$2$1');
+
     // 6b. Remove stray whatsapp-float outside footer component & normalize heading order + above-fold delays
     const endHeaderIdx = content.indexOf(HEADER_END);
     const startFooterIdx = content.indexOf(FOOTER_START);
