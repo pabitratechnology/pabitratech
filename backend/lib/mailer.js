@@ -32,6 +32,17 @@ function esc(str) {
     .replace(/>/g, '&gt;');
 }
 
+function htmlToPlainText(html) {
+  return String(html || '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h1|h2|h3|h4|li|tr)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 async function sendLeadNotification(lead) {
   const transporter = getTransporter();
   if (!transporter) {
@@ -79,30 +90,35 @@ async function sendCampaignEmail({ subject, html, recipients }) {
     return { ok: false, sentCount: 0, failedCount: recipients.length, error: 'SMTP App Password not configured yet. Add it under Security & API in Admin.' };
   }
 
-  const mailFrom = getSmtpConfig().mailFrom;
+  const cfg = getSmtpConfig();
+  const mailFrom = cfg.mailFrom;
   let sentCount = 0;
   let failedCount = 0;
   const errors = [];
 
-  // Send in small batches (10 at a time) so 100+ emails send reliably without SMTP throttling
-  const batchSize = 10;
-  for (let i = 0; i < recipients.length; i += batchSize) {
-    const batch = recipients.slice(i, i + batchSize);
-    await Promise.all(batch.map(async (to) => {
-      try {
-        const personalizedHtml = String(html).replace(/\{\{\s*email\s*\}\}/gi, esc(to));
-        await transporter.sendMail({
-          from: mailFrom,
-          to,
-          subject,
-          html: personalizedHtml
-        });
-        sentCount++;
-      } catch (err) {
-        failedCount++;
-        errors.push({ to, error: err.message });
+  // Pace sends cleanly to avoid spam burst flags and include plain-text + Reply-To
+  for (const to of recipients) {
+    try {
+      const personalizedHtml = String(html).replace(/\{\{\s*email\s*\}\}/gi, esc(to));
+      await transporter.sendMail({
+        from: mailFrom,
+        to,
+        replyTo: cfg.user,
+        subject,
+        text: htmlToPlainText(personalizedHtml),
+        html: personalizedHtml,
+        headers: {
+          'List-Unsubscribe': `<mailto:${cfg.user}?subject=Unsubscribe>`
+        }
+      });
+      sentCount++;
+      if (recipients.length > 1) {
+        await new Promise(r => setTimeout(r, 350));
       }
-    }));
+    } catch (err) {
+      failedCount++;
+      errors.push({ to, error: err.message });
+    }
   }
 
   return { ok: sentCount > 0, sentCount, failedCount, errors: errors.slice(0, 15) };

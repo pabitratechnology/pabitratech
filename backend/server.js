@@ -350,9 +350,9 @@ app.get('/api/admin/campaigns', requireAdmin, (req, res) => {
 const DEFAULT_TEMPLATES = [
   {
     id: 'tpl-ny2027',
-    name: 'New Year 2027 Offer (30% OFF)',
-    subject: 'Happy New Year 2027! Get 30% OFF Website & SEO Services — Pabitra Technology',
-    html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;"><div style="background:#0A192F;color:#fff;padding:24px;"><h2 style="margin:0;color:#00C4FF;">New Year 2027 Special — 30% OFF</h2><p style="margin:6px 0 0;color:#cbd5e1;">Hi {{email}}, celebrate 2 Years of Pabitra Technology with 30% OFF custom Websites, SEO &amp; CRM!</p></div><div style="padding:24px;color:#1e293b;"><p>Upgrade your digital presence with 90+ PageSpeed engineering and ROI-driven SEO.</p><p><a href="https://pabitratechnology.com/contact/" style="display:inline-block;background:#00C4FF;color:#051326;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none;">Claim 30% OFF Now →</a></p></div></div>'
+    name: 'New Year 2027 Greeting & Project Check-In',
+    subject: 'Wishing you a great 2027 — Pabitra Technology',
+    html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#1e293b;line-height:1.6;"><p>Hi,</p><p>Wishing you and your team a successful 2027 from all of us at <strong>Pabitra Technology</strong> (Bhubaneswar).</p><p>As we celebrate 2 years of building fast websites, SEO growth systems, and custom CRMs, we are offering priority onboarding and special New Year partner pricing for upcoming projects.</p><p>If you are planning a website upgrade, SEO audit, or custom software this quarter, simply reply to this email or visit <a href="https://pabitratechnology.com/contact/">pabitratechnology.com/contact</a>.</p><p>Warm regards,<br>Pabitra Technology Team<br>+91 8926256472</p></div>'
   },
   {
     id: 'tpl-seo-audit',
